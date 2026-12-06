@@ -202,7 +202,8 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
   .sync .msg{font-size:13px;margin:0 0 10px;color:var(--acc)}
   </style>
   <section class="sync" id="sync">
-    <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4 4 0 0 1-.5 9.5z"/><path d="M12 11v5m-2-2 2 2 2-2"/></svg>Sync zwischen deinen Geräten</h3>
+    <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4 4 0 0 1-.5 9.5z"/><path d="M12 11v5m-2-2 2 2 2-2"/></svg>Automatischer Sync</h3>
+    <p>Dein Fortschritt ist auf all deinen Geräten automatisch gleich.</p>
     <div id="syncOff">
       <p>Gib auf jedem Gerät denselben Lerncode ein (mind. 10 Zeichen, z. B. <i>flieder-anna-1912</i>). Dann ist dein Fortschritt überall gleich.</p>
       <input id="syncCode" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Dein Lerncode" aria-label="Lerncode">
@@ -211,7 +212,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
     </div>
     <div id="syncOn" class="hidden">
       <div class="st"><span class="dot" id="syncDot"></span><span id="syncTxt"></span></div>
-      <div class="row"><button class="btn sec" id="syncNow">Jetzt synchronisieren</button><button class="btn sec" id="syncOut">Trennen</button></div>
+      <button class="btn sec" id="syncNow" style="width:100%">Jetzt synchronisieren</button>
     </div>
     <details>
       <summary>Fortschritt per Code übertragen</summary>
@@ -221,7 +222,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
       <div class="row"><button class="btn sec" id="xferCopy">Code kopieren</button><button class="btn sec" id="xferIn">Code übernehmen</button></div>
     </details>
   </section>
-  <p class="note">Ohne Sync wird der Fortschritt nur auf diesem Gerät gespeichert. Tipp fürs iPhone: in Safari öffnen → Teilen → „Zum Home-Bildschirm“, dann startet es wie eine App.<br>
+  <p class="note"> Tipp fürs iPhone: in Safari öffnen → Teilen → „Zum Home-Bildschirm“, dann startet es wie eine App.<br>
   <button id="reset">Fortschritt zurücksetzen</button></p>
   <div id="resetBox" class="hidden" style="margin-top:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px">
     <p style="margin:0 0 10px">Wirklich den gesamten Lernfortschritt löschen?</p>
@@ -1809,6 +1810,8 @@ document.addEventListener('keydown',e=>{if($('study').classList.contains('hidden
 
 // ---- Sync (Firebase Firestore, REST) ----
 const FB={project:'anna-mt',key:'AIzaSyDp4zv5onrzwBDlVlGsugTy6O6AhqjrpyA'};
+const FIXED='anna-maus-flieder-karteikarten-2026';
+st.code=FIXED;
 const docUrl=c=>`https://firestore.googleapis.com/v1/projects/${FB.project}/databases/(default)/documents/progress/${encodeURIComponent(c)}?key=${FB.key}`;
 const payload=()=>({p:st.p,ms:st.ms||[],day:st.day||null,resetAt:st.resetAt||0});
 function merge(r){
@@ -1834,7 +1837,7 @@ async function sync(){
     const w=await fetch(docUrl(st.code),{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),keepalive:true});
     if(!w.ok)throw new Error(w.status);
     st.lastSync=Date.now();save();
-    const d=new Date(st.lastSync);syncState('ok',`Verbunden mit „${st.code}“ · zuletzt ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')} Uhr`);
+    const d=new Date(st.lastSync);syncState('ok',`Synchronisiert · zuletzt ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')} Uhr`);
     if(!$('home').classList.contains('hidden'))home();
   }catch(e){syncState('err',`Sync gerade nicht möglich. Du kannst offline weiterlernen, es wird später abgeglichen. Im Claude-Link funktioniert Sync nicht, nur in der GitHub-Version.`)}
   syncBusy=false;
@@ -1850,7 +1853,6 @@ $('syncGo').onclick=()=>{
   m.classList.add('hidden');st.code=c;save();syncUI();sync();
 };
 $('syncNow').onclick=()=>sync();
-$('syncOut').onclick=()=>{st.code='';save();syncUI()};
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncSoon(300);else if(syncT){clearTimeout(syncT);sync()}});
 // Übertragungs-Code
 const enc=o=>'WSK1:'+btoa(unescape(encodeURIComponent(JSON.stringify(o))));
