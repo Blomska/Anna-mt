@@ -83,6 +83,13 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
   <div class="lbl"><span>Meilensteine bis zur Prüfung</span><b id="msNum"></b></div>
   <div class="ms" id="ms"></div>
 </section>
+
+<style>
+.move{display:block;text-decoration:none;background:linear-gradient(135deg,var(--acc),var(--lil2));color:#fff;border-radius:18px;padding:16px 18px;margin-bottom:16px;box-shadow:0 10px 24px -14px rgba(74,46,102,.7)}
+.move b{display:block;font:700 18px Outfit,sans-serif;margin-bottom:4px}
+.move span{font-size:14px;opacity:.95}
+</style>
+<a class="move hidden" id="move" href="https://blomska.github.io/Anna-mt/"><b>Bitte in die neue App umziehen 💜</b><span>Hier antippen: Dein Lernstand wird automatisch mitgenommen. Danach nur noch die neue App benutzen.</span></a>
 <div class="toast" id="toast"></div>
 <style>
 .pop{position:fixed;inset:0;background:rgba(40,24,56,.45);display:grid;place-items:center;padding:20px;z-index:20;animation:in .25s ease-out}
@@ -1742,7 +1749,7 @@ function home(){
   $('goAll').disabled=!pool().length;
   const k=ALL.filter(known).length;
   $('sub').textContent=`${ALL.length} Karten · ${k} sicher gelernt`;
-  plan();
+  plan();moveLink();
   show('home');
 }
 let curV='';function show(v){['home','study','done'].forEach(x=>$(x).classList.toggle('hidden',x!==v));['hero','plan'].forEach(x=>$(x).classList.toggle('hidden',v!=='home'));if(v!==curV)window.scrollTo(0,0);curV=v}
@@ -1828,7 +1835,8 @@ function merge(r){
 let syncT=null,syncBusy=false;
 function syncState(cls,txt){$('syncDot').className='dot '+cls;$('syncTxt').textContent=txt}
 async function sync(){
-  if(!st.code||syncBusy)return;syncBusy=true;syncState('busy','Synchronisiere …');
+  if(!st.code||syncBusy)return;
+  if(!onGithub){syncState('err','Im alten Link gibt es keinen Sync. Bitte oben auf „In die neue App umziehen“ tippen.');return}syncBusy=true;syncState('busy','Synchronisiere …');
   try{
     const g=await fetch(docUrl(st.code));
     if(g.ok){const j=await g.json();const s=j.fields&&j.fields.data&&j.fields.data.stringValue;if(s&&merge(JSON.parse(s)))save()}
@@ -1856,12 +1864,24 @@ $('syncNow').onclick=()=>sync();
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncSoon(300);else if(syncT){clearTimeout(syncT);sync()}});
 // Übertragungs-Code
 const enc=o=>'WSK1:'+btoa(unescape(encodeURIComponent(JSON.stringify(o))));
-const dec=s=>{s=s.trim();if(!s.startsWith('WSK1:'))throw 0;return JSON.parse(decodeURIComponent(escape(atob(s.slice(5)))))};
+const dec=s=>{s=String(s).replace(/\s+/g,'');const i=s.indexOf('WSK1:');if(i<0)throw 0;s=s.slice(i+5).replace(/[^A-Za-z0-9+/=]/g,'');return JSON.parse(decodeURIComponent(escape(atob(s))))};
 function xmsg(t){$('xferMsg').textContent=t;$('xferMsg').classList.remove('hidden')}
-$('xferCopy').onclick=async()=>{const c=enc(payload());$('xfer').value=c;
-  try{await navigator.clipboard.writeText(c);xmsg('Code kopiert. Jetzt auf dem anderen Gerät einfügen.')}catch(e){$('xfer').select();xmsg('Code steht im Feld. Bitte markieren und kopieren.')}};
+$('xferCopy').onclick=async()=>{const c=enc(payload());const ta=$('xfer');ta.value=c;
+  let ok=false;try{await navigator.clipboard.writeText(c);ok=true}catch(e){}
+  if(!ok){try{ta.focus();ta.select();ta.setSelectionRange(0,c.length);ok=document.execCommand('copy')}catch(e){}}
+  xmsg(ok?'Code kopiert. Jetzt in der neuen App einfügen.':'Kopieren wurde blockiert. Bitte lange ins Feld tippen → „Alles auswählen“ → „Kopieren“.')};
 $('xferIn').onclick=()=>{try{const r=dec($('xfer').value);merge(r);save();xmsg(`Übernommen: ${Object.keys(r.p||{}).length} Karten mit Lernstand. 💜`);syncSoon(0);home()}catch(e){xmsg('Der Code ist ungültig. Bitte vollständig einfügen.')}};
-syncUI();if(st.code){syncState('busy','Verbinde …');syncSoon(200)}
+
+// Umzug: Link trägt den Lernstand, neue App übernimmt ihn beim Öffnen
+const onGithub=/github\.io$/.test(location.hostname);
+function moveLink(){if(onGithub)return;const a=$('move');a.classList.remove('hidden');a.href='https://blomska.github.io/Anna-mt/#import='+enc(payload()).slice(5)}
+if(onGithub&&location.hash.startsWith('#import=')){
+  try{const r=dec('WSK1:'+location.hash.slice(8));merge(r);save();
+    setTimeout(()=>toast(`Umzug geklappt: ${Object.keys(r.p||{}).length} Karten übernommen 💜`,3500),600)}
+  catch(e){setTimeout(()=>toast('Der Umzugs-Link war unvollständig. Bitte nochmal antippen.',3500),600)}
+  try{history.replaceState(null,'',location.pathname)}catch(e){location.hash=''}
+}
+syncUI();if(!onGithub)syncState('err','Im alten Link gibt es keinen Sync. Bitte oben auf „In die neue App umziehen“ tippen.');else{syncState('busy','Verbinde …');syncSoon(200)}
 
 // einmalige Gym-Meldung (nur beim nächsten Öffnen, bis 7.12.)
 try{if(!localStorage.getItem('wsk-gym-1')&&today()<=dnum(2026,12,7)){$('gymPop').classList.remove('hidden');localStorage.setItem('wsk-gym-1','1')}}catch(e){}
