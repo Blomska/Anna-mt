@@ -208,6 +208,36 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
     <button data-mode="w" aria-pressed="false">Wissen</button>
     <button data-mode="f" aria-pressed="false">Fälle</button>
   </div>
+  <style>
+  .stk{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:14px}
+  .stk h3{font:700 16px Outfit,sans-serif;color:var(--plum);margin:0 0 4px}
+  .stk .sub{font-size:13px;color:var(--mute);margin:0 0 10px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 6px 0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:14px;font-weight:600;color:var(--plum)}
+  .chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+  .chip .x{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:14px;opacity:.7}
+  .chip.solo{padding:0 14px}
+  .selbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 0;padding-top:12px;border-top:1px dashed var(--line)}
+  .selbar span{flex:1 1 140px;font-size:14px}
+  .selbar span b{color:var(--plum)}
+  .sbtn{min-height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-size:14px;font-weight:600;color:var(--plum)}
+  .savebox{display:flex;gap:8px;margin-top:10px}
+  .savebox input{flex:1;min-width:0;font:16px Inter,sans-serif;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+  .tpw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:stretch}
+  .tplay{width:48px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--acc);font-size:16px;display:grid;place-items:center}
+  </style>
+  <section class="stk" id="stk">
+    <h3>Meine Lernstapel</h3>
+    <p class="sub">Stapel antippen = genau diese Themen lernen. ▶ neben einem Thema lernt nur dieses Thema.</p>
+    <div class="chips" id="chips"></div>
+    <div class="selbar">
+      <span id="selInfo"></span>
+      <button class="sbtn" id="selAll">Alle</button>
+      <button class="sbtn" id="selNone">Keine</button>
+      <button class="sbtn" id="selSave">＋ Als Stapel speichern</button>
+    </div>
+    <div class="savebox hidden" id="saveBox"><input id="stkName" maxlength="40" placeholder="Name, z. B. Hüfte + Knie" aria-label="Name des Stapels"><button class="btn pri" id="stkOk" style="flex:none;min-height:44px">Speichern</button></div>
+  </section>
   <p class="legend">Themen antippen, um sie an- oder abzuwählen. Ordner lassen sich auf- und zuklappen.</p>
   <div class="topics" id="topics"></div>
   <div class="row">
@@ -2213,8 +2243,13 @@ function home(){
     const nw=cs.filter(c=>!c.f).length,nf=cs.filter(c=>c.f).length;
     const k=cs.filter(known).length,d=cs.filter(c=>st.p[c.id]&&isDue(c)).length,nu=cs.filter(c=>!st.p[c.id]).length;
     const on=st.sel.includes(t.id);
-    return `<button class="tp" data-t="${t.id}" aria-pressed="${on}"><span class="box">${on?'✓':''}</span><span><b>${esc(t.name)}</b><small>${nw} Wissen · ${nf} Fälle · ${nu} neu</small><span class="bar"><i style="width:${cs.length?Math.round(k/cs.length*100):0}%"></i></span></span><span class="due">${d?d+' fällig':''}</span></button>`};
+    return `<div class="tpw"><button class="tp" data-t="${t.id}" aria-pressed="${on}"><span class="box">${on?'✓':''}</span><span><b>${esc(t.name)}</b><small>${nw} Wissen · ${nf} Fälle · ${nu} neu</small><span class="bar"><i style="width:${cs.length?Math.round(k/cs.length*100):0}%"></i></span></span><span class="due">${d?d+' fällig':''}</span></button><button class="tplay" data-play="${t.id}" aria-label="Nur ${esc(t.name)} lernen" title="Nur dieses Thema lernen">▶</button></div>`};
   st.closed=st.closed||[];
+  const S=(st.stacks&&st.stacks.list)||[];const same=(a,b)=>a.length===b.length&&a.every(x=>b.includes(x));
+  $('chips').innerHTML=S.length?S.map(s=>`<span class="chip ${same(s.sel,st.sel)?'on':''}"><button data-stk="${s.id}" style="color:inherit;font:inherit">${esc(s.name)}</button><button class="x" data-del="${s.id}" aria-label="Stapel ${esc(s.name)} löschen">✕</button></span>`).join(''):'<span style="font-size:14px;color:var(--mute)">Noch keine Stapel. Wähle Themen aus und tippe auf „Als Stapel speichern“.</span>';
+  const nSel=st.sel.length,nC=ALL.filter(c=>st.sel.includes(c.t)&&(st.mode==='all'||(st.mode==='f')==!!c.f)).length;
+  $('selInfo').innerHTML=`<b>${nSel}</b> von ${TOPICS.length} Themen gewählt · ${nC} Karten`;
+  $('selSave').disabled=!nSel;
   $('topics').innerHTML=FOLDERS.map(f=>{
     const ts=TOPICS.filter(t=>f.ids.includes(t.id));
     const cs=ALL.filter(c=>f.ids.includes(c.t)&&(st.mode==='all'||(st.mode==='f')==!!c.f));
@@ -2236,6 +2271,7 @@ function home(){
   $('examInfo').textContent=ex?`Letztes Ergebnis: ${String(ex.p).replace('.',',')} / ${ex.n}`:'10 zufällige Fälle mit Auswertung';
   $('goExam').disabled=!ALL.some(c=>c.f&&st.sel.includes(c.t));
   plan();moveLink();
+  if(!st.sel.length){$('goDue').textContent='Erst Themen wählen';$('goDue').disabled=true}
   show('home');
 }
 let curV='';function show(v){['home','study','done'].forEach(x=>$(x).classList.toggle('hidden',x!==v));['hero','plan'].forEach(x=>$(x).classList.toggle('hidden',v!=='home'));$('move').style.display=v==='home'?'':'none';if(v!==curV)window.scrollTo(0,0);curV=v}
@@ -2308,8 +2344,26 @@ document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.clo
 $('topics').addEventListener('click',e=>{
   const fa=e.target.closest('[data-all]');if(fa){const f=FOLDERS.find(x=>x.id===fa.dataset.all);const allOn=f.ids.every(i=>st.sel.includes(i));st.sel=allOn?st.sel.filter(i=>!f.ids.includes(i)):[...new Set([...st.sel,...f.ids])];save();home();return}
   const fo=e.target.closest('[data-fold]');if(fo){const id=fo.dataset.fold;st.closed=st.closed.includes(id)?st.closed.filter(x=>x!==id):[...st.closed,id];save();home();return}
+  const pl=e.target.closest('[data-play]');if(pl){startTopic(pl.dataset.play);return}
   const b=e.target.closest('.tp');if(!b)return;const t=b.dataset.t;st.sel=st.sel.includes(t)?st.sel.filter(x=>x!==t):[...st.sel,t];save();home()});
 $('goDue').onclick=()=>start(true);$('goAll').onclick=()=>start(false);
+function startTopic(id){
+  sess='learn';exam=[];
+  q=ALL.filter(c=>c.t===id&&(st.mode==='all'||(st.mode==='f')==!!c.f));
+  q=shuffle(q).sort((a,b)=>(isDue(b)-isDue(a))||(box(a)-box(b)));
+  total=q.length;doneN=0;next();
+}
+function stacksSave(list){st.stacks={u:Date.now(),list};save();syncSoon();home()}
+$('selAll').onclick=()=>{st.sel=TOPICS.map(t=>t.id);save();home()};
+$('selNone').onclick=()=>{st.sel=[];save();home()};
+$('selSave').onclick=()=>{$('saveBox').classList.toggle('hidden');$('stkName').value='';setTimeout(()=>$('stkName').focus(),50)};
+$('stkOk').onclick=()=>{const n=$('stkName').value.trim()||st.sel.map(i=>TOPICS.find(t=>t.id===i).short).slice(0,3).join(' + ');
+  const S=(st.stacks&&st.stacks.list)||[];$('saveBox').classList.add('hidden');
+  stacksSave(S.concat([{id:'s'+Date.now(),name:n,sel:st.sel.slice()}]));toast(`Stapel „${n}“ gespeichert 💜`)};
+$('stkName').addEventListener('keydown',e=>{if(e.key==='Enter')$('stkOk').click()});
+$('chips').addEventListener('click',e=>{const S=(st.stacks&&st.stacks.list)||[];
+  const d=e.target.closest('[data-del]');if(d){stacksSave(S.filter(s=>s.id!==d.dataset.del));return}
+  const s=e.target.closest('[data-stk]');if(s){const x=S.find(y=>y.id===s.dataset.stk);if(x){st.sel=x.sel.filter(i=>TOPICS.some(t=>t.id===i));save();home();toast(`Stapel „${x.name}“ aktiv`,1500)}}});
 $('goRed').onclick=()=>start(true,'red');$('goExam').onclick=()=>start(true,'exam');
 function examEnd(){
   const pts=exam.reduce((s,e)=>s+e.s,0),n=exam.length;
@@ -2360,7 +2414,7 @@ const FB={project:'anna-mt',key:'AIzaSyDp4zv5onrzwBDlVlGsugTy6O6AhqjrpyA'};
 const FIXED='anna-maus-flieder-karteikarten-2026';
 st.code=FIXED;
 const docUrl=c=>`https://firestore.googleapis.com/v1/projects/${FB.project}/databases/(default)/documents/progress/${encodeURIComponent(c)}?key=${FB.key}`;
-const payload=()=>({p:st.p,ms:st.ms||[],day:st.day||null,resetAt:st.resetAt||0,reports:st.reports||[],exams:st.exams||[]});
+const payload=()=>({p:st.p,ms:st.ms||[],day:st.day||null,resetAt:st.resetAt||0,reports:st.reports||[],exams:st.exams||[],stacks:st.stacks||null});
 const unionTs=(a,b)=>{const m=new Map();[...(a||[]),...(b||[])].forEach(x=>m.set(x.ts||x.d,x));return [...m.values()].sort((x,y)=>(x.ts||x.d)-(y.ts||y.d))};
 function merge(r){
   if(!r)return false;let ch=false;
@@ -2370,6 +2424,7 @@ function merge(r){
     if(!a||(b.u||0)>(a.u||0)||((b.u||0)===(a.u||0)&&b.b>a.b)){st.p[k]=b;ch=true}}
   const rp=unionTs(st.reports,r.reports);if(rp.length!==(st.reports||[]).length){st.reports=rp;ch=true}
   const xs=unionTs(st.exams,r.exams).slice(-20);if(xs.length!==(st.exams||[]).length){st.exams=xs;ch=true}
+  if(r.stacks&&(!st.stacks||(r.stacks.u||0)>(st.stacks.u||0))){st.stacks=r.stacks;ch=true}
   const ms=[...new Set([...(st.ms||[]),...(r.ms||[])])];if(ms.length!==(st.ms||[]).length){st.ms=ms;ch=true}
   if(r.day&&st.day&&r.day.d===st.day.d&&r.day.n>st.day.n){st.day.n=r.day.n;st.day.g=Math.max(st.day.g,r.day.g);ch=true}
   else if(r.day&&(!st.day||r.day.d>st.day.d)){st.day=r.day;ch=true}
