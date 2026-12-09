@@ -97,6 +97,26 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .pop h2{font-size:24px;color:var(--plum);margin:6px 0 8px}
 .pop p{margin:0 0 18px;color:var(--ink);font-size:16px}
 </style>
+<div class="pop hidden" id="newsPop" role="dialog" aria-modal="true" aria-labelledby="newsH">
+  <div class="box" style="text-align:left;max-height:88vh;overflow:auto">
+    <div style="display:flex;gap:12px;align-items:center;margin-bottom:6px"><svg viewBox="0 0 110 130" id="lilac3" style="width:54px;height:64px;flex:none" aria-hidden="true"></svg><div><p style="margin:0;color:var(--acc);font:600 14px Outfit,sans-serif">Hallo Anna Maus 💜</p><h2 id="newsH" style="margin:2px 0 0;font-size:22px">Neu in deiner App</h2></div></div>
+    <p style="font-size:15px;margin:10px 0 6px"><b>Neue Themen</b>, jetzt 487 Karten:</p>
+    <ul style="margin:0 0 12px;padding-left:20px;font-size:15px;line-height:1.5">
+      <li>Pathologie <b>Hüfte</b>, <b>Knie</b> und <b>Fuß & Sprunggelenk</b></li>
+      <li>Die <b>5 Beckendurchtritte</b> beim ISG</li>
+      <li>Neuer Ordner <b>„Pathologien Becken & Beine“</b></li>
+    </ul>
+    <p style="font-size:15px;margin:0 0 6px"><b>Neue Funktionen:</b></p>
+    <ul style="margin:0 0 16px;padding-left:20px;font-size:15px;line-height:1.55">
+      <li><b>🚩 Red-Flag-Runde:</b> alle Notfälle und „sofort zum Arzt“-Karten auf einen Blick</li>
+      <li><b>🩺 Probeprüfung:</b> 10 zufällige Fälle mit Auswertung deiner schwächsten Themen</li>
+      <li><b>🔊 Vorlesen:</b> das Handy liest dir Frage und Antwort vor</li>
+      <li><b>✏️ Karte falsch?</b> Melde Fehler direkt auf der Karte, sie werden korrigiert</li>
+      <li><b>Skizzen</b> zu CCD-Winkel, Impingement, Meniskus, Weber, Bandscheibenstadien und Myelon</li>
+    </ul>
+    <button class="btn pri" id="newsOk" style="width:100%">Super, los geht's! 🌸</button>
+  </div>
+</div>
 <div class="pop hidden" id="gymPop" role="dialog" aria-modal="true" aria-labelledby="gymH">
   <div class="box">
     <svg viewBox="0 0 200 190" width="170" height="160" aria-label="Gezeichneter Mini Australian Shepherd">
@@ -195,6 +215,18 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
     <button class="btn sec" id="goAll">Alle gemischt</button>
   </div>
   <style>
+  .modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+  .mode{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;min-height:84px}
+  .mode b{font:700 16px Outfit,sans-serif;color:var(--plum)}
+  .mode small{font-size:13px;color:var(--mute);line-height:1.35}
+  .mode.red{border-color:light-dark(#f1c4cf,#5a2a37);background:light-dark(#fff4f6,#2a1820)}
+  .mode.red b{color:light-dark(#c0304f,#ff8fa6)}
+  </style>
+  <div class="modes">
+    <button class="mode red" id="goRed"><b>🚩 Red-Flag-Runde</b><small id="redInfo"></small></button>
+    <button class="mode" id="goExam"><b>🩺 Probeprüfung</b><small id="examInfo">10 zufällige Fälle</small></button>
+  </div>
+  <style>
   .sync{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:18px}
   .sync h3{font-size:17px;color:var(--plum);display:flex;align-items:center;gap:8px;margin-bottom:6px}
   .sync h3 svg{width:22px;height:22px;flex:none}
@@ -248,6 +280,14 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .kk .tab{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:10px 16px;border-bottom:1px dashed var(--line);font-size:13px;color:var(--mute)}
 .kk .tag{font-weight:600;color:var(--acc)}
 .kk .tag.fall{color:var(--plum)}
+.kk .tag.red{color:light-dark(#c0304f,#ff8fa6)}
+.kk .tools{display:flex;gap:4px;align-items:center}
+.kk .tools button{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;color:var(--plum);border:1px solid var(--line);background:var(--bg);font-size:16px}
+.kk .tools button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.kk .meta{flex:1;text-align:right;padding-right:6px}
+.sk{margin:0 0 14px;padding:10px;border-radius:14px;background:var(--card);border:1px solid var(--line);white-space:normal}
+.sk svg{width:100%;height:auto;display:block}
+.sk figcaption{font-size:12px;color:var(--mute);margin-top:4px}
 .kk .q{padding:20px 18px 22px;font-size:18px;line-height:1.5;font-weight:500}
 .kk .q.case{font-size:17px;font-weight:400}
 .kk .a{padding:18px;border-top:1px solid var(--line);background:light-dark(#fffdfc,#1d1621);font-size:16px;line-height:1.6;white-space:pre-line}
@@ -266,9 +306,9 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
   <article class="kk" id="card"></article>
   <button class="show" id="show">Antwort zeigen</button>
   <div class="rate hidden" id="rate">
-    <button class="r0" data-r="0">Nochmal<small>gleich wieder</small></button>
-    <button class="r1" data-r="1">Schwer<small>morgen</small></button>
-    <button class="r2" data-r="2">Gewusst<small id="nextInt">später</small></button>
+    <button class="r0" data-r="0"><span id="l0">Nochmal</span><small id="s0">gleich wieder</small></button>
+    <button class="r1" data-r="1"><span id="l1">Schwer</span><small id="s1">morgen</small></button>
+    <button class="r2" data-r="2"><span id="l2">Gewusst</span><small id="nextInt">später</small></button>
   </div>
 </section>
 
@@ -278,8 +318,17 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .done svg{width:120px;height:140px;margin-bottom:8px}
 .done p{color:var(--mute);margin:0 0 24px}
 </style>
+<div class="pop hidden" id="repPop" role="dialog" aria-modal="true" aria-labelledby="repH">
+  <div class="box" style="text-align:left">
+    <h2 id="repH" style="font-size:20px">Karte falsch? ✏️</h2>
+    <p style="font-size:14px;color:var(--mute);margin-bottom:10px">Schreib kurz, was nicht stimmt oder anders im Unterricht war. Die Karte wird dann korrigiert.</p>
+    <p id="repQ" style="font-size:13px;background:var(--bg);border-radius:10px;padding:8px 10px;margin-bottom:10px"></p>
+    <textarea id="repTxt" style="width:100%;min-height:100px;font:16px Inter,sans-serif;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:12px" placeholder="z. B. Im Unterricht hieß es …"></textarea>
+    <div class="row"><button class="btn sec" id="repNo">Abbrechen</button><button class="btn pri" id="repGo">Senden</button></div>
+  </div>
+</div>
 <section id="done" class="hidden">
-  <div class="done"><svg viewBox="0 0 110 130" id="lilac2" aria-hidden="true"></svg><h2 id="doneH">Geschafft!</h2><p id="doneTxt"></p><button class="btn pri" id="back" style="max-width:280px;width:100%">Zur Übersicht</button></div>
+  <div class="done"><svg viewBox="0 0 110 130" id="lilac2" aria-hidden="true"></svg><h2 id="doneH">Geschafft!</h2><p id="doneTxt"></p><div id="examRes" style="text-align:left;margin:-8px 0 22px"></div><button class="btn pri" id="back" style="max-width:280px;width:100%">Zur Übersicht</button></div>
 </section>
 
 </div>
@@ -2062,6 +2111,8 @@ Bei zunehmendem Muskelschmerz, Schwellung, Parästhesien: Kompartmentsyndrom bed
 Abgrenzung: Gürtel und Fettschürze drücken typischerweise auf den N. cutaneus femoris lateralis in der Lacuna musculorum (lateraler Oberschenkel, ohne motorische Ausfälle).`},
 );
 
+const SK={"stadien": "<svg viewBox=\"0 0 520 140\" role=\"img\" aria-label=\"Skizze der fünf Stadien der Bandscheiben-Pathomorphologie\"><ellipse cx=\"55\" cy=\"52\" rx=\"42\" ry=\"25\" fill=\"var(--lil3)\" stroke=\"var(--lil2)\" stroke-width=\"2\"/><ellipse cx=\"55\" cy=\"48\" rx=\"14\" ry=\"10\" fill=\"var(--acc)\"/><text x=\"55\" y=\"128\" font-size=\"12\" text-anchor=\"middle\" fill=\"var(--ink)\" font-weight=\"500\" font-family=\"Inter,sans-serif\">Bulging Disc</text><ellipse cx=\"157\" cy=\"52\" rx=\"38\" ry=\"28\" fill=\"var(--lil3)\" stroke=\"var(--lil2)\" stroke-width=\"2\"/><ellipse cx=\"157\" cy=\"48\" rx=\"14\" ry=\"10\" fill=\"var(--acc)\"/><path d=\"M153 55 L154 70 L160 70 L161 55Z\" fill=\"var(--acc)\"/><text x=\"157\" y=\"128\" font-size=\"12\" text-anchor=\"middle\" fill=\"var(--ink)\" font-weight=\"500\" font-family=\"Inter,sans-serif\">kl. Protrusion</text><ellipse cx=\"259\" cy=\"80\" rx=\"13\" ry=\"7\" fill=\"var(--lil3)\" stroke=\"var(--lil2)\" stroke-width=\"2\"/><ellipse cx=\"259\" cy=\"52\" rx=\"38\" ry=\"28\" fill=\"var(--lil3)\" stroke=\"var(--lil2)\" stroke-width=\"2\"/><ellipse cx=\"259\" cy=\"80\" rx=\"11\" ry=\"5\" fill=\"var(--lil3)\"/><ellipse cx=\"259\" cy=\"48\" rx=\"14\" ry=\"10\" fill=\"var(--acc)\"/><path d=\"M255 55 L256 83 L262 83 L263 55Z\" fill=\"var(--acc)\"/><text x=\"259\" y=\"128\" font-size=\"12\" text-anchor=\"middle\" fill=\"var(--ink)\" font-weight=\"500\" font-family=\"Inter,sans-serif\">gr. Protrusion</text><ellipse cx=\"361\" cy=\"52\" rx=\"38\" ry=\"28\" fill=\"var(--lil3)\" stroke=\"var(--lil2)\" stroke-width=\"2\"/><ellipse cx=\"361\" cy=\"48\" rx=\"14\" ry=\"10\" fill=\"var(--acc)\"/><path d=\"M357 55 L358 82 L364 82 L365 55Z\" fill=\"var(--acc)\"/><ellipse cx=\"361\" cy=\"89\" rx=\"10\" ry=\"7\" fill=\"var(--acc)\"/><text x=\"361\" y=\"128\" font-size=\"12\" text-anchor=\"middle\" fill=\"var(--ink)\" font-weight=\"500\" font-family=\"Inter,sans-serif\">Prolaps</text><ellipse cx=\"463\" cy=\"52\" rx=\"38\" ry=\"28\" fill=\"var(--lil3)\" stroke=\"var(--lil2)\" stroke-width=\"2\"/><ellipse cx=\"463\" cy=\"48\" rx=\"14\" ry=\"10\" fill=\"var(--acc)\"/><path d=\"M459 55 L460 74 L466 74 L467 55Z\" fill=\"var(--acc)\"/><ellipse cx=\"471\" cy=\"102\" rx=\"9\" ry=\"6\" fill=\"var(--acc)\"/><text x=\"463\" y=\"128\" font-size=\"12\" text-anchor=\"middle\" fill=\"var(--ink)\" font-weight=\"500\" font-family=\"Inter,sans-serif\">Sequester</text><text x=\"512\" y=\"13\" font-size=\"11\" text-anchor=\"end\" fill=\"var(--mute)\" font-weight=\"400\" font-family=\"Inter,sans-serif\">unten = dorsal</text></svg>", "ccd": "<svg viewBox=\"0 0 480 205\" role=\"img\" aria-label=\"Skizze CCD-Winkel: Coxa vara, normal, Coxa valga\"><line x1=\"95\" y1=\"175\" x2=\"95\" y2=\"100\" stroke=\"var(--lil1)\" stroke-width=\"24\" stroke-linecap=\"round\"/><line x1=\"95\" y1=\"100\" x2=\"37.5\" y2=\"76.8\" stroke=\"var(--lil1)\" stroke-width=\"17\" stroke-linecap=\"round\"/><circle cx=\"37.5\" cy=\"76.8\" r=\"19\" fill=\"var(--lil1)\" stroke=\"var(--lil2)\" stroke-width=\"2\"/><line x1=\"95\" y1=\"100\" x2=\"95\" y2=\"168\" stroke=\"var(--plum)\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><line x1=\"95\" y1=\"100\" x2=\"37.5\" y2=\"76.8\" stroke=\"var(--plum)\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><path d=\"M95 126 A26 26 0 0 1 70.9 90.3\" fill=\"none\" stroke=\"var(--acc)\" stroke-width=\"3\"/><text x=\"95\" y=\"197\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"var(--plum)\" font-weight=\"600\" font-family=\"Inter,sans-serif\">Coxa vara < 120°</text><line x1=\"245\" y1=\"175\" x2=\"245\" y2=\"100\" stroke=\"var(--lil1)\" stroke-width=\"24\" stroke-linecap=\"round\"/><line x1=\"245\" y1=\"100\" x2=\"195.5\" y2=\"62.7\" stroke=\"var(--lil1)\" stroke-width=\"17\" stroke-linecap=\"round\"/><circle cx=\"195.5\" cy=\"62.7\" r=\"19\" fill=\"var(--lil1)\" stroke=\"var(--lil2)\" stroke-width=\"2\"/><line x1=\"245\" y1=\"100\" x2=\"245\" y2=\"168\" stroke=\"var(--plum)\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><line x1=\"245\" y1=\"100\" x2=\"195.5\" y2=\"62.7\" stroke=\"var(--plum)\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><path d=\"M245 126 A26 26 0 0 1 224.2 84.4\" fill=\"none\" stroke=\"var(--lil2)\" stroke-width=\"3\"/><text x=\"245\" y=\"197\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"var(--plum)\" font-weight=\"600\" font-family=\"Inter,sans-serif\">normal ≈ 125°</text><line x1=\"395\" y1=\"175\" x2=\"395\" y2=\"100\" stroke=\"var(--lil1)\" stroke-width=\"24\" stroke-linecap=\"round\"/><line x1=\"395\" y1=\"100\" x2=\"364.0\" y2=\"46.3\" stroke=\"var(--lil1)\" stroke-width=\"17\" stroke-linecap=\"round\"/><circle cx=\"364.0\" cy=\"46.3\" r=\"19\" fill=\"var(--lil1)\" stroke=\"var(--lil2)\" stroke-width=\"2\"/><line x1=\"395\" y1=\"100\" x2=\"395\" y2=\"168\" stroke=\"var(--plum)\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><line x1=\"395\" y1=\"100\" x2=\"364.0\" y2=\"46.3\" stroke=\"var(--plum)\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><path d=\"M395 126 A26 26 0 0 1 382.0 77.5\" fill=\"none\" stroke=\"var(--acc)\" stroke-width=\"3\"/><text x=\"395\" y=\"197\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"var(--plum)\" font-weight=\"600\" font-family=\"Inter,sans-serif\">Coxa valga > 140°</text></svg>", "campincer": "<svg viewBox=\"0 0 480 175\" role=\"img\" aria-label=\"Skizze CAM-, Pincer- und kombiniertes Impingement\"><line x1=\"100\" y1=\"80\" x2=\"138\" y2=\"140\" stroke=\"var(--lil1)\" stroke-width=\"28\" stroke-linecap=\"round\"/><circle cx=\"90\" cy=\"70\" r=\"30\" fill=\"var(--lil1)\" stroke=\"var(--lil2)\" stroke-width=\"2\"/><path d=\"M52.1 66.7 A38 38 0 0 1 127.9 66.7\" fill=\"none\" stroke=\"var(--plum)\" stroke-width=\"9\" stroke-linecap=\"round\"/><circle cx=\"117\" cy=\"92\" r=\"10\" fill=\"var(--acc)\"/><text x=\"100\" y=\"165\" font-size=\"13\" text-anchor=\"middle\" fill=\"var(--plum)\" font-weight=\"600\" font-family=\"Inter,sans-serif\">CAM</text><line x1=\"250\" y1=\"80\" x2=\"288\" y2=\"140\" stroke=\"var(--lil1)\" stroke-width=\"28\" stroke-linecap=\"round\"/><circle cx=\"240\" cy=\"70\" r=\"30\" fill=\"var(--lil1)\" stroke=\"var(--lil2)\" stroke-width=\"2\"/><path d=\"M202.1 66.7 A38 38 0 0 1 277.9 66.7\" fill=\"none\" stroke=\"var(--plum)\" stroke-width=\"9\" stroke-linecap=\"round\"/><path d=\"M277.9 66.7 A38 38 0 0 1 274.4 86.1\" fill=\"none\" stroke=\"var(--acc)\" stroke-width=\"9\" stroke-linecap=\"round\"/><text x=\"250\" y=\"165\" font-size=\"13\" text-anchor=\"middle\" fill=\"var(--plum)\" font-weight=\"600\" font-family=\"Inter,sans-serif\">Pincer</text><line x1=\"400\" y1=\"80\" x2=\"438\" y2=\"140\" stroke=\"var(--lil1)\" stroke-width=\"28\" stroke-linecap=\"round\"/><circle cx=\"390\" cy=\"70\" r=\"30\" fill=\"var(--lil1)\" stroke=\"var(--lil2)\" stroke-width=\"2\"/><path d=\"M352.1 66.7 A38 38 0 0 1 427.9 66.7\" fill=\"none\" stroke=\"var(--plum)\" stroke-width=\"9\" stroke-linecap=\"round\"/><circle cx=\"417\" cy=\"92\" r=\"10\" fill=\"var(--acc)\"/><path d=\"M427.9 66.7 A38 38 0 0 1 424.4 86.1\" fill=\"none\" stroke=\"var(--acc)\" stroke-width=\"9\" stroke-linecap=\"round\"/><text x=\"400\" y=\"165\" font-size=\"13\" text-anchor=\"middle\" fill=\"var(--plum)\" font-weight=\"600\" font-family=\"Inter,sans-serif\">Kombiniert</text><text x=\"470\" y=\"14\" font-size=\"11\" text-anchor=\"end\" fill=\"var(--mute)\" font-weight=\"400\" font-family=\"Inter,sans-serif\">Pfanne</text></svg>", "meniskus": "<svg viewBox=\"0 0 430 250\" role=\"img\" aria-label=\"Skizze Meniskus von oben mit Durchblutungszonen\"><ellipse cx=\"215\" cy=\"100\" rx=\"205\" ry=\"92\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"2\"/><path d=\"M152.7 141.4 A54 54 0 1 1 152.7 58.6\" fill=\"none\" stroke=\"#d9506f\" stroke-width=\"10\"/><path d=\"M146.3 133.7 A44 44 0 1 1 146.3 66.3\" fill=\"none\" stroke=\"#f0a3b6\" stroke-width=\"10\"/><path d=\"M139.9 126.0 A34 34 0 1 1 139.9 74.0\" fill=\"none\" stroke=\"#fbe6ec\" stroke-width=\"10\"/><text x=\"118\" y=\"178\" font-size=\"12\" text-anchor=\"middle\" fill=\"var(--plum)\" font-weight=\"600\" font-family=\"Inter,sans-serif\">medial (Innenmeniskus)</text><path d=\"M261.3 81.5 A54 54 0 1 1 261.3 118.5\" fill=\"none\" stroke=\"#d9506f\" stroke-width=\"10\"/><path d=\"M270.7 85.0 A44 44 0 1 1 270.7 115.0\" fill=\"none\" stroke=\"#f0a3b6\" stroke-width=\"10\"/><path d=\"M280.1 88.4 A34 34 0 1 1 280.1 111.6\" fill=\"none\" stroke=\"#fbe6ec\" stroke-width=\"10\"/><text x=\"312\" y=\"178\" font-size=\"12\" text-anchor=\"middle\" fill=\"var(--plum)\" font-weight=\"600\" font-family=\"Inter,sans-serif\">lateral (Außenmeniskus)</text><rect x=\"14\" y=\"210\" width=\"14\" height=\"14\" rx=\"3\" fill=\"#d9506f\" stroke=\"var(--line)\"/><text x=\"34\" y=\"222\" font-size=\"11\" text-anchor=\"start\" fill=\"var(--ink)\" font-weight=\"400\" font-family=\"Inter,sans-serif\">rot-rot: gut durchblutet</text><rect x=\"190\" y=\"210\" width=\"14\" height=\"14\" rx=\"3\" fill=\"#f0a3b6\" stroke=\"var(--line)\"/><text x=\"210\" y=\"222\" font-size=\"11\" text-anchor=\"start\" fill=\"var(--ink)\" font-weight=\"400\" font-family=\"Inter,sans-serif\">rot-weiß</text><rect x=\"280\" y=\"210\" width=\"14\" height=\"14\" rx=\"3\" fill=\"#fbe6ec\" stroke=\"var(--line)\"/><text x=\"300\" y=\"222\" font-size=\"11\" text-anchor=\"start\" fill=\"var(--ink)\" font-weight=\"400\" font-family=\"Inter,sans-serif\">weiß-weiß: kaum</text></svg>", "weber": "<svg viewBox=\"0 0 400 260\" role=\"img\" aria-label=\"Skizze Weber-Einteilung A, B, C an der Fibula\"><path d=\"M60 10 L160 10 L165 190 Q160 215 140 220 L120 218 L112 232 L95 220 L70 212 Z\" fill=\"var(--lil3)\" stroke=\"var(--lil2)\" stroke-width=\"2\"/><path d=\"M190 10 L210 10 L214 200 Q214 232 200 236 Q186 230 186 205 Z\" fill=\"var(--lil3)\" stroke=\"var(--lil2)\" stroke-width=\"2\"/><path d=\"M95 225 Q150 212 200 236 Q170 252 120 250 Q96 246 95 225Z\" fill=\"var(--lil1)\" opacity=\".8\"/><line x1=\"165\" y1=\"165\" x2=\"188\" y2=\"161\" stroke=\"var(--plum)\" stroke-width=\"2.5\"/><line x1=\"165\" y1=\"172\" x2=\"188\" y2=\"168\" stroke=\"var(--plum)\" stroke-width=\"2.5\"/><line x1=\"165\" y1=\"179\" x2=\"188\" y2=\"175\" stroke=\"var(--plum)\" stroke-width=\"2.5\"/><line x1=\"165\" y1=\"186\" x2=\"188\" y2=\"182\" stroke=\"var(--plum)\" stroke-width=\"2.5\"/><text x=\"176\" y=\"158\" font-size=\"10.5\" text-anchor=\"middle\" fill=\"var(--plum)\" font-weight=\"600\" font-family=\"Inter,sans-serif\">Syndesmose</text><line x1=\"180\" y1=\"218\" x2=\"222\" y2=\"206\" stroke=\"var(--acc)\" stroke-width=\"3\" stroke-dasharray=\"5 3\"/><text x=\"232\" y=\"216\" font-size=\"16\" text-anchor=\"start\" fill=\"var(--acc)\" font-weight=\"700\" font-family=\"Inter,sans-serif\">A</text><text x=\"252\" y=\"216\" font-size=\"10.5\" text-anchor=\"start\" fill=\"var(--ink)\" font-weight=\"400\" font-family=\"Inter,sans-serif\">unterhalb der Syndesmose</text><line x1=\"180\" y1=\"184\" x2=\"222\" y2=\"172\" stroke=\"var(--acc)\" stroke-width=\"3\" stroke-dasharray=\"5 3\"/><text x=\"232\" y=\"182\" font-size=\"16\" text-anchor=\"start\" fill=\"var(--acc)\" font-weight=\"700\" font-family=\"Inter,sans-serif\">B</text><text x=\"252\" y=\"182\" font-size=\"10.5\" text-anchor=\"start\" fill=\"var(--ink)\" font-weight=\"400\" font-family=\"Inter,sans-serif\">auf Höhe der Syndesmose</text><line x1=\"180\" y1=\"106\" x2=\"222\" y2=\"94\" stroke=\"var(--acc)\" stroke-width=\"3\" stroke-dasharray=\"5 3\"/><text x=\"232\" y=\"104\" font-size=\"16\" text-anchor=\"start\" fill=\"var(--acc)\" font-weight=\"700\" font-family=\"Inter,sans-serif\">C</text><text x=\"252\" y=\"104\" font-size=\"10.5\" text-anchor=\"start\" fill=\"var(--ink)\" font-weight=\"400\" font-family=\"Inter,sans-serif\">oberhalb der Syndesmose</text><text x=\"110\" y=\"250\" font-size=\"10.5\" text-anchor=\"middle\" fill=\"var(--mute)\" font-weight=\"400\" font-family=\"Inter,sans-serif\">Talus</text><text x=\"110\" y=\"30\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--mute)\" font-weight=\"400\" font-family=\"Inter,sans-serif\">Tibia</text><text x=\"200\" y=\"30\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--mute)\" font-weight=\"400\" font-family=\"Inter,sans-serif\">Fibula</text></svg>", "myelo": "<svg viewBox=\"0 0 340 215\" role=\"img\" aria-label=\"Skizze Faseranordnung im Myelon: sakral außen, zervikal innen\"><circle cx=\"120\" cy=\"105\" r=\"92\" fill=\"none\" stroke=\"var(--plum)\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><circle cx=\"120\" cy=\"105\" r=\"78\" fill=\"var(--lil2)\"/><circle cx=\"120\" cy=\"105\" r=\"56\" fill=\"var(--lil1)\"/><circle cx=\"120\" cy=\"105\" r=\"34\" fill=\"var(--lil3)\"/><text x=\"120\" y=\"42\" font-size=\"12\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"700\" font-family=\"Inter,sans-serif\">sakral</text><text x=\"120\" y=\"64\" font-size=\"12\" text-anchor=\"middle\" fill=\"var(--plum)\" font-weight=\"700\" font-family=\"Inter,sans-serif\">lumbal</text><text x=\"120\" y=\"110\" font-size=\"12\" text-anchor=\"middle\" fill=\"var(--plum)\" font-weight=\"700\" font-family=\"Inter,sans-serif\">zervikal</text><text x=\"120\" y=\"208\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--mute)\" font-weight=\"400\" font-family=\"Inter,sans-serif\">Dura mater</text><path d=\"M330 60 L226 80\" stroke=\"var(--acc)\" stroke-width=\"3\" marker-end=\"url(#ar)\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"var(--acc)\"/></marker></defs><text x=\"334\" y=\"40\" font-size=\"11.5\" text-anchor=\"end\" fill=\"var(--acc)\" font-weight=\"700\" font-family=\"Inter,sans-serif\">Druck von außen</text><text x=\"334\" y=\"54\" font-size=\"11\" text-anchor=\"end\" fill=\"var(--ink)\" font-weight=\"400\" font-family=\"Inter,sans-serif\">→ zuerst sakral</text><text x=\"334\" y=\"150\" font-size=\"11.5\" text-anchor=\"end\" fill=\"var(--acc)\" font-weight=\"700\" font-family=\"Inter,sans-serif\">Druck von innen</text><text x=\"334\" y=\"164\" font-size=\"11\" text-anchor=\"end\" fill=\"var(--ink)\" font-weight=\"400\" font-family=\"Inter,sans-serif\">→ zuerst zervikal</text><path d=\"M140 112 L222 150\" stroke=\"var(--acc)\" stroke-width=\"3\" marker-end=\"url(#ar)\"/></svg>"};
+
 {
 const INT=[0,1,2,4,8,16,32]; // Tage je Box
 const KEY='wsk-karten-v1';
@@ -2179,14 +2230,22 @@ function home(){
   $('goAll').disabled=!pool().length;
   const k=ALL.filter(known).length;
   $('sub').textContent=`${ALL.length} Karten · ${k} sicher gelernt`;
+  const reds=ALL.filter(c=>st.sel.includes(c.t)&&isRed(c)).length;
+  $('redInfo').textContent=`${reds} Karten mit Notfällen & Arzt-Überweisung`;$('goRed').disabled=!reds;
+  const ex=(st.exams||[]).slice(-1)[0];
+  $('examInfo').textContent=ex?`Letztes Ergebnis: ${String(ex.p).replace('.',',')} / ${ex.n}`:'10 zufällige Fälle mit Auswertung';
+  $('goExam').disabled=!ALL.some(c=>c.f&&st.sel.includes(c.t));
   plan();moveLink();
   show('home');
 }
-let curV='';function show(v){['home','study','done'].forEach(x=>$(x).classList.toggle('hidden',x!==v));['hero','plan'].forEach(x=>$(x).classList.toggle('hidden',v!=='home'));if(v!==curV)window.scrollTo(0,0);curV=v}
+let curV='';function show(v){['home','study','done'].forEach(x=>$(x).classList.toggle('hidden',x!==v));['hero','plan'].forEach(x=>$(x).classList.toggle('hidden',v!=='home'));$('move').style.display=v==='home'?'':'none';if(v!==curV)window.scrollTo(0,0);curV=v}
 let q=[],cur=null,total=0,doneN=0;
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function start(main){
+function start(main,kind){
+  sess=kind||'learn';exam=[];
   const p=pool();
+  if(sess==='red'){q=shuffle(ALL.filter(c=>st.sel.includes(c.t)&&isRed(c))).sort((a,b)=>box(a)-box(b));total=q.length;doneN=0;next();return}
+  if(sess==='exam'){q=shuffle(ALL.filter(c=>c.f&&st.sel.includes(c.t))).slice(0,10);total=q.length;doneN=0;next();return}
   if(!main)q=shuffle(p.slice());
   else if(mode==='spurt'){const seen=p.filter(c=>st.p[c.id]);q=shuffle(seen.length?seen:p.slice()).sort((a,b)=>box(a)-box(b))}
   else if(mode==='due')q=shuffle(p.filter(c=>st.p[c.id]&&isDue(c))).sort((a,b)=>box(a)-box(b));
@@ -2198,6 +2257,11 @@ function start(main){
   }
   total=q.length;doneN=0;next();
 }
+const RED_RE=/red flag|notfall|notarzt|sofort (zum|ärztlich|arzt)|\beile\b|zum arzt|→ arzt|keine mt/i;
+const isRed=c=>RED_RE.test(c.q+' '+c.a);
+const SK_MAP=[['Nenne die 5 Stadien der BS','stadien'],['Was ist der CCD-Winkel','ccd'],['Coxa valga: Ursache','ccd'],['Coxa vara: Befund','ccd'],['CAM- vs. Pincer-Deformität','campincer'],['CAM-Impingement: Ursache','campincer'],['Pincer-Impingement: Ursache','campincer'],['Meniskus: Symptome, Kollagen','meniskus'],['Weber-Frakturen','weber'],['Wie sind die Fasern im ventralen','myelo'],['Warum treten bei Druck von außen zuerst sakrale','myelo']];
+const skOf=c=>{const m=SK_MAP.find(([s])=>c.q.startsWith(s));return m?SK[m[1]]:''};
+let sess='learn',exam=[];
 function fmt(a){
   return a.split('\n').map(l=>{
     let s=esc(l);
@@ -2206,27 +2270,38 @@ function fmt(a){
     return m?`<strong>${m[1]}:</strong>${m[2]}`:s}).join('\n');
 }
 function next(){
+  if(!q.length&&sess==='exam'&&exam.length){examEnd();return}
+  $('examRes').innerHTML='';
   if(!q.length){syncSoon(0);lilac($('lilac2'),progress());$('doneH').textContent=pick(DONE);$('doneTxt').textContent=`${doneN} Karten bearbeitet. ${pick(MOT)}`;show('done');save();return}
   cur=q.shift();
   const t=TOPICS.find(x=>x.id===cur.t);
   const p=st.p[cur.id];
   const ext=cur.e||/➕/.test(cur.a);
-  $('card').outerHTML=`<article class="kk" id="card"><div class="tab"><span class="tag ${cur.f?'fall':''}">${cur.f?'Fallbeispiel':'Wissen'}</span><span>${esc(t.short)}${p?` · Stufe ${p.b}`:' · neu'}</span></div><div class="q ${cur.f?'case':''}">${esc(cur.q)}${cur.f?'<br><br><strong style="color:var(--plum)">Was liegt vor und wie gehst du vor?</strong>':''}</div><div class="a hidden" id="ans">${cur.e?'<span class="ext">➕ Ergänzung, nicht aus dem Skript</span>\n':''}${fmt(cur.a)}</div></article>`;
+  const tag=sess==='exam'?'Probeprüfung':sess==='red'?'🚩 Red Flag':cur.f?'Fallbeispiel':'Wissen';
+  const sk=skOf(cur);
+  $('card').outerHTML=`<article class="kk" id="card"><div class="tab"><span class="tag ${sess==='red'?'red':cur.f?'fall':''}">${tag}</span><span class="meta">${esc(t.short)}${sess==='exam'?'':p?` · Stufe ${p.b}`:' · neu'}</span><span class="tools">${hasTTS?'<button id="ttsB" aria-label="Vorlesen" title="Vorlesen">🔊</button>':''}<button id="repB" aria-label="Karte falsch melden" title="Karte falsch?">✏️</button></span></div><div class="q ${cur.f?'case':''}">${esc(cur.q)}${cur.f?'<br><br><strong style="color:var(--plum)">Was liegt vor und wie gehst du vor?</strong>':''}</div><div class="a hidden" id="ans">${sk?`<figure class="sk">${sk}<figcaption>Skizze, vereinfacht</figcaption></figure>`:''}${cur.e?'<span class="ext">➕ Ergänzung, nicht aus dem Skript</span>\n':''}${fmt(cur.a)}</div></article>`;
   const b=(p||{b:0}).b;$('nextInt').textContent=`in ${INT[Math.min(b+1,INT.length-1)]} Tag${INT[Math.min(b+1,INT.length-1)]===1?'':'en'}`;
   $('show').classList.remove('hidden');$('rate').classList.add('hidden');
+  const ex=sess==='exam';
+  $('l0').textContent=ex?'Falsch':'Nochmal';$('s0').textContent=ex?'0 Punkte':'gleich wieder';
+  $('l1').textContent=ex?'Teilweise':'Schwer';$('s1').textContent=ex?'½ Punkt':'morgen';
+  $('l2').textContent=ex?'Richtig':'Gewusst';if(ex)$('nextInt').textContent='1 Punkt';
+  $('show').textContent=ex?'Lösung zeigen':'Antwort zeigen';
+  ttsStop();
   const done=total-q.length-1;
   $('cnt').textContent=`${done+1} / ${total}`;$('bar').style.width=(done/total*100)+'%';
   show('study');
 }
-function reveal(){$('ans').classList.remove('hidden');$('show').classList.add('hidden');$('rate').classList.remove('hidden');$('ans').scrollIntoView({behavior:'smooth',block:'start'})}
+function reveal(){const wasSpeaking=$('ttsB')&&$('ttsB').classList.contains('on');$('ans').classList.remove('hidden');if(wasSpeaking)speak($('ans').innerText);$('show').classList.add('hidden');$('rate').classList.remove('hidden');$('ans').scrollIntoView({behavior:'smooth',block:'start'})}
 function rate(r){
   if(!st.p[cur.id]){dayState();st.day.n++}
   const p=st.p[cur.id]||{b:0,d:0};
-  if(r===0){p.b=0;p.d=today();q.splice(Math.min(3,q.length),0,cur);total++}
+  if(sess==='exam')exam.push({t:cur.t,s:r/2});
+  if(r===0){p.b=0;p.d=today();if(sess!=='exam'){q.splice(Math.min(3,q.length),0,cur);total++}else doneN++}
   else if(r===1){p.b=Math.max(1,p.b);p.d=today()+1;doneN++}
   else{p.b=Math.min(p.b+1,INT.length-1);p.d=today()+INT[p.b];doneN++}
   p.u=Date.now();st.p[cur.id]=p;save();syncSoon();
-  if(r>0&&doneN%10===0&&q.length)toast(pick(CHEER));
+  if(sess!=='exam'&&r>0&&doneN%10===0&&q.length)toast(pick(CHEER));
   next();
 }
 document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.mode=b.dataset.mode;save();home()});
@@ -2235,9 +2310,44 @@ $('topics').addEventListener('click',e=>{
   const fo=e.target.closest('[data-fold]');if(fo){const id=fo.dataset.fold;st.closed=st.closed.includes(id)?st.closed.filter(x=>x!==id):[...st.closed,id];save();home();return}
   const b=e.target.closest('.tp');if(!b)return;const t=b.dataset.t;st.sel=st.sel.includes(t)?st.sel.filter(x=>x!==t):[...st.sel,t];save();home()});
 $('goDue').onclick=()=>start(true);$('goAll').onclick=()=>start(false);
+$('goRed').onclick=()=>start(true,'red');$('goExam').onclick=()=>start(true,'exam');
+function examEnd(){
+  const pts=exam.reduce((s,e)=>s+e.s,0),n=exam.length;
+  st.exams=(st.exams||[]).concat([{d:Date.now(),p:pts,n}]).slice(-20);save();syncSoon(0);
+  const by={};exam.forEach(e=>{(by[e.t]=by[e.t]||{p:0,n:0});by[e.t].p+=e.s;by[e.t].n++});
+  const rows=Object.entries(by).sort((a,b)=>a[1].p/a[1].n-b[1].p/b[1].n).map(([k,v])=>{const pc=Math.round(v.p/v.n*100);return `<div style="display:flex;justify-content:space-between;gap:8px;padding:8px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line);margin-bottom:6px;font-size:14px"><span>${esc(TOPICS.find(x=>x.id===k).name)}</span><b style="color:${pc<50?'var(--acc)':pc<100?'var(--warn)':'var(--ok)'};white-space:nowrap">${String(v.p).replace('.',',')} / ${v.n}</b></div>`}).join('');
+  const pc=pts/n;
+  lilac($('lilac2'),progress());
+  $('doneH').textContent=pc>=.8?'Stark, Anna Maus! 💜':pc>=.5?'Gut gemacht! 🌸':'Dranbleiben, das wird! 💪';
+  $('doneTxt').textContent=`Probeprüfung: ${String(pts).replace('.',',')} von ${n} Punkten (${Math.round(pc*100)} %).`;
+  $('examRes').innerHTML=`<p style="font-size:14px;color:var(--mute);margin:0 0 8px">Nach Themen, Schwächstes zuerst:</p>${rows}`;
+  show('done');
+}
+// Vorlesen
+const hasTTS='speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
+function ttsStop(){try{if(hasTTS)speechSynthesis.cancel()}catch(e){}const b=$('ttsB');if(b)b.classList.remove('on')}
+function speak(txt){
+  if(!hasTTS)return;ttsStop();
+  const clean=txt.replace(/➕ Ergänzung[^\n]*/g,'').replace(/[•→]/g,', ').replace(/\bz\. ?B\./g,'zum Beispiel').replace(/\bi\. ?d\. ?R\./g,'in der Regel').replace(/\bggf\./g,'gegebenenfalls').replace(/\bbzw\./g,'beziehungsweise').replace(/\bvs\./g,'versus').replace(/\bSz\b/g,'Schmerz').replace(/\bMT\b/g,'Manuelle Therapie').replace(/\bBS\b/g,'Bandscheibe').replace(/\bRö\b/g,'Röntgen').replace(/\bEG\b/g,'Endgefühl').replace(/\n+/g,'. ');
+  const u=new SpeechSynthesisUtterance(clean);u.lang='de-DE';u.rate=1;
+  const v=(speechSynthesis.getVoices()||[]).find(v=>/^de/i.test(v.lang));if(v)u.voice=v;
+  const b=$('ttsB');if(b)b.classList.add('on');
+  u.onend=u.onerror=()=>{const b=$('ttsB');if(b)b.classList.remove('on')};
+  speechSynthesis.speak(u);
+}
+// Karte falsch melden
+function openRep(){$('repQ').textContent=cur.q.length>140?cur.q.slice(0,140)+' …':cur.q;$('repTxt').value='';$('repPop').classList.remove('hidden');setTimeout(()=>$('repTxt').focus(),50)}
+$('repNo').onclick=()=>$('repPop').classList.add('hidden');
+$('repGo').onclick=()=>{const m=$('repTxt').value.trim();if(!m){$('repTxt').focus();return}
+  st.reports=(st.reports||[]).concat([{id:cur.id,t:cur.t,q:cur.q.slice(0,200),m:m.slice(0,1000),ts:Date.now()}]);save();syncSoon(0);
+  $('repPop').classList.add('hidden');toast('Danke! Die Meldung ist gespeichert 💜',2600)};
+$('study').addEventListener('click',e=>{
+  if(e.target.closest('#repB'))openRep();
+  else if(e.target.closest('#ttsB')){const b=$('ttsB');if(b.classList.contains('on')){ttsStop();return}
+    const showA=!$('ans').classList.contains('hidden');speak(showA?$('ans').innerText:cur.q)}});
 $('show').onclick=reveal;
 $('rate').addEventListener('click',e=>{const b=e.target.closest('button');if(b)rate(+b.dataset.r)});
-$('quit').onclick=home;$('back').onclick=home;
+$('quit').onclick=()=>{ttsStop();home()};$('back').onclick=home;
 $('reset').onclick=()=>$('resetBox').classList.remove('hidden');
 $('resetNo').onclick=()=>$('resetBox').classList.add('hidden');
 $('resetYes').onclick=()=>{st.p={};st.ms=[];st.day=null;st.resetAt=Date.now();save();syncSoon(0);$('resetBox').classList.add('hidden');home()};
@@ -2250,13 +2360,16 @@ const FB={project:'anna-mt',key:'AIzaSyDp4zv5onrzwBDlVlGsugTy6O6AhqjrpyA'};
 const FIXED='anna-maus-flieder-karteikarten-2026';
 st.code=FIXED;
 const docUrl=c=>`https://firestore.googleapis.com/v1/projects/${FB.project}/databases/(default)/documents/progress/${encodeURIComponent(c)}?key=${FB.key}`;
-const payload=()=>({p:st.p,ms:st.ms||[],day:st.day||null,resetAt:st.resetAt||0});
+const payload=()=>({p:st.p,ms:st.ms||[],day:st.day||null,resetAt:st.resetAt||0,reports:st.reports||[],exams:st.exams||[]});
+const unionTs=(a,b)=>{const m=new Map();[...(a||[]),...(b||[])].forEach(x=>m.set(x.ts||x.d,x));return [...m.values()].sort((x,y)=>(x.ts||x.d)-(y.ts||y.d))};
 function merge(r){
   if(!r)return false;let ch=false;
   const ra=Math.max(st.resetAt||0,r.resetAt||0);
   if(ra>(st.resetAt||0)){st.resetAt=ra;for(const k in st.p)if((st.p[k].u||0)<ra){delete st.p[k];ch=true}st.ms=[];}
   for(const k in (r.p||{})){const a=st.p[k],b=r.p[k];if((b.u||0)<ra)continue;
     if(!a||(b.u||0)>(a.u||0)||((b.u||0)===(a.u||0)&&b.b>a.b)){st.p[k]=b;ch=true}}
+  const rp=unionTs(st.reports,r.reports);if(rp.length!==(st.reports||[]).length){st.reports=rp;ch=true}
+  const xs=unionTs(st.exams,r.exams).slice(-20);if(xs.length!==(st.exams||[]).length){st.exams=xs;ch=true}
   const ms=[...new Set([...(st.ms||[]),...(r.ms||[])])];if(ms.length!==(st.ms||[]).length){st.ms=ms;ch=true}
   if(r.day&&st.day&&r.day.d===st.day.d&&r.day.n>st.day.n){st.day.n=r.day.n;st.day.g=Math.max(st.day.g,r.day.g);ch=true}
   else if(r.day&&(!st.day||r.day.d>st.day.d)){st.day=r.day;ch=true}
@@ -2316,6 +2429,8 @@ syncUI();if(!onGithub)syncState('err','Im alten Link gibt es keinen Sync. Bitte 
 // einmalige Gym-Meldung (nur beim nächsten Öffnen, bis 7.12.)
 try{if(!localStorage.getItem('wsk-gym-1')&&today()<=dnum(2026,12,7)){$('gymPop').classList.remove('hidden');localStorage.setItem('wsk-gym-1','1')}}catch(e){}
 $('gymOk').onclick=()=>$('gymPop').classList.add('hidden');
+try{if(!localStorage.getItem('wsk-news-3')&&$('gymPop').classList.contains('hidden')){lilac($('lilac3'),Math.max(.35,progress()));$('newsPop').classList.remove('hidden');localStorage.setItem('wsk-news-3','1')}}catch(e){}
+$('newsOk').onclick=()=>$('newsPop').classList.add('hidden');
 home();
 }
 </script>
