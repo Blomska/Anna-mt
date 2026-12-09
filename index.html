@@ -162,6 +162,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .fold.closed .fhead{margin-bottom:0}
 .flist{display:grid;gap:8px}
 .f-patho{--fc:var(--acc);--fbg:light-dark(#f4ecfc,#241b31)}
+.f-extr{--fc:light-dark(#b0607e,#f0a3bf);--fbg:light-dark(#fbeff3,#2b1c23)}
 .f-grund{--fc:light-dark(#5b7d6a,#8fc2a4);--fbg:light-dark(#eef5f0,#1b2621)}
 .tp{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-align:left;min-height:60px}
 .tp .box{width:24px;height:24px;border-radius:7px;border:2px solid var(--line);display:grid;place-items:center;color:var(--bg);font-size:15px;font-weight:700}
@@ -298,11 +299,15 @@ const TOPICS = [
   {id:'lwspatho', name:'Pathologie LWS', short:'Patho LWS'},
   {id:'isg', name:'Pathologie ISG', short:'Patho ISG'},
   {id:'neuro', name:'Reflexe, Kennmuskeln & Nervendehntests', short:'Neuro-Untersuchung'},
-  {id:'kopf', name:'Kopfschmerz & Schwindel', short:'Kopf & Schwindel'}
+  {id:'kopf', name:'Kopfschmerz & Schwindel', short:'Kopf & Schwindel'},
+  {id:'huefte', name:'Pathologie Hüfte', short:'Patho Hüfte'},
+  {id:'knie', name:'Pathologie Knie', short:'Patho Knie'},
+  {id:'fuss', name:'Pathologie Fuß & Sprunggelenk', short:'Patho Fuß'}
 ];
 
 const FOLDERS=[
-  {id:'patho', name:'Pathologien', ids:['stadien','instab','lumbrad','zervbs','zervrad','myelo','hcpatho','hwspatho','vask','lwspatho','isg']},
+  {id:'patho', name:'Pathologien Wirbelsäule', ids:['stadien','instab','lumbrad','zervbs','zervrad','myelo','hcpatho','hwspatho','vask','lwspatho']},
+  {id:'extr', name:'Pathologien Becken & Beine', ids:['isg','huefte','knie','fuss']},
   {id:'grund', name:'Grundlagen & Untersuchung', ids:['aufbau','hcanat','neuro','kopf']}
 ];
 const W = [
@@ -1368,6 +1373,262 @@ b) In BL werden die Unterschenkel mit 45° Knieflex angehoben → Absacken = pos
 5. Neg. → Hirnnerventest`},
 );
 
+// ===== Pathologie Hüfte =====
+W.push(
+{t:'huefte', q:`Welche Erkrankungen können Leistenbeschwerden machen?`, a:`Eine Vielzahl, u. a.:
+• Impingements
+• Labrumschäden
+• Riss des Lig. capitis femoris
+• Frakturen
+• Arthrose
+• Hernien
+• Dysplasie`},
+{t:'huefte', q:`Angeborene Hüftdysplasie/-luxation: Was ist das und wie wird sie erkannt?`, a:`Reifungsstörung: Die Gelenkpfanne bildet sich nicht aus. In Westeuropa schnell therapiert → selten Erwachsene.
+• Keine zuverlässigen sichtbaren Merkmale
+• Oft einhergehend mit Coxa valga / ausgeprägter Antetorsion
+• Untersuchung: Abduktionsdefizit beim Bewegen der Fußsohlen zueinander
+• Sonografie (in der U3)!; ggf. Röntgen`},
+{t:'huefte', q:`Wie wird die Hüftdysplasie behandelt und wann macht sie beim Erwachsenen Probleme?`, a:`Behandlung i. d. R. konservativ: Wickeln, Spreizhose, Spreizbandage, Gipsverband, ggf. Overhead-Extension (für 4 Wo). Nach 2× kein Erfolg: OP.
+Beim Erwachsenen kann sie vor dem 40. LJ Probleme machen: Leistenschmerzen (v. a. bei Belastung), kein Trauma, keine Infekte.
+DD: Hüftkopfnekrose & Tumore.`},
+{t:'huefte', q:`Was ist der CCD-Winkel und welche Werte gelten für Coxa valga und Coxa vara?`, a:`CCD-Winkel = Winkel zwischen Caput und Collum; er verändert sich von Geburt bis zum Erwachsenenalter.
+• Coxa valga: vergrößerter CCD-Winkel > 140°
+• Coxa vara: verkleinerter CCD-Winkel < 120°`},
+{t:'huefte', q:`Coxa valga: Ursache, Befund und Therapie?`, a:`• I. d. R. kongenital, selten erworben (z. B. Schäden der Epiphyse)
+• CCD-Winkel > 140°
+• Primär keine Beschwerden, im Röntgen sichtbar
+• Konservativ: Training der Gesäßmuskulatur
+• Operativ: Varisierungsosteotomie`},
+{t:'huefte', q:`Coxa antetorta: Was ist das, wie erkennt man sie und wie wird sie behandelt?`, a:`Fehlentwicklung der Antetorsion (Antetorsionswinkel = Winkel zwischen Femurkondylen- und Schenkelhalsachse, T-Ebene).
+• Sichtbefund: Abrollen über die Fußinnenseite
+• Röntgen: Antetorsionswinkel > 50°
+• Behandlung i. d. R. durch Derotationsosteotomie`},
+{t:'huefte', q:`Was ist eine Coxa valga antetorta und wozu führt sie?`, a:`Kombination aus Coxa valga + Coxa antetorta.
+Führt häufig zur Hüftluxation. Klinik, Diagnostik und Therapie wie bei der Hüftdysplasie.`},
+{t:'huefte', q:`Coxa vara: Befund, Untersuchung, Behandlung?`, a:`• CCD-Winkel < 120°
+• Primär keine Beschwerden
+• Einseitig: verkürzte Beinlänge + Insuffizienz der Abduktoren
+• Untersuchung: Palpation Trochanter (Hochstand), Abd-Kraft im Seitenvergleich, Röntgen
+• Behandlung: Orthesenversorgung + Abduktoren kräftigen; OP`},
+{t:'huefte', q:`CAM- vs. Pincer-Deformität: Was ist der Unterschied?`, a:`• CAM: Verdickung des Collum femoris
+• Pincer: vermehrte Überdachung des Caput femoris durch erweiterte/verdickte Acetabulum-Strukturen
+Beide verursachen primär keine Beschwerden. Durch Überbelastung + posttraumatisch kann es zu Leistenschmerzen & Bewegungseinschränkungen kommen → dann CAM- bzw. Pincer-Impingement.`},
+{t:'huefte', q:`Kongenitaler Femurdefekt: Merkmale und Behandlung?`, a:`• Oft bilateral
+• Fehlbildung des Femurs in longitudinaler Ausrichtung → Abweichung in Varus
+• Femurkopf & Acetabulum können dysplastisch verändert sein
+• Röntgen
+• Konservative Versorgung mittels Orthese oder OP
+Merke: Bei kongenitalen und Reifestörungen ist MT oft allein nicht ausreichend, sondern z. B. Umstellungsosteotomie bei zu erwartender Arthrose (starke Abweichung der o. g. Winkel).`},
+{t:'huefte', q:`Bandläsionen der Hüfte: Was gilt grundsätzlich und welche Ausnahme gibt es?`, a:`Grundlegend sehr selten, wenn dann in Verbindung mit Kapsel/Frakturen.
+Ausnahme: Lig. capitis femoris.`},
+{t:'huefte', q:`Lig. capitis femoris: Traumamechanismus, Symptome, Diagnostik, Therapie?`, a:`• Trauma in Rotation, Hyperext, starke Kompression in Kombination mit Translation
+• Leistenschmerzen, die durch Kompression verstärkt werden
+• Kann zum fovealen Impingement führen (Reizung/Einklemmung des Lig. capitis femoris)
+• MT schwer zu untersuchen: Flex/Add/IR provoziert Schmerz, aber z. B. auch bei Labrumläsionen
+• Goldstandard Arthroskopie, sonst Röntgen/MRT
+• Grundsätzlich konservativ; keine Besserung oder foveales Impingement → OP`},
+{t:'huefte', q:`Was bedeuten posttraumatische Leistenschmerzen, die bei Kompression aus Flex/Add/IR stärker werden?`, a:`→ Röntgen!!! (Frakturausschluss)`},
+{t:'huefte', q:`Kapselläsion der Hüfte: Wann und wie untersuchen?`, a:`Isolierte Kapselverletzungen kommen so gut wie nie vor → Kapsel verletzt nach großen Traumata zusammen mit Femur, Acetabulum oder Ligg.
+• MT: passive anguläre Bewegungsüberprüfung → vorher Coxitis (Drehmann-Zeichen) & Frakturen (Sign of the Buttock) ausschließen
+• Grundlegend sollte Bildgebung erfolgen
+• Kleinere Verletzungen/Überdehnungen: konservativ, Belastung reduzieren`},
+{t:'huefte', q:`Labrumläsionen: Entstehung, Symptome, Diagnostik, Therapie?`, a:`Läsion der knorpeligen Umrandung des Acetabulums.
+• Entstehen durch repetitive strain injuries (RSI) oder degenerativ, oft durch Rotationstraumen
+• Begünstigt durch Hüftdysplasien
+• DD: Impingements, Ruptur Lig. capitis femoris
+• Symptome: Einklemmung, Leistenschmerz
+• Labrumtests, MRT & Arthroskopie
+• Kleine Läsionen konservativ, größere ggf. OP`},
+{t:'huefte', q:`Welche Labrumtests gibt es und was können sie?`, a:`• Fitzgerald: aus Flex/Abd/AR in Add/IR → „Loch“ oder Schmerz = anteriores Labrum
+• Flex-Add-Axiale Kompression: untermauert beim „Loch“ oder Schmerzpunkt
+• Impingement-Test: aus Neutral in 1) Add/IR/Flex (kein Vorteil gegenüber Fitzgerald), 2) Abd/AR/Ext = posteriores Labrum
+→ Sie können ausschließen, aber nicht belegen!`},
+{t:'huefte', q:`Acetabulumfrakturen: Einteilung, Leitsymptomatik, Therapie?`, a:`• Ventraler Pfeiler: vordere Hälfte Acetabulum, ventrales Ilium mit SIAS & SIAI, Ramus sup. & inf.
+• Dorsaler Pfeiler: hintere Hälfte Acetabulum, SIPI, Ramus ossis ischii
+Entstehen durch starke Traumen (Autounfälle …); im Alter steigt das Frakturrisiko.
+Leitsymptomatik: starker posttraumatischer Leistenschmerz, Unfähigkeit zu Gehen/Stehen. Weitere: leeres EG bei Flex, starke Schmerzen bei Kompression, ggf. Luxation.
+Nicht dislozierte Frakturen konservativ, sonst OP.`},
+{t:'huefte', q:`Proximale Femurfrakturen: Ursache, Leitsymptomatik, Einteilung?`, a:`• Oft ohne adäquates Trauma → Osteoporose; Motorradunfälle, Sturz auf die Seite
+• Leitsymptomatik & Sichtbefund: Unfähigkeit zu Stehen/Gehen, leeres EG bei Flex, Schmerz bei Kompression, Dislokation, ARot des Beins
+• Einteilung nach Pauwels (Frakturlinie zur Horizontalen: I 30°, II 30–70°, III 70–100°) oder Garden (Prognose für Hüftkopfnekrose)`},
+{t:'huefte', q:`Subtrochantäre Frakturen: Definition, Ursache, Vorgehen?`, a:`Alle Frakturen bis 7 cm unterhalb des Trochanter minor; alles darunter = Femurschaftfrakturen.
+• Durch Sprungtraumen, Stürze, Autounfälle, Osteoporose
+• MT-Untersuchung: leeres EG bei Flex, unfähig zu gehen bzw. nur unter starken Schmerzen → bei Verdacht Röntgen!
+• Selten konservativ, i. d. R. OP (mit Röntgenkontrolle, um auch nach 1 Jahr Nekrosen auszuschließen)`},
+{t:'huefte', q:`Periprothetische Frakturen: Was musst du wissen?`, a:`Frakturen in der Nähe der Prothese.
+• Einteilung nach Lokalisation, Frakturrichtung, Anzahl der Fragmente und stabil/instabil
+• Können ohne adäquates Trauma entstehen, aber auch durch Stürze; Osteoporose ist ein begünstigender Faktor
+• Untersuchung: Röntgen, Behandlung: OP`},
+{t:'huefte', q:`Zusammenfassung Hüftfrakturen: Wie wird behandelt und wer ist betroffen?`, a:`• Stabile, nicht dislozierte Frakturen → konservativ
+• Ansonsten operativ, auch Schrauben/Platten
+• Periprothetisch können ohne Trauma entstehen → OP
+• Epiphysiolysis capitis femoris i. d. R. bei Jugendlichen; ansonsten sind bei Frakturen eher ältere Menschen betroffen`},
+{t:'huefte', q:`Epiphysiolysis capitis femoris: Was ist das, wer ist betroffen, wie untersuchen?`, a:`„Epiphysenlösung des Femurkopfes mit Dislokation des Schenkelhalses“
+• Kann akut oder schleichend entstehen, bis zur kompletten Abkippung
+• Gefahr der Ruptur versorgender Gefäße → Hüftkopfnekrose
+• Betroffen sind insb. Jugendliche
+• MT: Drehmann-Zeichen; Röntgen
+• Operative Versorgung je nach Grad der Abkippung`},
+{t:'huefte', q:`Muskelläsionen an der Hüfte: Welche Muskeln sind oft betroffen?`, a:`Häufig bei Sportverletzungen: Zerrungen, Faserrisse, Bündelrisse, komplette Rupturen.
+Oft Glutealmuskulatur, Adduktoren, Piriformis.`},
+{t:'huefte', q:`Entzündliche Erkrankungen der Hüfte: Rheuma und postinfektiös?`, a:`• Rheumatisch: HG ist eher selten betroffen
+• Postinfektiös: durch endogene & exogene Keime; Leitsymptomatik: persistierende Schmerzen, die bei Belastung stärker werden; geschwollene, gerötete, überwärmte Gelenkregion nach infektiösem Geschehen
+• Häufig: postinfektiöse Osteomyelitis`},
+{t:'huefte', q:`Coxitis fugax („Hüftschnupfen“): Ursache, Klinik, Untersuchung, Therapie?`, a:`• Folge einer Immunreaktion nach Infekt
+• I. d. R. Kinder zw. 4 & 8 J.
+• Nicht bakterielle, temporär auftretende Entzündung des HG
+• Leistenschmerzen ohne erkennbare Ursache + Funktionseinschränkung (auch im Gangbild), Knieschmerzen
+• Untersuchung: Sonografie, Entzündungsparameter
+• Therapie: Entlastung
+• CAVE: M. Perthes ausschließen (insb. bei Beschwerden über 14 Tage)`},
+{t:'huefte', q:`Coxarthrose: Ursachen und Symptome?`, a:`Das HG ist sehr häufig von Arthrose betroffen (Kraftübertragung von WS auf Becken).
+• Primär: idiopathisch
+• Sekundär: kongenitale Abweichungen, Neoplasien, Entzündungen, Traumen (auch möglich: M. Perthes, Epiphysiolysis)
+• Symptome: Morgensteifigkeit, morgendlicher Anlaufschmerz, Kapselmuster: IR (90°), Flex, Abd, IR (0°), Ext; Belastungsschmerz, wird im Laufe des Tages schlimmer`},
+{t:'huefte', q:`Coxarthrose: Untersuchung und Behandlung?`, a:`Untersuchung: passiv angulär, Iliopsoas, LWS (vermehrte Lordose, um fehlende Ext zu kompensieren), Trendelenburg & Duchenne (fehlende Abd).
+Behandlung: Traktion/Kompression, Roll-Gleit-Mobi, LWS/ISG, Dehnung Iliopsoas, Kräftigung, Spazieren mit großen Schritten. OP: Endoprothese.`},
+{t:'huefte', q:`Neoplastische Prozesse und Funktionsstörungen an der Hüfte?`, a:`• Primärtumore: Osteosarkom, Ewing-Sarkom, Synovialsarkom
+• Funktionsstörungen: Restriktionen, Blockierungen, Instabilität, Lähmung, Spastik`},
+{t:'huefte', q:`CAM-Impingement: Ursache, wer, Provokation, Untersuchung?`, a:`• Oft durch kongenitale CAM-Deformität; auch posttraumatisch oder durch Epiphysiolysis capitis femoris
+• Leistenschmerzen nach sportlicher Aktivität, M > F
+• Provozierbar: Flex, Add, IRot
+• Präarthrotische Deformität
+• Untersuchung: Impingementtest, Flex-Add-Axiale Kompression, Fitzgerald → können nicht belegen = weitere Untersuchung nötig!`},
+{t:'huefte', q:`Pincer-Impingement: Ursache, wer, Provokation, Untersuchung?`, a:`• Oft durch kongenitale Pincer-Deformität; auch posttraumatisch
+• Leistenschmerzen nach sportlicher Aktivität, F > M (nach 40 LJ)
+• Provozierbar: Flex, Add, IRot
+• Präarthrotische Deformität
+• Untersuchung: Impingementtest, Flex-Add-Axiale Kompression, Fitzgerald → können nicht belegen = weitere Untersuchung nötig!`},
+{t:'huefte', q:`Foveales Impingement: Ursache, Symptome, Untersuchung?`, a:`• Multifaktorielles Geschehen: kongenital (HG-Dysplasie), traumatisch, degenerativ, neoplastisch, Loose Bodies
+• Entsteht durch Ruptur/Dysfunktion/Deformität des Lig. capitis femoris
+• Symptome: Leistenschmerz & Einklemmungsgefühl
+• Provozierbar: Flex, Add, IRot; präarthrotische Deformität
+• Untersuchung: Impingementtest, Flex-Add-Axiale Kompression, Fitzgerald → können nicht belegen = weitere Untersuchung nötig!`},
+{t:'huefte', q:`Psoas-Impingement, Coxa saltans und Bursitis subtrochanterica: Was ist das?`, a:`• Psoas-Impingement: Reibung der Psoas-Sehne gegen endoprothetisches Material (ohne TEP möglich, aber selten)
+• Coxa saltans: schmerzhaftes Springen des Tractus über den Trochanter major, z. B. durch hypertrophen Trochanter, verkürzten Tensor/Tractus
+• Bursitis subtrochanterica: sehr selten → an Referred Pain Duralärmel L5 denken! Überlastung oder Sturz auf die Seite; Schmerz am Trochanter, z. B. in SL`},
+{t:'huefte', q:`M. Perthes und idiopathische Hüftkopfnekrose: Wer und welche Klinik?`, a:`Aseptische Knochennekrosen.
+• M. Perthes: aseptische Knochennekrose ohne klare Ursache; insb. Kinder 4–8 LJ; Leisten- & Knieschmerzen, die bei Belastung zunehmen; nächtlicher Ruheschmerz
+• Idiopathische Hüftkopfnekrose: zw. 30–60 LJ, oft bilateral; progredienter, belastungsabhängiger Leistenschmerz`},
+{t:'huefte', q:`Leistenschmerz: Woran musst du bei Frauen, Fußballern und Männern denken?`, a:`• Bei Frauen: gynäkologische Beschwerden im Auge haben
+• Bei Fußballern: Schambeinentzündung, Adduktoren
+• Bei Männern: Hodentorsion, Hernien`},
+{t:'isg', q:`Welche 5 Durchtritte gibt es am Becken und was zieht hindurch?`, a:`1. Lacuna vasorum: A. & V. femoralis
+2. Lacuna musculorum: N. cutaneus femoris lateralis (Haut lat. Oberschenkel), N. femoralis, M. iliopsoas
+3. Foramen obturatorium: N. obturatorius (sensibel & motorisch Add), R. cutaneus (sensibel Oberschenkelinnenseite), A. & V. obturatoria
+4. Foramen ischiadicum majus: M. piriformis, N. ischiadicus, N./A./V. glutea inf., N./A./V. glutea sup., N. cutaneus femoris post. (Haut hinterer Oberschenkel)
+5. Foramen ischiadicum minus: N. pudendus, A. & V. pudenda interna, N. obturatorius int.`},
+{t:'isg', q:`Wo gibt es an den Beckendurchtritten typische mechanische Obstruktionen?`, a:`• N. cutaneus femoris lateralis (Lacuna musculorum): Obstruktion z. B. durch Gürtel, Fettschürze → Haut lateraler Oberschenkel
+• Foramen obturatorium: mögliche mechanische Obstruktion von N. obturatorius, R. cutaneus, A. & V. obturatoria`},
+{t:'isg', q:`Welche Besonderheit hat das Foramen ischiadicum minus?`, a:`N. pudendus, A. & V. pudenda interna und N. obturatorius int. ziehen durch das Foramen ischiadicum majus raus, um die Spina und durch das Foramen ischiadicum minus wieder rein.
+Sie sind die einzigen Strukturen, die durch das Foramen ischiadicum minus ziehen: nichts raus, nur rein.`},
+);
+
+// ===== Pathologie Knie =====
+W.push(
+{t:'knie', q:`Genu valgum vs. Genu varum: Was ist das, Ursache, Therapie?`, a:`• Genu valgum: Achsabweichung des Unterschenkels nach lateral; oft durch z. B. Knick-Senk-Fuß, Vitamin-D-Mangel oder genetisch
+• Genu varum: Achsabweichung des Unterschenkels nach medial
+Beide i. d. R. konservativ durch Einlagen.`},
+{t:'knie', q:`Genu recurvatum: Merkmale und Ursachen?`, a:`• Häufig bilateral
+• Tibiaplateau nach ventral gekippt → Roll-Gleit-Verhalten ändert sich + dorsale Kapsel
+• KG in Hyperext, z. B. durch Spitzfuß, Lähmung Quadrizeps, Verletzung HKB
+→ Ursache erkennen & therapieren!`},
+{t:'knie', q:`Patella-Dysplasie: Was ist das?`, a:`• Oft in Verbindung mit Fehlbildungssyndromen, z. B. Trisomie 21
+• Atypische Ausbildung der Patellarfacetten: Die mediale ist eigentlich leicht konkav und die laterale leicht konvex.`},
+{t:'knie', q:`Patellaluxation: Richtung, Ursachen, Risikofaktoren?`, a:`Das Knie ist am häufigsten von Sportverletzungen betroffen.
+• I. d. R. nach lateral
+• Ursache: Sturz auf flektiertes Knie
+• Oft in Verbindung mit kongenitalen Vorerkrankungen: Genu valgum, Patella alta, Patellasehne zu weit lateral, Dysplasie der Trochlea
+• Habituell möglich → OP`},
+{t:'knie', q:`Patellaluxation: Diagnostik und Therapie?`, a:`• Röntgen, um Begleitverletzungen auszuschließen; Apprehension-Test!
+• Therapeutisch: Propriozeption/Stabi, Vastus med. + Patella-Mobi nach medial → eine erneute habituelle Luxation kann man konservativ kaum verhindern
+• OP: MPFL-Plastik (Verstärkung der medialen Sicherung = Rekonstruktion des Lig. patellofemorale)`},
+{t:'knie', q:`Meniskusläsion: Welche Entstehungsmechanismen gibt es?`, a:`• Trauma isolierte Meniskusverletzung: Hyperext, Hyperflex, Rotation (aber nahezu jede abrupte Bewegung)
+• Degenerative Ruptur: z. B. durch kniebelastenden Job/Sport
+• Kombinationstrauma: Flexions-Valgus-, Flexions-Varus-Trauma (Ligg. zusätzlich)`},
+{t:'knie', q:`Meniskus: Symptome, Kollagen und Regeneration?`, a:`• Symptome: stechender Schmerz; nach längerer Läsion temporär auftretender Schmerz bei Belastung
+• Kollagen I: Zug, Kollagen II: Druck
+• Lokalisation der Schädigung bestimmt die Regenerationsmöglichkeit: zentral wenig durchblutet, äußerer Rand gut durchblutet (rot-rote, rot-weiße, weiß-weiße Zone)`},
+{t:'knie', q:`Warum ist der Innenmeniskus häufiger betroffen?`, a:`Der Innenmeniskus ist oft an Kombinationsverletzungen beteiligt: Er ist verwachsen mit Lig. collaterale med., medialer Kapsel, Semitendinosus und Vastus med. → dadurch auch schlechtere Beweglichkeit.
+(Außenmeniskus: Popliteus + Vastus lat.)`},
+{t:'knie', q:`Welche Meniskusrisse und welche Meniskustests gibt es?`, a:`Risse: Längsriss, Korbhenkelriss, Vorderhorn-/Hinterhornlappenriss, Querriss, Horizontalriss (aus Längsriss kann ein Korbhenkel entstehen).
+Tests: Steinmann I, Steinmann II, Joint Line Tenderness, Payr-Test/-Zeichen, McMurray, Böhler-Krömer, Apley (in RL bzw. BL).`},
+{t:'knie', q:`Meniskusläsion: Untersuchung und Behandlung?`, a:`• Untersuchung: Meniskustests (schlechte Sensitivität + Spezifität) + MRT
+• Degenerativ → konservativer Therapieansatz
+• Traumatisch → Meniskusnaht (es soll möglichst viel Meniskusmaterial erhalten bleiben = Teilresektion); ggf. bei großen Rissen in der weißen Zone, aber: Präarthrose`},
+{t:'knie', q:`Hoffaitis/Hoffa-Kastert-Syndrom und Bursitis am Knie: Ursachen?`, a:`• Hoffaitis: Hypertrophie mit ggf. Entzündung des Hoffa'schen Fettkörpers; durch Sturz auf flektiertes Knie oder Überlastung durch lang anhaltende kniende Tätigkeit
+• Bursitis: traumatisch oder Überlastung nach kniender Tätigkeit`},
+{t:'knie', q:`Loose Body am Knie: Symptome und Vorgehen?`, a:`• Twinges, federndes EG, Giving way, wechselnde Beschwerdelokalisation
+• 3 Techniken: Varus Strain, Cyriax in BL, Rocking the Tibia
+• Im Röntgen knöchern → Arzt!`},
+{t:'knie', q:`Vordere Kreuzbandruptur: Traumamechanismus und Risikogruppe?`, a:`• Trauma isolierte VKB-Ruptur: Ext, IRot
+• Trauma anteromediale KG-Instabilität: Flex + Valgus (IM, VKB, LCM)
+• Frauen > Männer (zyklusbedingt: Östrogen ↑ + größerer Valguswinkel)
+• Anteromediales Bündel (AM) fast immer betroffen, posterolaterales Bündel (PL) seltener`},
+{t:'knie', q:`Vordere Kreuzbandruptur: Untersuchung und Therapie?`, a:`Untersuchung: vordere Schublade (schlecht), Lachmann, Pivot-Shift, MRT, Arthroskopie.
+Kann konservativ & operativ versorgt werden → je jünger & sportlicher, desto eher operativ (i. d. R. Semitendinosusplastik).`},
+{t:'knie', q:`Wie heilen Kreuzbänder?`, a:`• Blutversorgungsdichte nimmt zur Mitte der Kreuzbänder ab → heilt schlecht
+• Totalruptur in der Mitte: heilt gar nicht
+• Proximal: bessere Durchblutung, bessere Heilungschance
+• HKB besser durchblutet als VKB`},
+{t:'knie', q:`Wann sind Kollateralbänder, VKB und HKB gespannt bzw. entspannt?`, a:`• Kollateralbänder: in Ext/ARo gespannt, in IRot/Flex entspannt
+• VKB: ARo entspannt, Ext gespannt
+• HKB: ARo entspannt, Flex auf Zug`},
+{t:'knie', q:`Hintere Kreuzbandruptur: Mechanismus, Untersuchung, Prognose?`, a:`• Trauma: Flex, Add, IRot; in Flex explosive Translation der Tibia nach dorsal
+• Posterolaterale KG-Instabilität: Flex-Varus
+• Wesentlich seltener als VKB
+• Untersuchung: Gravity-Sign, hintere Schublade, MRT, Arthroskopie
+• Operativ oder konservativ → höhere Erfolgschancen als beim VKB (bessere Durchblutung)`},
+{t:'knie', q:`Lig. collaterale mediale vs. laterale: Mechanismus, Untersuchung, Prognose?`, a:`• Mediale: Flex-Valgus-Trauma (Krafteinwirkung mit Valgusstress auf leicht flektiertes Knie); Untersuchung: med. Aufklappbarkeit in 5–10° Flex, MRT; gutes adaptives Vermögen → selten OP
+• Laterale: Flex-Varus-Trauma (Varusstress auf leicht flektiertes Knie); Untersuchung: lat. Aufklappbarkeit in 5–10° Flex, MRT; isoliert sehr selten; gutes adaptives Vermögen → selten OP`},
+{t:'knie', q:`Zusammenfassung Bandverletzungen am Knie?`, a:`• Traumatisch oft VKB & Innenband
+• HKB & Außenband selten
+• VKB oft OP, die anderen Bänder oft konservativ
+• Anteromediale Instabilität: IM + LCM + VKB`},
+{t:'knie', q:`Kapselläsion am Knie: Mechanismus, Befund, Therapie?`, a:`• Explosive Traumamechanismen, insb. in Rot oder Hyperext
+• Oft zusammen mit dem Innenband verletzt
+• I. d. R. mit Erguss = tanzende Patella + Baker-Zyste
+• I. d. R. konservativ mit kurzer Ruhigstellung, sonst Kontraktur der hinteren Kapsel → Ext-Einschränkung!`},
+{t:'knie', q:`Frakturen am Knie: Welche gibt es und wodurch?`, a:`Red Flag!
+• Distale Femurfraktur: osteoporotisch oder Polytraumen; selten konservativ
+• Tibiakopffraktur: Sturz auf das Knie, Anpralltrauma, Autounfall, Impressionsfrakturen …
+• Fibulakopffraktur: isoliert sehr selten, oft mit Tibiakopf; Kombi mit Ausriss LCL
+• Patellafraktur: Sturz auf flektiertes Knie, Anpralltrauma, Autounfall
+• Bone Bruise
+• Traumatische KG-Luxation: massives Trauma`},
+{t:'knie', q:`Gonarthrose: Ursachen, Symptome, radiologische Einteilung?`, a:`• Primär: idiopathisch; sekundär: kongenital (z. B. Genu valgum), Trauma, Tumore …
+• Symptome: morgendlicher Anlaufschmerz, Morgensteifigkeit, Kapselmuster Flex > Ext
+• Radiologisch: 1 = Auffaserung Knorpeloberfläche, 2 = größere Auffaserung + Einrisse, 3 = Knorpeldefekte bis zum Knochen, 4 = freier Knochen`},
+{t:'knie', q:`Gonarthrose: konservative und operative Therapie?`, a:`Konservativ: Roll-Gleit-Mobi in Flex & Ext + Traktion/Kompression, Patella-Mobi, aktives Bewegen & Trainieren (Ergometer, Spazieren …), NSAR, Punktion, Einlagen …
+Operativ: Arthroskopie, Schlittenprothese, Endoprothese …`},
+{t:'knie', q:`Retropatellararthrose und Arthrose des proximalen Tibiofibulargelenks?`, a:`• Retropatellararthrose: primär & sekundär wie Gonarthrose; Symptome: Schmerzen unterhalb der Patella, Schmerzen Sitz → Stand, Treppe runter; Gradeinteilung wie Gonarthrose
+• Arthrose prox. Tibiofibulargelenk: selten isoliert, oft posttraumatisch, Kombi mit Gonarthrose`},
+{t:'knie', q:`Plica-Syndrom: Symptome und Therapie?`, a:`• Schmerz bei Belastung
+• Blockierungsgefühl bei Ext
+• Reibendes Geräusch
+• Plica kann anschwellen
+• Nicht behandelt kann sie zu Knorpelschäden führen
+• Konservativ oder operativ`},
+{t:'knie', q:`Baker-Zyste: Symptome und Ursache?`, a:`• Spannung Kniekehle, Druckdolenzen
+• Zystische Aussackung an der dorsalen Kapsel aufgrund von Arthrosen, Entzündungen …
+• Die zugrunde liegende Erkrankung sollte therapiert werden`},
+{t:'knie', q:`Neoplastische Prozesse und Funktionsstörungen am Knie?`, a:`• Primärtumor: Ewing-Sarkom, Osteosarkom …
+• Funktionsstörungen: Restriktion, Blockierung, Instabilität, Spastik, Lähmung`},
+{t:'knie', q:`Runner's Knee: Ursache, Symptome, Therapie?`, a:`• Kontrakter Tractus bzw. Tensor
+• Schmerz am Kniegelenk außen
+• Druckdolenz Bursa iliotibialis
+• Therapie: Entlastung`},
+{t:'knie', q:`Wachstumsschmerzen: Merkmale und was du ausschließen musst?`, a:`• Unklare Schmerzen, die am nächsten Morgen weg sind
+• Bis 10 LJ
+• Treten in unregelmäßigen Abständen auf
+• Keine Ursache
+• Ernsthafte Erkrankung ausschließen!`},
+{t:'knie', q:`M. Sinding-Larsen-Johansson, M. Osgood-Schlatter und Chondromalacia patellae?`, a:`• M. Sinding-Larsen-Johansson (Patellaspitzensyndrom): Überlastung durch RSI; Schmerzen distal der Patella
+• M. Osgood-Schlatter: aseptische Knochennekrose an der Tuberositas tibiae durch RS; Jungs zw. 15–25 J. (laut Skript)
+• Chondromalacia patellae: präpubertär! Schmerz unter der Kniescheibe durch Schädigung des retropatellaren Knorpels
+➕ Ergänzung: In Lehrbüchern wird für Osgood-Schlatter meist das Alter ca. 10–15 J. (Wachstumsphase) angegeben. Bitte mit dem Skript/der Dozentin abgleichen.`},
+);
+
 const F = [
 // ================= LUMBALE RADIKULOPATHIE =================
 {t:'lumbrad', q:`Eine 29-jährige Bürokauffrau beschreibt seit Wochen Rückenschmerzen nach ca. 30 Minuten Sitzen. Sie wacht nachts mit Schmerzen auf. Seit einigen Tagen strahlt der Schmerz über den Trochanter bis zum lateralen Oberschenkel aus. Parästhesien oder einschießende Schmerzen verneint sie.`, a:`Konklusion: Große Protrusion L4/L5 mit Druck im lateralen Rezessus auf den Duralärmel L5 (Referred Pain, große Area). Alternativ kann der Druck im Foramen L5/S1 liegen; dann würde die Radikulopathie mit Parästhesien am großen Zeh beginnen, was nicht der Fall ist.
@@ -1630,6 +1891,175 @@ Vorgehen: HWS-MT, hochzervikale Funktionsuntersuchung, Deblockierung.`},
 Drehschwindel hat i. d. R. keine HWS-Ursache → für uns Red Flag. Wir testen (ZNS, HNO, Nystagmus/Gesichtsfeld, Hirnnerven), um mit genauen Infos zum Arzt (HNO) zu überweisen.`},
 {t:'kopf', q:`Beim Unterberger-Tretversuch weicht ein Patient mal nach links, mal nach rechts ab. Beim Finger-Nase-Versuch zittert der Finger kurz vor der Nase. Was spricht wofür?`, a:`Konklusion: Abweichung in wechselnde Richtung = zerebellär (vestibulär wäre eine Richtung). Tremor/Ataxie im Finger-Nase-Versuch spricht ebenfalls für eine zerebelläre Störung.
 → Zentral-neurologischer Befund pos. → Arzt (Neurologe).`},
+);
+
+// ===== Pathologie Fuß =====
+W.push(
+{t:'fuss', q:`Knöchern-kongenitale Erkrankungen des Fußes: Beispiele und was gilt manualtherapeutisch?`, a:`Grundlegend manualtherapeutisch nicht viel zu machen.
+Z. B. Aplasie der Fibula, Plattfuß, Klumpfuß, Sichelfuß, Hackenfuß, akzessorische Fußwurzelknochen.`},
+{t:'fuss', q:`Welche heilungsverzögernden Faktoren klärst du bei traumatischen Fußverletzungen ab?`, a:`1. Yellow/Blue Flags
+2. Systemerkrankungen
+3. Mechanische Obstruktion
+4. Nicht angepasstes Bewegungsverhalten
+5. Gelenkige Fehlfunktion`},
+{t:'fuss', q:`Warum ist am Sprunggelenk lateral häufiger eine Bandläsion als medial?`, a:`Medial ist die Sicherung besser, deshalb ist der laterale Kapsel-Band-Apparat (KBA) öfter verletzt.`},
+{t:'fuss', q:`Lig. talofibulare ant./post. + calcaneofibulare: Mechanismus, Untersuchung, Therapie?`, a:`• Inversions- bzw. Supinationstrauma
+• Schubladentest (Anterior Drawer Sign) + Palpation
+• Konservative Behandlung
+• Knöchernen Ausriss ausschließen
+• Kann chronifizieren, dann Schmerz medial durch Kompression = Knochen auf Knochen`},
+{t:'fuss', q:`Syndesmosenverletzung: Mechanismus, Tests, Therapie und welche Bänder gehören dazu?`, a:`• IRot-Trauma des Unterschenkels, Supination mit lateral Shift, starke DExt nach Sprung
+• Kleiger-Test / Varus-Klick (entscheiden über MRT)
+• Konservativ oder operativ; bei alten Verletzungen eher oft nicht möglich
+• Gehen oft nicht möglich
+Syndesmosenbänder: Lig. tibiofibulare ant., post., transversum, interosseum.`},
+{t:'fuss', q:`Lig. deltoideum: Anteile, Mechanismus, Untersuchung?`, a:`Anteile: Lig. tibiotalare ant. + post., tibionaviculare, tibiocalcaneare.
+• Eversions- bzw. Pronationstrauma
+• Knöchernen Ausriss ausschließen
+• Schubladentest (Anterior Drawer Sign) + Palpation`},
+{t:'fuss', q:`Pfannenbandläsion und Lig. talocalcaneum interosseum: Was ist das Besondere?`, a:`• Pfannenbandläsion (Talus zum Naviculare): Landung aus großer Höhe
+• Lig. talocalcaneum interosseum: Begleitverletzung nach In- & Eversionstrauma; Besonderheit: hat die meisten Propriozeptoren im Körper → Verletzung = funktionelle Abnahme von Stabilität`},
+{t:'fuss', q:`Verletzungen der dorsalen und plantaren Fußwurzel?`, a:`• Dorsale Fußwurzel: Lig. bifurcatum + Lig. talonaviculare dorsale
+• Plantare Fußwurzel: i. d. R. nur Begleitverletzung nach Fraktur`},
+{t:'fuss', q:`Kapselläsionen am Fuß: Welche Gelenke und Mechanismen?`, a:`• Art. talocruralis: abrupte, endgradige PF; gemeinsam mit KBA in Eversion oder Inversion
+• Art. subtalaris: passiert i. d. R. nicht
+• Art. tibiofibularis distalis: max. IR des Unterschenkels, max. DE, Supination mit lat. Shift Talus (s. Syndesmose)
+• Außerdem: Gelenke von Chopart & Lisfranc, Zehengelenke`},
+{t:'fuss', q:`Was sind die Ottawa Ankle Rules?`, a:`Röntgen, wenn eines zutrifft:
+Sprunggelenk:
+1. Dorsale distale Fibula, Unterrand Malleolus lat. (Druckschmerz)
+2. Dorsale distale Tibia, Unterrand Malleolus med.
+3. 4 Schritte gehen nicht möglich
+Mittelfuß:
+1. Basis Metatarsale V
+2. Naviculare
+3. 4 Schritte gehen nicht möglich`},
+{t:'fuss', q:`Was ist die Bernese Ankle Rule?`, a:`Schmerz beim Gegenpressen von Tibia & Fibula 10 cm oberhalb des Malleolus.`},
+{t:'fuss', q:`Frakturen an Unterschenkel und Sprunggelenk: Welche gibt es?`, a:`Immer Red Flags!
+• Tibiaschaftfraktur: Anpralltrauma (z. B. Tritte), Torsionen
+• Distale Tibia: Anpralltrauma, In- oder Eversion
+• Fibulaschaftfraktur: oft einfache Frakturlinie, oft in Kombi mit Tibiafrakturen
+• Maisonneuve-Fraktur: prox. Fraktur des Fibulaschaftes mit Beteiligung der Membrana interossea + Syndesmosebänder; i. d. R. operativ
+• Sprunggelenknahe Tibia- & Fibulafrakturen`},
+{t:'fuss', q:`Weber-Frakturen: Mechanismus, Einteilung und Therapie?`, a:`Inversions- oder Eversionstrauma.
+• A: unterhalb der Syndesmose, Syndesmose intakt
+• B: auf Höhe der Syndesmose, Syndesmose intakt oder verletzt
+• C: oberhalb der Syndesmose, Syndesmose verletzt, ggf. auch Membrana interossea
+Typ A i. d. R. konservativ, bei B muss die Stabilität beurteilt werden, C i. d. R. OP.`},
+{t:'fuss', q:`Frakturen von Rück-, Mittel- und Vorfuß: Welche Knochen und wodurch?`, a:`• Rückfuß: Talus (z. B. traumatische Osteochondrosis dissecans), Calcaneus
+• Mittelfuß: Naviculare, Cuboid, Cuneiformia
+• Vorfuß: Metatarsalia + Zehen
+Fußwurzel & Vorfuß: Anpralltrauma & Fallen von Gegenständen.
+Bei symptomfreien Intervallen, Twinges, federndem EG, Giving way, wechselnder Beschwerdelokalisation: IMMER Röntgen!`},
+{t:'fuss', q:`Bone Bruise am Fuß: Symptome und Behandlung?`, a:`(Überlastungsfraktur)
+• Dumpfer, diffuser Knochenschmerz, i. d. R. posttraumatisch, z. T. auch durch Überlastung
+• Mikrofraktur in der Spongiosa
+• Ermüdungsfraktur = fortgeschrittenes Stadium
+• Behandlung: 6 Wo ruhigstellen`},
+{t:'fuss', q:`Kompartmentsyndrom und Sinus-tarsi-Syndrom: Was ist das?`, a:`• Kompartmentsyndrom: Folge von Frakturen oder Frakturversorgung; gesteigerter Druck im Muskel → Anämie (Minderdurchblutung); progredienter Muskelschmerz, ggf. Schwellung, Parästhesien
+• Sinus-tarsi-Syndrom: Vertiefung am lat. Fußrand, die z. B. Ligg. + Schleimbeutel beinhaltet → Beschwerden in diesem Bereich`},
+{t:'fuss', q:`Achillessehnenruptur und Peronealsehnenluxation: Woran erkennst du sie?`, a:`Achillessehnenruptur:
+• I. d. R. durch große Krafteinwirkung, die Sehne war vorher meist schon beschädigt
+• Schmerz lässt nach dem Trauma schnell nach; PF & Zehenspitzenstand nicht möglich
+• Hörbarer Peitschenschlag
+Luxation der Peronealsehne: Trauma in DE.`},
+{t:'fuss', q:`Loose Body am Fuß: Symptome und Behandlung?`, a:`Traumatisch oder degenerativ.
+Symptome: Twinges, Giving way, wechselnde Beschwerdelokalisation, symptomfreie Intervalle, federndes EG/Blockaden → IMMER Röntgen.
+• Knöcherne Loose Bodies werden nicht behandelt
+• Knorpelig: 2 Manipulationstechniken nach Cyriax, subtalar & talocrural`},
+{t:'fuss', q:`Entzündliche Erkrankungen am Fuß: rheumatisch vs. postinfektiös?`, a:`• Rheumatisch: Schübe & Remissionen, multiple Gelenkregionen; Gelenke, Muskeln, Faszien oder auch Darm, Haut, innere Organe
+• Postinfektiös: persistierende Schmerzen, stärker bei Belastung; geschwollene, gerötete, überwärmte Gelenke; zurückliegende Infektionen/Wunden abfragen`},
+{t:'fuss', q:`Talocruralarthrose, distale Tibiofibulararthrose und Subtalararthrose: Was ist typisch?`, a:`Gemeinsam: morgendlicher Anlaufschmerz, Morgensteifigkeit, Belastungsschmerz.
+• Talocruralarthrose: i. d. R. posttraumatisch oder rheumatisch; festeres EG, Kapselmuster PF > DE, Krepitation
+• Distale Tibiofibulararthrose
+• Subtalararthrose: oft nach Kalkaneusfrakturen; Kapselmuster Varisierung > Valgisierung`},
+{t:'fuss', q:`Fersensporn, Haglundferse und Hallux valgus?`, a:`• Fersensporn: Abflachung des Längsgewölbes; Schmerzen unter prox./med. Kalkaneus + Druckschmerz
+• Haglundferse: erworbene Formabweichung des Tuber calcanei durch falsches Schuhwerk
+• Arthrose Fußwurzel
+• Hallux valgus: Metatarsale I weicht nach medial ab, Großzehengrundgelenk kann subluxieren; die Muskulatur zieht den Zeh nicht in Ext, sondern in Abd → Point of no Return = OP-Indikation`},
+{t:'fuss', q:`Neoplastische Erkrankungen am Fuß: Tumore und Red Flags?`, a:`• Primärtumore Fußregion: Ewing-Sarkom, Osteosarkom …
+• Hämatogene Metastasierung möglich
+B-Symptomatik: bewegungsunabhängiger Schmerz, ungewollter Gewichtsverlust, unerklärliches Fieber, Nachtschweiß → nur eins der Symptome reicht als Red Flag!`},
+{t:'fuss', q:`Funktionsstörungen am Fuß: Restriktion, Blockierung, Instabilität?`, a:`• Restriktionen: können posttraumatisch, postinfektiös, neoplastisch, degenerativ auftreten, zw. allen Gelenken
+• Blockierungen: durch Traumata oder nicht angepasstes Haltungs- & Bewegungsverhalten; oft Cuboid nach Inversionstrauma!, z. T. auch Naviculare; Behandlung: Manipulation
+• Instabilität: durch Traumata oder nicht angepasstes Haltungs- & Bewegungsverhalten, postentzündlich; Hyperfunktion/Laxität KBA
+• Außerdem: Lähmungen, Spastik`},
+{t:'fuss', q:`Welche Überlastungssyndrome und aseptischen Knochennekrosen gibt es am Fuß?`, a:`Überlastungssyndrome (→ Belastungsreduktion):
+• Achillodynie (kann zur Ruptur führen)
+• Shin Splint
+• Plantarfasziitis (Abflachung Längsgewölbe)
+• Tarsaltunnelsyndrom (Überlastung Tibialis post.)
+Aseptische Knochennekrosen:
+• M. Köhler I (Os naviculare)
+• M. Köhler II (Köpfchen Os metatarsale II)
+• Osteochondrosis dissecans`},
+);
+
+// ===== Fälle Hüfte, Knie, Fuß, Becken =====
+F.push(
+{t:'huefte', q:`Ein 6-jähriger Junge hinkt seit 5 Tagen und klagt über Schmerzen in der Leiste und im Knie. Vor zwei Wochen hatte er eine Erkältung. Kein Sturz.`, a:`Konklusion: Verdacht auf Coxitis fugax („Hüftschnupfen“): Immunreaktion nach Infekt, Kinder 4–8 J., Leistenschmerzen ohne erkennbare Ursache + Funktionseinschränkung im Gangbild, Knieschmerzen.
+Untersuchung (Arzt): Sonografie, Entzündungsparameter. Therapie: Entlastung.
+CAVE: M. Perthes ausschließen, insb. wenn die Beschwerden über 14 Tage anhalten.`},
+{t:'huefte', q:`Ein 7-jähriges Mädchen hat seit 4 Wochen Leisten- und Knieschmerzen, die beim Spielen zunehmen. Nachts wacht es manchmal mit Schmerzen auf. Einen Infekt gab es nicht.`, a:`Konklusion: Verdacht auf M. Perthes: aseptische Knochennekrose ohne klare Ursache, Kinder 4–8 J., Leisten- & Knieschmerzen bei Belastung zunehmend, nächtlicher Ruheschmerz. Dauer > 14 Tage und kein Infekt sprechen gegen eine Coxitis fugax.
+→ Ärztliche Abklärung (Bildgebung).`},
+{t:'huefte', q:`Ein 13-jähriger, übergewichtiger Junge hat seit Wochen Knie- und Leistenschmerzen rechts und hinkt. Bei passiver Hüftflexion weicht das Bein in Außenrotation aus.`, a:`Konklusion: Verdacht auf Epiphysiolysis capitis femoris (Epiphysenlösung des Femurkopfes, insb. Jugendliche, akut oder schleichend). Ausweichen in ARo bei Flex = positives Drehmann-Zeichen.
+Gefahr: Ruptur versorgender Gefäße → Hüftkopfnekrose.
+→ Sofort Arzt/Röntgen; operative Versorgung je nach Grad der Abkippung. Keine MT.`},
+{t:'huefte', q:`Eine 82-jährige Frau ist im Bad auf die Seite gestürzt. Sie kann nicht aufstehen, das Bein liegt außenrotiert. Bei passiver Flexion gibt es kein festes Endgefühl.`, a:`Konklusion: Verdacht auf proximale Femurfraktur: oft ohne adäquates Trauma (Osteoporose), Sturz auf die Seite; Unfähigkeit zu Stehen/Gehen, leeres EG bei Flex, ARot des Beins.
+→ Red Flag, Notarzt/Röntgen. Einteilung nach Pauwels oder Garden. Stabile, nicht dislozierte Frakturen konservativ, sonst OP.`},
+{t:'huefte', q:`Ein 26-jähriger Fußballer hat nach dem Training Leistenschmerzen. Flexion, Adduktion und Innenrotation provozieren den Schmerz. Fitzgerald und Flex-Add-axiale Kompression sind positiv.`, a:`Konklusion: Verdacht auf CAM-Impingement (M > F, Leistenschmerzen nach sportlicher Aktivität, provozierbar in Flex/Add/IRot; oft durch kongenitale CAM-Deformität = Verdickung des Collum femoris). Präarthrotische Deformität.
+Die Tests können nicht belegen, nur ausschließen → weitere Untersuchung (Bildgebung) nötig.
+DD beim Fußballer: Schambeinentzündung, Adduktoren, Labrumläsion, Hernie.`},
+{t:'huefte', q:`Eine 45-jährige Läuferin hat Leistenschmerzen nach dem Joggen, provozierbar in Flex/Add/IRot. Im Röntgen zeigt sich eine vermehrte Überdachung des Hüftkopfes.`, a:`Konklusion: Pincer-Impingement: vermehrte Überdachung des Caput femoris durch erweiterte/verdickte Acetabulum-Strukturen; F > M, nach dem 40. LJ; Leistenschmerzen nach sportlicher Aktivität. Präarthrotische Deformität.
+Untersuchung: Impingementtest, Flex-Add-Axiale Kompression, Fitzgerald (können nicht belegen → weitere Untersuchung).`},
+{t:'huefte', q:`Ein 68-jähriger Patient hat morgens steife Hüften und Anlaufschmerzen, im Laufe des Tages wird es schlimmer. Die Innenrotation ist stark eingeschränkt, er geht mit Trendelenburg-Hinken und hat eine vermehrte LWS-Lordose.`, a:`Konklusion: Coxarthrose (Morgensteifigkeit, Anlaufschmerz, Belastungsschmerz im Tagesverlauf schlimmer, Kapselmuster mit IR zuerst). Vermehrte Lordose kompensiert die fehlende Ext, Trendelenburg/Duchenne durch fehlende Abd.
+Untersuchung: passiv angulär, Iliopsoas, LWS.
+Behandlung: Traktion/Kompression, Roll-Gleit-Mobi, LWS/ISG, Dehnung Iliopsoas, Kräftigung, Spazieren mit großen Schritten; OP: Endoprothese.`},
+{t:'huefte', q:`Ein Patient hat Schmerzen über dem Trochanter, wenn er auf der Seite liegt. Er war nicht gestürzt und hat keine besondere Überlastung. Er hat seit Monaten Rückenschmerzen nach 1 Stunde Sitzen.`, a:`Konklusion: Eine Bursitis subtrochanterica ist sehr selten → an Referred Pain aus dem Duralärmel L5 denken! (kleine Area radicularis L5 = Trochanter). Die Sitzzeit von 20 min – 1 h passt zu einer großen Protrusion.
+Untersuchung: BS-Anamnese, Slump in SL, neurologische Untersuchung L5.`},
+{t:'huefte', q:`Ein 32-jähriger Patient hat Brennen und Taubheit an der Außenseite des Oberschenkels. Er trägt beruflich einen schweren Werkzeuggürtel. Rückenschmerzen hat er nicht.`, a:`Konklusion: Mechanische Obstruktion des N. cutaneus femoris lateralis in der Lacuna musculorum (z. B. durch Gürtel, Fettschürze) → Haut lateraler Oberschenkel.
+Abgrenzung: Referred Pain aus dem Duralärmel L5 läge am Trochanter/lat. Oberschenkel, aber mit BS-Klinik.
+➕ Ergänzung: Das Krankheitsbild heißt Meralgia paraesthetica.`},
+{t:'knie', q:`Eine 22-jährige Handballerin ist bei einer Landung mit gestrecktem Bein eingeknickt und hat sich dabei nach innen gedreht. Es hat „geknallt“, das Knie ist schnell angeschwollen. Lachmann ist positiv.`, a:`Konklusion: Vordere Kreuzbandruptur (Trauma Ext + IRot; Frauen > Männer: zyklusbedingt + größerer Valguswinkel). Das anteromediale Bündel ist fast immer betroffen.
+Untersuchung: Lachmann, Pivot-Shift (vordere Schublade schlecht), MRT, Arthroskopie.
+Therapie: Jung & sportlich → eher operativ (i. d. R. Semitendinosusplastik). Eine Totalruptur in der Mitte heilt gar nicht.`},
+{t:'knie', q:`Ein Motorradfahrer ist mit gebeugtem Knie gegen das Armaturenbrett geprallt. Im Liegen mit 90° gebeugten Knien sackt die Tibia auf der verletzten Seite nach hinten ab.`, a:`Konklusion: Hintere Kreuzbandruptur (Flex + explosive Translation der Tibia nach dorsal). Absacken = positives Gravity-Sign.
+Untersuchung: Gravity-Sign, hintere Schublade, MRT, Arthroskopie. Vorher Frakturausschluss (Tibiakopf, Patella = Red Flag).
+Operativ oder konservativ; höhere Erfolgschancen als beim VKB (bessere Durchblutung).`},
+{t:'knie', q:`Ein 50-jähriger Fliesenleger hat seit Wochen stechende Schmerzen innen am Knie, vor allem bei Belastung und beim Aufstehen aus der Hocke. Kein Unfall. Steinmann I und McMurray sind innen positiv.`, a:`Konklusion: Verdacht auf degenerative Innenmeniskusläsion (kniebelastender Job; Innenmeniskus häufiger betroffen, weil er mit Lig. collaterale med., med. Kapsel, Semitendinosus und Vastus med. verwachsen ist).
+Meniskustests haben schlechte Sensitivität + Spezifität → MRT.
+Behandlung degenerativ: konservativer Therapieansatz.`},
+{t:'knie', q:`Ein 16-jähriger Fußballer hatte vor einem Jahr eine Patellaluxation nach lateral. Jetzt ist die Kniescheibe beim Drehen erneut herausgesprungen. Er hat ein ausgeprägtes Genu valgum.`, a:`Konklusion: Habituelle Patellaluxation (i. d. R. nach lateral; begünstigt durch Genu valgum, Patella alta, Trochleadysplasie). Apprehension-Test.
+Röntgen, um Begleitverletzungen auszuschließen.
+Eine erneute habituelle Luxation kann man konservativ kaum verhindern → OP: MPFL-Plastik (Verstärkung der medialen Sicherung). Konservativ begleitend: Propriozeption/Stabi, Vastus med., Patella-Mobi nach medial.`},
+{t:'knie', q:`Eine 35-jährige Läuferin hat seit 3 Wochen Schmerzen an der Außenseite des Knies, die nach ca. 5 km Laufen beginnen. Kein Trauma, keine Schwellung.`, a:`Konklusion: Runner's Knee (Tractus-Syndrom): kontrakter Tractus bzw. Tensor, Schmerz am Kniegelenk außen, Druckdolenz der Bursa iliotibialis.
+Therapie: Entlastung.
+DD: Außenmeniskus, Lig. collaterale laterale (isoliert sehr selten).`},
+{t:'knie', q:`Ein Patient hat seit Monaten wechselnde Schmerzen im Knie, ab und zu „knickt das Knie weg“ und es fühlt sich an, als würde kurz etwas einklemmen. Dazwischen hat er tagelang keine Beschwerden.`, a:`Konklusion: Verdacht auf Loose Body: Twinges, federndes EG, Giving way, wechselnde Beschwerdelokalisation, symptomfreie Intervalle.
+→ Röntgen: knöchern → Arzt!
+Knorpelig: 3 Techniken (Varus Strain, Cyriax in BL, Rocking the Tibia).`},
+{t:'knie', q:`Ein 8-jähriges Kind klagt abends über Schmerzen in beiden Beinen, die am nächsten Morgen wieder weg sind. Das passiert unregelmäßig. Kein Trauma, keine Schwellung, das Kind ist beim Spielen fit.`, a:`Konklusion: Passt zu Wachstumsschmerzen (unklare Schmerzen, am nächsten Morgen weg, bis 10 LJ, unregelmäßig, keine Ursache).
+Aber: ernsthafte Erkrankung ausschließen! → ärztliche Abklärung, z. B. bei nächtlichem Ruheschmerz an M. Perthes oder Tumore denken.`},
+{t:'knie', q:`Eine 70-jährige Patientin hat morgens Anlaufschmerzen im Knie, die Flexion ist stärker eingeschränkt als die Extension. Hinten in der Kniekehle spürt sie eine Spannung, dort ist eine prall-elastische Schwellung tastbar.`, a:`Konklusion: Gonarthrose (Anlaufschmerz, Kapselmuster Flex > Ext) mit Baker-Zyste (zystische Aussackung der dorsalen Kapsel aufgrund von Arthrose/Entzündung).
+Die zugrunde liegende Erkrankung sollte therapiert werden: Roll-Gleit-Mobi in Flex & Ext, Traktion/Kompression, Patella-Mobi, aktives Training (Ergometer, Spazieren).`},
+{t:'fuss', q:`Ein 24-jähriger Basketballer ist auf dem Fuß eines Gegenspielers gelandet und nach außen umgeknickt. Der Außenknöchel ist geschwollen. Er kann 4 Schritte gehen, hat aber Druckschmerz an der Hinterkante der distalen Fibula.`, a:`Konklusion: Inversions-/Supinationstrauma mit V. a. Läsion von Lig. talofibulare ant./post. + calcaneofibulare. Druckschmerz an der dorsalen distalen Fibula = Ottawa Ankle Rule positiv → Röntgen (Weber-Fraktur bzw. knöchernen Ausriss ausschließen).
+Danach: Schubladentest (Anterior Drawer Sign) + Palpation; konservative Behandlung. Heilungsverzögernde Faktoren abklären.`},
+{t:'fuss', q:`Ein Skifahrer hat sich bei einem Sturz den Unterschenkel nach innen verdreht. Jetzt hat er Schmerzen am Sprunggelenk, und auch hoch oben an der Außenseite des Unterschenkels. Gehen geht kaum.`, a:`Konklusion: Verdacht auf Syndesmosenverletzung (IRot-Trauma des Unterschenkels), ggf. Maisonneuve-Fraktur (prox. Fibulaschaftfraktur mit Beteiligung von Membrana interossea + Syndesmosebändern).
+→ Red Flag: Röntgen inkl. prox. Fibula. Kleiger-Test/Varus-Klick entscheiden über MRT. Maisonneuve i. d. R. operativ.`},
+{t:'fuss', q:`Ein 45-jähriger Hobby-Tennisspieler spürt beim Sprint einen Schlag in die Wade, „als hätte ihn jemand getreten“. Der Schmerz ließ schnell nach, aber er kann sich nicht auf die Zehenspitzen stellen.`, a:`Konklusion: Achillessehnenruptur: große Krafteinwirkung (Sehne meist vorgeschädigt), hörbarer Peitschenschlag, Schmerz lässt schnell nach, PF & Zehenspitzenstand nicht möglich.
+→ Sofort ärztliche Abklärung.`},
+{t:'fuss', q:`Eine Patientin hatte vor 4 Wochen ein Supinationstrauma. Die Bänder sind verheilt, aber sie hat weiterhin lateral am Fuß Schmerzen bei Belastung. Die Mittelfußbeweglichkeit lateral ist fest, ohne Nachfedern.`, a:`Konklusion: Blockierung, oft des Cuboids nach Inversionstrauma (z. T. auch Naviculare). Entsteht durch Traumata oder nicht angepasstes Haltungs-/Bewegungsverhalten.
+Behandlung: Manipulation.
+Heilungsverzögernde Faktoren mitbedenken (Yellow/Blue Flags, Systemerkrankungen, gelenkige Fehlfunktion …).`},
+{t:'fuss', q:`Eine 55-jährige Patientin hat morgens beim ersten Auftreten starke Schmerzen unter der Ferse innen. Es gibt Druckschmerz am proximalen, medialen Kalkaneus, das Längsgewölbe ist abgeflacht.`, a:`Konklusion: Fersensporn bzw. Plantarfasziitis (Abflachung des Längsgewölbes; Schmerzen unter prox./med. Kalkaneus + Druckschmerz).
+Überlastungssyndrom → Belastungsreduktion.`},
+{t:'fuss', q:`Ein 30-jähriger Bauarbeiter ist vor 2 Tagen ein Stahlträger auf den Vorfuß gefallen. Seitdem schmerzt der Fuß dumpf und diffus, er hat eine Schwellung. Ein Kollege meint, es sei „nur geprellt“.`, a:`Konklusion: Fußwurzel- & Vorfußfrakturen entstehen durch Anpralltrauma & Fallen von Gegenständen → Red Flag, Röntgen (Ottawa: Basis Metatarsale V, Naviculare, 4 Schritte?).
+Ohne Fraktur: Bone Bruise möglich (Mikrofraktur der Spongiosa, dumpfer diffuser Knochenschmerz) → 6 Wo ruhigstellen.
+Bei zunehmendem Muskelschmerz, Schwellung, Parästhesien: Kompartmentsyndrom bedenken.`},
+{t:'fuss', q:`Ein 10-jähriger Junge hat Schmerzen am Fußinnenrand, die beim Laufen zunehmen. Kein Trauma. Druckschmerz über dem Os naviculare.`, a:`Konklusion: Verdacht auf aseptische Knochennekrose: M. Köhler I (Os naviculare). (M. Köhler II betrifft das Köpfchen Os metatarsale II.)
+→ Ärztliche Abklärung (Röntgen).`},
+{t:'isg', q:`Eine Patientin, die zu enge Hosen und einen breiten Gürtel trägt, beschreibt Kribbeln an der Oberschenkelinnenseite und eine schwächere Adduktion. An welchen Durchtritt denkst du?`, a:`Konklusion: Foramen obturatorium: N. obturatorius (sensibel & motorisch Add) und R. cutaneus (sensibel Oberschenkelinnenseite) → mögliche mechanische Obstruktion.
+Abgrenzung: Gürtel und Fettschürze drücken typischerweise auf den N. cutaneus femoris lateralis in der Lacuna musculorum (lateraler Oberschenkel, ohne motorische Ausfälle).`},
 );
 
 {
