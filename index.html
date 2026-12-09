@@ -100,7 +100,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 <div class="pop hidden" id="newsPop" role="dialog" aria-modal="true" aria-labelledby="newsH">
   <div class="box" style="text-align:left;max-height:88vh;overflow:auto">
     <div style="display:flex;gap:12px;align-items:center;margin-bottom:6px"><svg viewBox="0 0 110 130" id="lilac3" style="width:54px;height:64px;flex:none" aria-hidden="true"></svg><div><p style="margin:0;color:var(--acc);font:600 14px Outfit,sans-serif">Hallo Anna Maus 💜</p><h2 id="newsH" style="margin:2px 0 0;font-size:22px">Neu in deiner App</h2></div></div>
-    <p style="font-size:15px;margin:10px 0 6px"><b>Neue Themen</b>, jetzt 487 Karten:</p>
+    <p style="font-size:15px;margin:10px 0 6px"><b>Neue Themen</b>, jetzt <span id="newsN"></span> Karten:</p>
     <ul style="margin:0 0 12px;padding-left:20px;font-size:15px;line-height:1.5">
       <li>Pathologie <b>Hüfte</b>, <b>Knie</b> und <b>Fuß & Sprunggelenk</b></li>
       <li>Die <b>5 Beckendurchtritte</b> beim ISG</li>
@@ -183,6 +183,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .flist{display:grid;gap:8px}
 .f-patho{--fc:var(--acc);--fbg:light-dark(#f4ecfc,#241b31)}
 .f-extr{--fc:light-dark(#b0607e,#f0a3bf);--fbg:light-dark(#fbeff3,#2b1c23)}
+.f-allg{--fc:light-dark(#b07a2c,#e6b56c);--fbg:light-dark(#fbf4ea,#2a2216)}
 .f-grund{--fc:light-dark(#5b7d6a,#8fc2a4);--fbg:light-dark(#eef5f0,#1b2621)}
 .tp{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-align:left;min-height:60px}
 .tp .box{width:24px;height:24px;border-radius:7px;border:2px solid var(--line);display:grid;place-items:center;color:var(--bg);font-size:15px;font-weight:700}
@@ -381,13 +382,19 @@ const TOPICS = [
   {id:'kopf', name:'Kopfschmerz & Schwindel', short:'Kopf & Schwindel'},
   {id:'huefte', name:'Pathologie Hüfte', short:'Patho Hüfte'},
   {id:'knie', name:'Pathologie Knie', short:'Patho Knie'},
-  {id:'fuss', name:'Pathologie Fuß & Sprunggelenk', short:'Patho Fuß'}
+  {id:'fuss', name:'Pathologie Fuß & Sprunggelenk', short:'Patho Fuß'},
+  {id:'bindeg', name:'Bindegewebe', short:'Bindegewebe'},
+  {id:'schmerz', name:'Schmerzarten & Referred Pain', short:'Schmerzarten'},
+  {id:'wund', name:'Flaggensystem & Wundheilung', short:'Flaggen & Wundheilung'},
+  {id:'einteil', name:'Einteilung der Pathologie', short:'Einteilung Patho'},
+  {id:'auto', name:'Autoimmunerkrankungen', short:'Autoimmun'}
 ];
 
 const FOLDERS=[
   {id:'patho', name:'Pathologien Wirbelsäule', ids:['stadien','instab','lumbrad','zervbs','zervrad','myelo','hcpatho','hwspatho','vask','lwspatho']},
   {id:'extr', name:'Pathologien Becken & Beine', ids:['isg','huefte','knie','fuss']},
-  {id:'grund', name:'Grundlagen & Untersuchung', ids:['aufbau','hcanat','neuro','kopf']}
+  {id:'allg', name:'Allgemeine Pathologie', ids:['einteil','bindeg','wund','schmerz','auto']},
+  {id:'grund', name:'Anatomie & Untersuchung', ids:['aufbau','hcanat','neuro','kopf']}
 ];
 const W = [
 // ================= AUFBAU =================
@@ -2141,6 +2148,221 @@ Bei zunehmendem Muskelschmerz, Schwellung, Parästhesien: Kompartmentsyndrom bed
 Abgrenzung: Gürtel und Fettschürze drücken typischerweise auf den N. cutaneus femoris lateralis in der Lacuna musculorum (lateraler Oberschenkel, ohne motorische Ausfälle).`},
 );
 
+// ===== Allgemeine Pathologie =====
+W.push(
+// --- Bindegewebe ---
+{t:'bindeg', q:`Welche Funktionen hat das Bindegewebe?`, a:`• Abwehr
+• Transport
+• Ernährung`},
+{t:'bindeg', q:`Fixe vs. mobile Bindegewebszellen: Welche gibt es und was machen sie?`, a:`• Fixe Zellen: Fibroblasten, Fibrozyten, Myofibroblasten (Narbenbildung) → Auf-/Ab- & Umbau der extrazellulären Matrix
+• Mobile Zellen: Makrophagen, Leukozyten, Osteoklasten → wandern aus dem Blut ins Gewebe`},
+{t:'bindeg', q:`Was ist die Matrix und woraus besteht sie?`, a:`Die Gesamtheit aller Strukturen außerhalb der Zelle: Gerüst, an dem sich Zellen anlagern, binden & Gewebe reparieren.
+• Elastische Fasern
+• Kollagenfasern`},
+{t:'bindeg', q:`Kollagen Typ 1, 2 und 3: Wo kommen sie vor und worauf reagieren sie?`, a:`• Typ 1: in 28 Knochen, Sehnen, Haut → Zug
+• Typ 2: hyaliner Gelenkknorpel, Diskus → Druck
+• Typ 3: Membrana fibrosa/synovialis, Fibroblasten, Myofibroblasten`},
+{t:'bindeg', q:`Physiologische vs. pathologische Crosslinks: Was ist der Unterschied?`, a:`Gehören zu den nicht kollagenen Proteinen (neben Proteoglykanen & GAGs).
+• Physiologisch: Wasserstoff → Quervernetzung, bis 4 Wo Wundheilung
+• Pathologisch: Lipid (Mobi über Schmerz), Sulfat (Manipulation)`},
+
+// --- Schmerz ---
+{t:'schmerz', q:`Wovon hängt ab, ab welcher Reizschwelle Schmerz wahrgenommen wird? Welche Schmerzreize gibt es?`, a:`Reizschwelle abhängig von:
+• Aspezifischem Arousal (nicht angepasstes Verhalten des vegetativen NS, z. B. durch Stress, Angst, Schlafmangel …)
+• Medikamenten
+• Ernährung
+Schmerzreize: mechanisch, thermisch, chemisch.`},
+{t:'schmerz', q:`Lokaler Schmerz: Definition, primärer und sekundärer Schmerz?`, a:`Schmerzquelle & Wahrnehmung an der gleichen Stelle in BG-Struktur (Nerv = kein BG = kein lokaler Schmerz).
+• Primär: IIIb-Fasern → hell, begrenzt auf das Schädigungsgebiet
+• Sekundär: IV-Fasern → 5–10 min später, dumpf, Areal größer, Lokalisation nicht möglich`},
+{t:'schmerz', q:`Primäre vs. sekundäre Hyperalgesie?`, a:`• Primäre Hyperalgesie: 1) Entzündungsmediatoren wandern ein → lokale Hyperalgesie (erhöhte Schmerzempfindlichkeit) + Vasodilatation; 2) zusätzliche Entzündungsmediatoren (nicht immer) → Problem nach der 2. Phase nicht gelöst?
+• Sekundäre Hyperalgesie: Im dorsalen Spinalganglion wird Substanz P ausgeschüttet (in der Peripherie + im Hinterhorn RM) → dadurch Schmerz im gesamten neuroanatomischen Segment`},
+{t:'schmerz', q:`Nenne die Merkmale von Referred Pain.`, a:`• Schmerzquelle & Wahrnehmung an unterschiedlichen Stellen
+• Bleibt im neuroanatomischen Segment, von dem die ursächlich beschädigte Struktur innerviert wird
+• Bleibt in den betroffenen Areae radiculares
+• Immer proximal nach distal
+• Ausgehend von bindegewebiger Struktur
+• Von niedriger nozisensorischer Dichte zu hoher
+• Kreuzt nicht die Medianlinie
+• Überspringt keine Struktur im neuroanatomischen Segment`},
+{t:'schmerz', q:`Wie hängt die Ausbreitung des Referred Pain von der Innervation der Schmerzquelle ab?`, a:`Die nozisensorische Quelle bestimmt das Muster:
+• bilateral innervierte Struktur → bilateraler Referred Pain
+• unilateral → unilateral
+• multisegmental → multisegmental
+• monosegmental → monosegmental`},
+{t:'schmerz', q:`Wohin strahlt Referred Pain aus L1–S1 aus?`, a:`• L1 und L2: Leiste, ggf. weiter in den med. Oberschenkel
+• L3 und L4: prox. ventraler Oberschenkel, ggf. etwas kaudal
+• L5: Trochanter major, ggf. lateraler Oberschenkel
+• S1: Tuber, ggf. dorsolateraler Oberschenkel`},
+{t:'schmerz', q:`Neuropathischer Schmerz und Phantomschmerz: Was ist typisch?`, a:`• Neuropathischer Schmerz: im gesamten Verlauf des Nerven, einschießend & unerträglich
+• Phantomschmerz: als weitere Schmerzart im Skript genannt
+➕ Ergänzung: Phantomschmerz = Schmerz in einem nicht mehr vorhandenen (amputierten) Körperteil.`},
+
+// --- Flaggen & Wundheilung ---
+{t:'wund', q:`Red, Yellow, Blue und Black Flags: Was bedeuten sie?`, a:`• Red Flags: zurück zum Arzt! Bsp.: Neoplasien, zentral-neurologische Erkrankung, Frakturen, Rheuma … Tests: Ottawa Ankle Rules, Klopftest, Sign of the Buttock
+• Yellow Flags: psychosoziales Verhaltensmuster, das zur Chronifizierung führen kann; Bsp.: Depressionen, Angst, zu wenig Belastung
+• Blue Flags: Arbeitsplatzfaktoren
+• Black Flags: finanzielle Faktoren`},
+{t:'wund', q:`Wie hängen Flags und eine vegetative Dysfunktion (ASA) zusammen?`, a:`Flags können Auslöser einer vegetativen Dysfunktion sein: ASA = Sympathikus & Parasympathikus sind nicht in einer Homöostase → die Trophik wird schlechter! (Hohe Aktivität des vegetativen NS mit niedriger Selektivität.)
+Zeichen: hektisches Erscheinungsbild, niedrige Reizschwelle, schlechte Konzentration, Einschlaf-/Durchschlafstörung, Müdigkeit, trockene Schleimhäute.`},
+{t:'wund', q:`Nenne die „Big 5“ der heilungsverzögernden Faktoren.`, a:`• Mechanische Obstruktion
+• ASA
+• (Gelenkige Fehlfunktion)
+• Systemerkrankung & Trophik
+• Disposition
+• Nicht angepasstes Bewegungs- & Belastungsverhalten`},
+{t:'wund', q:`Regeneration, Reparation, Kompensation, Restauration: Was ist der Unterschied?`, a:`• Regeneration: vollständige Heilung mit ursprünglichem Gewebe → nach den Heilungsphasen mit dem Originalzustand vergleichbar, ca. 1 Jahr
+• Reparation: Heilung mit Narben oder Ersatzgewebe, z. B. bei Gewebe mit schlechtem adaptivem Vermögen, heilungsverzögernden Faktoren, zu großer Schädigung
+• Kompensation: keine Heilung möglich, z. B. Arthrose; körpereigen (z. B. Osteophytenbildung) oder therapeutisch (Erarbeitung aktiver Kompensationsmechanismen)
+• Restauration: normale Prozesse von Zellabbau, Zellteilung, Zellaufbau …`},
+{t:'wund', q:`Entzündungsphase: Dauer und was passiert in der vaskulären und zellulären Phase?`, a:`Entzündungsphase: 5–7 Tage.
+• 1.–2. Tag, vaskuläre Phase: Vasokonstriktion (Blutung stoppen), Gerinnung; Entzündungszeichen durch Vasodilatation (Schmerz durch Prostaglandin); primärer & sekundärer Schmerz + primäre & sekundäre Hyperalgesie; pH-Wert ↑; Leukozyten bauen verletztes Gewebe ab; Myofibroblasten stellen Kollagen Typ 3 her
+• 3.–5. (7.) Tag, zelluläre Phase: BG-Verschluss der Wunde; Myofibroblasten & Fibroblasten ↑ → Produktion Kollagen Typ III ↑; Makrophagen nehmen ab; Belastbarkeit gering = Immobilisation! (Weil: wenig Proteoglykane → binden Kollagen)`},
+{t:'wund', q:`Proliferationsphase: Dauer und Merkmale?`, a:`7.–21. Tag.
+• Schmerzen nehmen ab; Monozyten, Lymphozyten und Makrophagen nehmen ab
+• Myofibrozyten & Fibrozyten vermehrt anwesend
+• Neubildung (Proliferation) von Kollagen durch Myofibroblasten
+• Aktiv/passiv Bewegen zum Ende schmerzfrei, Roll-Gleiten zur Faserausrichtung
+• KEIN Sport`},
+{t:'wund', q:`Konsolidierungsphase: Dauer und Merkmale?`, a:`21.–60. Tag.
+• Schmerzfreiheit, Stabilisierung von Kollagen = Umwandlung Typ III in I
+• Kaum noch Myofibroblasten, viele Fibroblasten
+• „Fühlt sich an wie fit“ → Belastung steigern, z. B. Joggen, aber kein Kontaktsport
+• Endgradige Mobi für volle Belastbarkeit; physiologische Crosslinks & pathologische lösen (Sulfat: Mobi über Schmerz, Lipid: Manipulation laut Skript)
+• Kontrakturen müssen beseitigt werden`},
+{t:'wund', q:`Umbauphase: Dauer und Merkmale?`, a:`60.–360. Tag.
+• Bis 120. Tag ca. Kollagensynthese, Sportfähigkeit wird wieder erreicht
+• Ab ca. 150. Tag Kollagen Typ I
+• Bei wenig Mobi: Kontrakturen schwierig zu lösen`},
+{t:'wund', q:`Was ist wichtig, wenn ein Patient nach der Proliferationsphase noch Schmerzen hat?`, a:`Nach der Proliferation noch Schmerzen → heilungsverzögernde Faktoren abklären!
+(Er sollte im Alltag schmerzfrei sein, evtl. in der Therapie noch etwas.)`},
+
+// --- Einteilung der Pathologie ---
+{t:'einteil', q:`Knöchern-kongenitale Erkrankungen: Was gilt allgemein?`, a:`• Können genetisch bedingt sein oder Umwelt-/Krankheitseinflüssen zugrunde liegen
+• Verursachen klinisch primär keine Beschwerden; Beschwerden erst ab der 4. Lebensdekade
+• Treten gehäuft auf
+• Können Erkrankungen negativ beeinflussen + heilungsverzögernder Faktor
+• Hinweis: übermäßig starke Behaarung an untypischen Körperstellen, z. B. LWS bei Spina bifida
+• Röntgen, um sicherzustellen; OP nur bei Extremen
+• Unphysiologische Heilung? → Abklärung heilungsverzögernder Faktoren`},
+{t:'einteil', q:`Traumatische Erkrankungen: Definition und Traumaanalyse?`, a:`Einmalige Überschreitung der aktuellen Belastbarkeit des Gewebes.
+• Regionen mit verringerter Belastbarkeit (z. B. durch Entzündungen) → reicht ein inadäquates Trauma (z. B. bei Osteoporose)
+• Traumaanalyse: Was? Wo? Wann? Richtung/Größe/Geschwindigkeit der Kraft? Krepitation? Vergleichbare Traumen in der Vergangenheit? Vorschädigung?
+• Je nach Schwere konservativ oder operativ
+• Einteilung Frakturen: AO-Klassifikation`},
+{t:'einteil', q:`Entzündliche Erkrankungen (rheumatisch): seropositiv vs. seronegativ, HLA?`, a:`Anzeichen = Red Flag.
+• Bestimmte Merkmale der Zelloberflächenmembran können Autoimmunerkrankungen begünstigen: HLA (z. B. Bechterew)
+• Seropositiv: Antikörper im Blut
+• Seronegativ: keine Antikörper → bestimmte Symptome: Gelenkschmerz, Veränderung der Haut/Auge/Organe …
+• Ändert nichts an der Therapie
+• Röntgen als wichtiger Bestandteil der Diagnose
+• Wechsel zwischen Schüben (Entzündungswerte im Blut erhöht: CRP, Immunglobuline G) & Remission`},
+{t:'einteil', q:`Wie entsteht eine Autoimmunerkrankung (Ablauf der Immunabwehr)?`, a:`Geht oft mit vorangegangener Virusinfektion einher.
+1. Ortsgebundene Makrophage erkennt Antikörper (Antigen) → entweder eliminiert sie ihn (Immunabwehr endet erfolgreich) oder
+2. sie kann ihn nicht eliminieren → leitet Information über Botenstoffe (Zytokine) weiter an T-Lymphozyten (dabei Tumornekrosefaktor + Interleukin)
+3. T-Lymphozyt schickt den Auftrag zur Makrophage zurück oder leitet über Zytokine an B-Lymphozyten weiter
+4. B-Lymphozyten produzieren bestimmte Antikörper; diese markieren Antigene & hemmen sie in ihrer Funktion
+5. Antikörper & Immunglobulin G aktivieren die Entzündung + TNF + Interleukin aktivieren die Abwehr
+Autoimmunerkrankung: wenn B-Lymphozyten nicht nur Antigene, sondern körpereigene Zellen markieren.`},
+{t:'einteil', q:`Welchen Einfluss haben Prostaglandin I, II und III auf die Entzündung?`, a:`• Prostaglandin I: hemmt Entzündung & fördert Gerinnung (Nachtkerzenöl + Fischöl)
+• Prostaglandin II: fördert Entzündung & hemmt Gerinnung (Milchprodukte, Fleisch, Fisch, Omega-6-Fettsäuren, z. B. Rapsöl & Sonnenblumenöl)
+• Prostaglandin III: hemmt Prostaglandin II (Lachs + Atlantischer Hering)`},
+{t:'einteil', q:`Postinfektiöse Erkrankungen: Beispiel, Ursache, Anzeichen?`, a:`Bsp.: Sepsis.
+• Durch endogene oder exogene Keime
+• Anzeichen: vorangegangene Infektion + gerötete/schmerzhafte Regionen; Schmerzen halten nachts an & werden bei Belastung schlimmer; ggf. Schon- & Fehlhaltung`},
+{t:'einteil', q:`Degenerative Erkrankungen: wer, Risikofaktoren, Symptome?`, a:`• I. d. R. ab 50 LJ
+• Risikofaktoren: knöchern-kongenitale Erkrankung, Alter, Beruf, Traumata
+• Verläuft progredient
+• Symptome: morgendlicher Anlaufschmerz, belastungsabhängiger Schmerz, eingeschränkte Gelenkfunktion durch Kapselkontraktion (KM), verändertes EG
+• In der WS nicht durch die o. g. Symptome zu diagnostizieren → Röntgen!`},
+{t:'einteil', q:`Neoplastische Erkrankungen: Definition und Symptome (Red Flag)?`, a:`Neubildung von Gewebe durch fehlgeleitetes Zellwachstum; benigne oder maligne. Maligne Tumore neigen zur Metastasierung über Blut oder Lymphbahn.
+Symptome (Red Flag):
+• Nachtschweißigkeit
+• Ungewollter Gewichtsverlust
+• Bewegungsunabhängiger Schmerz
+• Fieber, subfebrile Temperatur
+• Genetische Neoplasie
+• Vorangegangene Neoplasie`},
+{t:'einteil', q:`Osteosarkom vs. Ewing-Sarkom?`, a:`• Osteosarkom: maligner Tumor, der seine Zellen direkt im Knochen bildet; häufigster Primärtumor im Knochen; aggressives Wachstum, ggf. Metastasen in der Lunge
+• Ewing-Sarkom: Stammzellentumor; Kinder & junge Erwachsene (12–17 LJ); intermittierende Schmerzen, die nachts anhalten & bei Bewegung zunehmen`},
+{t:'einteil', q:`Funktionsstörungen: Was untersuchst du aktiv und passiv?`, a:`• Bewegungsbereitschaft, Qualität, Schmerz, Bewegungsausmaß, EG (Seitenvergleich)
+• WS: ein- & dreidimensional untersuchen`},
+{t:'einteil', q:`Hypo- und Hyperfunktion im Gelenk: Welche Formen gibt es?`, a:`Hypofunktion:
+• Hypomobilität: Kontraktur der Kapsel durch Alter, Verletzungen, Entzündungen, Immobilisation …
+• Blockierung
+• Versteifung
+Hyperfunktion:
+• Hypermobilität: physiologisch (kann muskulär stabilisiert werden, z. B. durch Anpassung vom Sport, ARot GHG Tennis) oder pathologisch (durch Fehl-/Überbelastung, Trauma …)
+• Instabilität
+• Luxation`},
+{t:'einteil', q:`Hypo- und Hyperfunktion der Muskulatur?`, a:`Hypofunktion: Verkürzung, Spastik, Kraftverlust, Lähmung, Koordinationsstörung.
+Hyperfunktion: unausgeglichene Kraft zwischen Synergist & Antagonist.`},
+
+// --- Autoimmunerkrankungen ---
+{t:'auto', q:`M. Crohn: Was ist das, wo und welche Symptome?`, a:`• Chronisch entzündliche Darmerkrankung
+• Gesamter Verdauungstrakt kann betroffen sein, aber insb. Dick- & Dünndarm (Colitis ulcerosa: nur Dickdarm)
+• Symptome: Durchfall + Schmerzen (C. U.: Schleim)
+• Schübe & Remissionen; kann genetisch bedingt sein; in zivilisierten Ländern eher`},
+{t:'auto', q:`M. Crohn: Gelenkbeteiligung (Typ I und II) und ISG?`, a:`• Typ I: asymmetrische Beteiligung von < 5 Gelenken; Gelenkbeschwerden zeitgleich zum Schub
+• Typ II: symmetrische Beteiligung von > 5 Gelenken; unabhängig vom Schub
+• Morgendliche ISG-Beschwerden, die sich bei Bewegung bessern (wie Bechterew!)
+• Calcium & Vitamin D kann der Darm nicht vernünftig aufnehmen → Osteoporose-Risiko
+• Weitere Symptome: Hautveränderung & Aphten & Augenentzündungen`},
+{t:'auto', q:`Welche Verlaufstypen hat M. Crohn?`, a:`• Entzündlicher Typ: Durchfall, Fieber, erhöhte Entzündungswerte
+• Stenosierender Typ: entwickelt entzündliche Stenosen; kann operiert werden
+• Penetrierender Typ: entwickelt Fisteln, bei Pat., die die Erkrankung lange haben`},
+{t:'auto', q:`Colitis ulcerosa: Merkmale und Abgrenzung zur B-Symptomatik?`, a:`• CED, nur Dickdarm
+• Zu Beginn unspezifische Beschwerden (z. B. vermehrter Stuhlgang)
+• Später: Durchfall mit Schleim & Blutungen, Krämpfe
+• Während des Schubes oft Appetitlosigkeit, Übelkeit & dadurch Gewichtsverlust → Abgrenzung zur B-Symptomatik!
+• Entwickeln oft Anämie`},
+{t:'auto', q:`M. Bechterew: Symptome, Diagnostik, Verlauf?`, a:`• Tief sitzender Rückenschmerz, v. a. morgens, wird bei Bewegung besser (wie bei M. Crohn)
+• Zusätzlich Entzündungen großer Gelenke/Sehnen/Augen/Darm
+• WS versteift
+• Blutuntersuchung: HLA-B27 (vererbbar)
+• Verläuft schubartig: während des Schubs Schmerz → wenig Bewegung → Versteifung schreitet fort
+• Röntgen: „buntes Bild“`},
+{t:'auto', q:`Psoriasis-Arthritis: Was ist typisch und welche Formen gibt es?`, a:`• Betrifft Haut & Gelenke (i. d. R. erst Haut, dann Gelenke); Gelenke oft asymmetrisch
+• Schuppenflechte als Risikofaktor; oft Juckreiz, Spannungsgefühl, Tüpfelnägel
+Formen:
+• Asymmetrische oligoartikuläre Arthritis: < 5 Gelenke, „Wurstfinger“
+• Symmetrische: mehrere Gelenke
+• Distale Interphalangeale: Endgelenke der Finger
+• Spondylitis: WS
+• Arthritis mutilans: kleine Gelenke`},
+{t:'auto', q:`Rheumatoide Arthritis und M. Reiter: Was musst du wissen?`, a:`• Rheumatoide Arthritis: seronegativ + seropositiv; oft Finger bzw. kleine Gelenke betroffen
+• M. Reiter: seronegativ; meist durch Chlamydien, selten durch Salmonellen; Trias: Arthritis (Gelenkentzündung) + Bindehautentzündung + Urethritis; HLA-B27; Behandlung durch Antibiose`},
+);
+F.push(
+{t:'schmerz', q:`Ein Patient hat sich vor 20 Minuten mit dem Hammer auf den Daumen geschlagen. Erst war der Schmerz hell und genau an der Stelle, jetzt ist er dumpf, breiter und schwer zu lokalisieren. Wie erklärst du das?`, a:`Konklusion: Lokaler Schmerz (Schmerzquelle & Wahrnehmung an der gleichen Stelle in einer BG-Struktur).
+• Primärer Schmerz über IIIb-Fasern: hell, begrenzt auf das Schädigungsgebiet
+• Sekundärer Schmerz über IV-Fasern: 5–10 min später, dumpf, Areal größer, Lokalisation nicht möglich`},
+{t:'schmerz', q:`Ein Patient zeigt auf einen Schmerz in der Leiste, der etwas in den medialen Oberschenkel zieht. Die Hüfte ist in allen Tests unauffällig. Woran denkst du?`, a:`Konklusion: Referred Pain aus L1/L2 (Leiste, ggf. weiter in den med. Oberschenkel). Referred Pain bleibt im neuroanatomischen Segment der geschädigten Struktur, läuft von proximal nach distal und von niedriger zu hoher nozisensorischer Dichte.
+→ Hochlumbale Strukturen untersuchen (Facetten, Diskus, Duralärmel L1/L2).
+Bei Leistenschmerz außerdem an Hernien, bei Frauen gynäkologische und bei Männern urologische Ursachen denken.`},
+{t:'wund', q:`Eine Patientin hatte vor 5 Wochen einen Muskelfaserriss in der Wade. Sie hat im Alltag immer noch deutliche Schmerzen. Seit dem Unfall schläft sie schlecht, ist gestresst wegen ihres Jobs und hat Angst, sich wieder zu verletzen.`, a:`Konklusion: Nach 5 Wochen (Konsolidierungsphase, 21–60 Tage) sollte sie im Alltag schmerzfrei sein. Noch Schmerzen nach der Proliferation → heilungsverzögernde Faktoren abklären!
+Hier: Yellow Flags (Angst), Blue Flags (Job), Hinweise auf ASA (Schlafstörung, Stress → schlechtere Trophik).
+Big 5 prüfen: mechanische Obstruktion, ASA, Systemerkrankung & Trophik, Disposition, nicht angepasstes Bewegungs-/Belastungsverhalten.`},
+{t:'wund', q:`Ein Fußballer hatte vor 10 Tagen eine Bandverletzung am Sprunggelenk. Er fühlt sich fast fit und will am Wochenende wieder spielen. In welcher Heilungsphase ist er und was empfiehlst du?`, a:`Konklusion: Proliferationsphase (7.–21. Tag): Schmerzen nehmen ab, Neubildung von Kollagen (Typ III) durch Myofibroblasten. Das Gewebe ist noch nicht belastbar.
+Empfehlung: aktiv/passiv bewegen bis zum Ende schmerzfrei, Roll-Gleiten zur Faserausrichtung, KEIN Sport.
+Belastungssteigerung (z. B. Joggen, aber kein Kontaktsport) erst in der Konsolidierungsphase ab Tag 21; Sportfähigkeit in der Umbauphase.`},
+{t:'einteil', q:`Ein 15-jähriger Junge hat seit Wochen Schmerzen im Oberschenkel, die nachts anhalten und bei Bewegung zunehmen. Kein Unfall. Er hatte zuletzt leicht erhöhte Temperatur.`, a:`Konklusion: Verdacht auf neoplastischen Prozess, z. B. Ewing-Sarkom (Stammzellentumor, Kinder & junge Erwachsene 12–17 J., intermittierende Schmerzen, die nachts anhalten & bei Bewegung zunehmen). Subfebrile Temperatur = B-Symptomatik.
+→ Red Flag, sofort zum Arzt.`},
+{t:'einteil', q:`Eine 62-jährige Patientin hat morgens Anlaufschmerzen im Knie, die bei Belastung zunehmen. Die Flexion ist eingeschränkt, das Endgefühl verändert. Kein Trauma, keine Entzündungszeichen. Welche Pathologie-Kategorie passt?`, a:`Konklusion: Degenerative Erkrankung (i. d. R. ab 50 J., progredient; morgendlicher Anlaufschmerz, belastungsabhängiger Schmerz, eingeschränkte Gelenkfunktion durch Kapselkontraktion = Kapselmuster, verändertes EG). Hier: Gonarthrose.
+Abgrenzung: Entzündlich (Rheuma) hätte Schübe & Remissionen, Entzündungszeichen; postinfektiös eine vorangegangene Infektion, Nachtschmerz, gerötete Regionen.`},
+{t:'einteil', q:`Ein Patient berichtet, dass er vor einem Jahr nach einem Sturz eine Schulterverletzung hatte. Jetzt ist er nach einer geringen Belastung wieder verletzt. Welche Fragen stellst du in der Traumaanalyse?`, a:`Konklusion: Traumatisch = einmalige Überschreitung der aktuellen Belastbarkeit. Bei verringerter Belastbarkeit (z. B. Entzündung, Osteoporose, Vorschädigung) reicht ein inadäquates Trauma.
+Traumaanalyse: Was? Wo? Wann? Richtung/Größe/Geschwindigkeit der Kraft? Krepitation? Vergleichbare Traumen in der Vergangenheit? Vorschädigung?
+Frakturen: Einteilung nach AO; je nach Schwere konservativ oder operativ.`},
+{t:'auto', q:`Ein 28-jähriger Mann hat seit Monaten tiefe Rückenschmerzen, vor allem morgens, die bei Bewegung besser werden. Zusätzlich hat er seit einigen Wochen Durchfall und Bauchschmerzen in Schüben.`, a:`Konklusion: Morgendliche, sich bei Bewegung bessernde ISG-/Rückenbeschwerden + schubweiser Durchfall & Schmerzen → Verdacht auf M. Crohn mit Gelenkbeteiligung. DD: M. Bechterew (gleiches Schmerzmuster; Entzündungen großer Gelenke/Augen/Darm, HLA-B27).
+→ Ärztliche Abklärung (Entzündungswerte, ggf. HLA-B27, Röntgen/MRT). Bei M. Crohn auch an Osteoporose denken (Calcium/Vitamin D wird schlecht aufgenommen).`},
+{t:'auto', q:`Eine 35-jährige Patientin hat einen geschwollenen „Wurstfinger“ und Schmerzen in drei Gelenken, asymmetrisch verteilt. Sie hat seit Jahren Schuppenflechte und Tüpfelnägel.`, a:`Konklusion: Psoriasis-Arthritis, Form asymmetrische oligoartikuläre Arthritis (< 5 Gelenke, „Wurstfinger“). Schuppenflechte ist Risikofaktor, i. d. R. erst Haut, dann Gelenke.
+→ Entzündliche Erkrankung = Red Flag → Arzt (Rheumatologe). Keine Manipulation während eines Schubs.`},
+{t:'auto', q:`Ein 24-jähriger Mann hat seit einer Woche ein geschwollenes Knie, gerötete Augen und Brennen beim Wasserlassen. Vor drei Wochen hatte er eine Harnwegsinfektion.`, a:`Konklusion: Trias aus Arthritis + Bindehautentzündung + Urethritis → Verdacht auf M. Reiter (seronegativ, meist durch Chlamydien, selten Salmonellen, HLA-B27).
+→ Red Flag, Arzt: Behandlung durch Antibiose.`},
+{t:'auto', q:`Eine Patientin mit bekannter Colitis ulcerosa hat 4 kg abgenommen und fühlt sich schlapp. Ist das eine B-Symptomatik?`, a:`Konklusion: Nicht unbedingt. Während eines Schubes haben Patienten mit Colitis ulcerosa oft Appetitlosigkeit, Übelkeit & dadurch Gewichtsverlust; sie entwickeln oft eine Anämie (→ Schlappheit). Das muss von der B-Symptomatik abgegrenzt werden.
+Nachfragen: Fällt der Gewichtsverlust mit einem Schub zusammen? Nachtschweiß, Fieber, bewegungsunabhängiger Schmerz? Im Zweifel ärztlich abklären.`},
+);
+
 const SK={"stadien": "<svg viewBox=\"0 0 520 140\" role=\"img\" aria-label=\"Skizze der fünf Stadien der Bandscheiben-Pathomorphologie\"><ellipse cx=\"55\" cy=\"52\" rx=\"42\" ry=\"25\" fill=\"var(--lil3)\" stroke=\"var(--lil2)\" stroke-width=\"2\"/><ellipse cx=\"55\" cy=\"48\" rx=\"14\" ry=\"10\" fill=\"var(--acc)\"/><text x=\"55\" y=\"128\" font-size=\"12\" text-anchor=\"middle\" fill=\"var(--ink)\" font-weight=\"500\" font-family=\"Inter,sans-serif\">Bulging Disc</text><ellipse cx=\"157\" cy=\"52\" rx=\"38\" ry=\"28\" fill=\"var(--lil3)\" stroke=\"var(--lil2)\" stroke-width=\"2\"/><ellipse cx=\"157\" cy=\"48\" rx=\"14\" ry=\"10\" fill=\"var(--acc)\"/><path d=\"M153 55 L154 70 L160 70 L161 55Z\" fill=\"var(--acc)\"/><text x=\"157\" y=\"128\" font-size=\"12\" text-anchor=\"middle\" fill=\"var(--ink)\" font-weight=\"500\" font-family=\"Inter,sans-serif\">kl. Protrusion</text><ellipse cx=\"259\" cy=\"80\" rx=\"13\" ry=\"7\" fill=\"var(--lil3)\" stroke=\"var(--lil2)\" stroke-width=\"2\"/><ellipse cx=\"259\" cy=\"52\" rx=\"38\" ry=\"28\" fill=\"var(--lil3)\" stroke=\"var(--lil2)\" stroke-width=\"2\"/><ellipse cx=\"259\" cy=\"80\" rx=\"11\" ry=\"5\" fill=\"var(--lil3)\"/><ellipse cx=\"259\" cy=\"48\" rx=\"14\" ry=\"10\" fill=\"var(--acc)\"/><path d=\"M255 55 L256 83 L262 83 L263 55Z\" fill=\"var(--acc)\"/><text x=\"259\" y=\"128\" font-size=\"12\" text-anchor=\"middle\" fill=\"var(--ink)\" font-weight=\"500\" font-family=\"Inter,sans-serif\">gr. Protrusion</text><ellipse cx=\"361\" cy=\"52\" rx=\"38\" ry=\"28\" fill=\"var(--lil3)\" stroke=\"var(--lil2)\" stroke-width=\"2\"/><ellipse cx=\"361\" cy=\"48\" rx=\"14\" ry=\"10\" fill=\"var(--acc)\"/><path d=\"M357 55 L358 82 L364 82 L365 55Z\" fill=\"var(--acc)\"/><ellipse cx=\"361\" cy=\"89\" rx=\"10\" ry=\"7\" fill=\"var(--acc)\"/><text x=\"361\" y=\"128\" font-size=\"12\" text-anchor=\"middle\" fill=\"var(--ink)\" font-weight=\"500\" font-family=\"Inter,sans-serif\">Prolaps</text><ellipse cx=\"463\" cy=\"52\" rx=\"38\" ry=\"28\" fill=\"var(--lil3)\" stroke=\"var(--lil2)\" stroke-width=\"2\"/><ellipse cx=\"463\" cy=\"48\" rx=\"14\" ry=\"10\" fill=\"var(--acc)\"/><path d=\"M459 55 L460 74 L466 74 L467 55Z\" fill=\"var(--acc)\"/><ellipse cx=\"471\" cy=\"102\" rx=\"9\" ry=\"6\" fill=\"var(--acc)\"/><text x=\"463\" y=\"128\" font-size=\"12\" text-anchor=\"middle\" fill=\"var(--ink)\" font-weight=\"500\" font-family=\"Inter,sans-serif\">Sequester</text><text x=\"512\" y=\"13\" font-size=\"11\" text-anchor=\"end\" fill=\"var(--mute)\" font-weight=\"400\" font-family=\"Inter,sans-serif\">unten = dorsal</text></svg>", "ccd": "<svg viewBox=\"0 0 480 205\" role=\"img\" aria-label=\"Skizze CCD-Winkel: Coxa vara, normal, Coxa valga\"><line x1=\"95\" y1=\"175\" x2=\"95\" y2=\"100\" stroke=\"var(--lil1)\" stroke-width=\"24\" stroke-linecap=\"round\"/><line x1=\"95\" y1=\"100\" x2=\"37.5\" y2=\"76.8\" stroke=\"var(--lil1)\" stroke-width=\"17\" stroke-linecap=\"round\"/><circle cx=\"37.5\" cy=\"76.8\" r=\"19\" fill=\"var(--lil1)\" stroke=\"var(--lil2)\" stroke-width=\"2\"/><line x1=\"95\" y1=\"100\" x2=\"95\" y2=\"168\" stroke=\"var(--plum)\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><line x1=\"95\" y1=\"100\" x2=\"37.5\" y2=\"76.8\" stroke=\"var(--plum)\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><path d=\"M95 126 A26 26 0 0 1 70.9 90.3\" fill=\"none\" stroke=\"var(--acc)\" stroke-width=\"3\"/><text x=\"95\" y=\"197\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"var(--plum)\" font-weight=\"600\" font-family=\"Inter,sans-serif\">Coxa vara < 120°</text><line x1=\"245\" y1=\"175\" x2=\"245\" y2=\"100\" stroke=\"var(--lil1)\" stroke-width=\"24\" stroke-linecap=\"round\"/><line x1=\"245\" y1=\"100\" x2=\"195.5\" y2=\"62.7\" stroke=\"var(--lil1)\" stroke-width=\"17\" stroke-linecap=\"round\"/><circle cx=\"195.5\" cy=\"62.7\" r=\"19\" fill=\"var(--lil1)\" stroke=\"var(--lil2)\" stroke-width=\"2\"/><line x1=\"245\" y1=\"100\" x2=\"245\" y2=\"168\" stroke=\"var(--plum)\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><line x1=\"245\" y1=\"100\" x2=\"195.5\" y2=\"62.7\" stroke=\"var(--plum)\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><path d=\"M245 126 A26 26 0 0 1 224.2 84.4\" fill=\"none\" stroke=\"var(--lil2)\" stroke-width=\"3\"/><text x=\"245\" y=\"197\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"var(--plum)\" font-weight=\"600\" font-family=\"Inter,sans-serif\">normal ≈ 125°</text><line x1=\"395\" y1=\"175\" x2=\"395\" y2=\"100\" stroke=\"var(--lil1)\" stroke-width=\"24\" stroke-linecap=\"round\"/><line x1=\"395\" y1=\"100\" x2=\"364.0\" y2=\"46.3\" stroke=\"var(--lil1)\" stroke-width=\"17\" stroke-linecap=\"round\"/><circle cx=\"364.0\" cy=\"46.3\" r=\"19\" fill=\"var(--lil1)\" stroke=\"var(--lil2)\" stroke-width=\"2\"/><line x1=\"395\" y1=\"100\" x2=\"395\" y2=\"168\" stroke=\"var(--plum)\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><line x1=\"395\" y1=\"100\" x2=\"364.0\" y2=\"46.3\" stroke=\"var(--plum)\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><path d=\"M395 126 A26 26 0 0 1 382.0 77.5\" fill=\"none\" stroke=\"var(--acc)\" stroke-width=\"3\"/><text x=\"395\" y=\"197\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"var(--plum)\" font-weight=\"600\" font-family=\"Inter,sans-serif\">Coxa valga > 140°</text></svg>", "campincer": "<svg viewBox=\"0 0 480 175\" role=\"img\" aria-label=\"Skizze CAM-, Pincer- und kombiniertes Impingement\"><line x1=\"100\" y1=\"80\" x2=\"138\" y2=\"140\" stroke=\"var(--lil1)\" stroke-width=\"28\" stroke-linecap=\"round\"/><circle cx=\"90\" cy=\"70\" r=\"30\" fill=\"var(--lil1)\" stroke=\"var(--lil2)\" stroke-width=\"2\"/><path d=\"M52.1 66.7 A38 38 0 0 1 127.9 66.7\" fill=\"none\" stroke=\"var(--plum)\" stroke-width=\"9\" stroke-linecap=\"round\"/><circle cx=\"117\" cy=\"92\" r=\"10\" fill=\"var(--acc)\"/><text x=\"100\" y=\"165\" font-size=\"13\" text-anchor=\"middle\" fill=\"var(--plum)\" font-weight=\"600\" font-family=\"Inter,sans-serif\">CAM</text><line x1=\"250\" y1=\"80\" x2=\"288\" y2=\"140\" stroke=\"var(--lil1)\" stroke-width=\"28\" stroke-linecap=\"round\"/><circle cx=\"240\" cy=\"70\" r=\"30\" fill=\"var(--lil1)\" stroke=\"var(--lil2)\" stroke-width=\"2\"/><path d=\"M202.1 66.7 A38 38 0 0 1 277.9 66.7\" fill=\"none\" stroke=\"var(--plum)\" stroke-width=\"9\" stroke-linecap=\"round\"/><path d=\"M277.9 66.7 A38 38 0 0 1 274.4 86.1\" fill=\"none\" stroke=\"var(--acc)\" stroke-width=\"9\" stroke-linecap=\"round\"/><text x=\"250\" y=\"165\" font-size=\"13\" text-anchor=\"middle\" fill=\"var(--plum)\" font-weight=\"600\" font-family=\"Inter,sans-serif\">Pincer</text><line x1=\"400\" y1=\"80\" x2=\"438\" y2=\"140\" stroke=\"var(--lil1)\" stroke-width=\"28\" stroke-linecap=\"round\"/><circle cx=\"390\" cy=\"70\" r=\"30\" fill=\"var(--lil1)\" stroke=\"var(--lil2)\" stroke-width=\"2\"/><path d=\"M352.1 66.7 A38 38 0 0 1 427.9 66.7\" fill=\"none\" stroke=\"var(--plum)\" stroke-width=\"9\" stroke-linecap=\"round\"/><circle cx=\"417\" cy=\"92\" r=\"10\" fill=\"var(--acc)\"/><path d=\"M427.9 66.7 A38 38 0 0 1 424.4 86.1\" fill=\"none\" stroke=\"var(--acc)\" stroke-width=\"9\" stroke-linecap=\"round\"/><text x=\"400\" y=\"165\" font-size=\"13\" text-anchor=\"middle\" fill=\"var(--plum)\" font-weight=\"600\" font-family=\"Inter,sans-serif\">Kombiniert</text><text x=\"470\" y=\"14\" font-size=\"11\" text-anchor=\"end\" fill=\"var(--mute)\" font-weight=\"400\" font-family=\"Inter,sans-serif\">Pfanne</text></svg>", "meniskus": "<svg viewBox=\"0 0 430 250\" role=\"img\" aria-label=\"Skizze Meniskus von oben mit Durchblutungszonen\"><ellipse cx=\"215\" cy=\"100\" rx=\"205\" ry=\"92\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"2\"/><path d=\"M152.7 141.4 A54 54 0 1 1 152.7 58.6\" fill=\"none\" stroke=\"#d9506f\" stroke-width=\"10\"/><path d=\"M146.3 133.7 A44 44 0 1 1 146.3 66.3\" fill=\"none\" stroke=\"#f0a3b6\" stroke-width=\"10\"/><path d=\"M139.9 126.0 A34 34 0 1 1 139.9 74.0\" fill=\"none\" stroke=\"#fbe6ec\" stroke-width=\"10\"/><text x=\"118\" y=\"178\" font-size=\"12\" text-anchor=\"middle\" fill=\"var(--plum)\" font-weight=\"600\" font-family=\"Inter,sans-serif\">medial (Innenmeniskus)</text><path d=\"M261.3 81.5 A54 54 0 1 1 261.3 118.5\" fill=\"none\" stroke=\"#d9506f\" stroke-width=\"10\"/><path d=\"M270.7 85.0 A44 44 0 1 1 270.7 115.0\" fill=\"none\" stroke=\"#f0a3b6\" stroke-width=\"10\"/><path d=\"M280.1 88.4 A34 34 0 1 1 280.1 111.6\" fill=\"none\" stroke=\"#fbe6ec\" stroke-width=\"10\"/><text x=\"312\" y=\"178\" font-size=\"12\" text-anchor=\"middle\" fill=\"var(--plum)\" font-weight=\"600\" font-family=\"Inter,sans-serif\">lateral (Außenmeniskus)</text><rect x=\"14\" y=\"210\" width=\"14\" height=\"14\" rx=\"3\" fill=\"#d9506f\" stroke=\"var(--line)\"/><text x=\"34\" y=\"222\" font-size=\"11\" text-anchor=\"start\" fill=\"var(--ink)\" font-weight=\"400\" font-family=\"Inter,sans-serif\">rot-rot: gut durchblutet</text><rect x=\"190\" y=\"210\" width=\"14\" height=\"14\" rx=\"3\" fill=\"#f0a3b6\" stroke=\"var(--line)\"/><text x=\"210\" y=\"222\" font-size=\"11\" text-anchor=\"start\" fill=\"var(--ink)\" font-weight=\"400\" font-family=\"Inter,sans-serif\">rot-weiß</text><rect x=\"280\" y=\"210\" width=\"14\" height=\"14\" rx=\"3\" fill=\"#fbe6ec\" stroke=\"var(--line)\"/><text x=\"300\" y=\"222\" font-size=\"11\" text-anchor=\"start\" fill=\"var(--ink)\" font-weight=\"400\" font-family=\"Inter,sans-serif\">weiß-weiß: kaum</text></svg>", "weber": "<svg viewBox=\"0 0 400 260\" role=\"img\" aria-label=\"Skizze Weber-Einteilung A, B, C an der Fibula\"><path d=\"M60 10 L160 10 L165 190 Q160 215 140 220 L120 218 L112 232 L95 220 L70 212 Z\" fill=\"var(--lil3)\" stroke=\"var(--lil2)\" stroke-width=\"2\"/><path d=\"M190 10 L210 10 L214 200 Q214 232 200 236 Q186 230 186 205 Z\" fill=\"var(--lil3)\" stroke=\"var(--lil2)\" stroke-width=\"2\"/><path d=\"M95 225 Q150 212 200 236 Q170 252 120 250 Q96 246 95 225Z\" fill=\"var(--lil1)\" opacity=\".8\"/><line x1=\"165\" y1=\"165\" x2=\"188\" y2=\"161\" stroke=\"var(--plum)\" stroke-width=\"2.5\"/><line x1=\"165\" y1=\"172\" x2=\"188\" y2=\"168\" stroke=\"var(--plum)\" stroke-width=\"2.5\"/><line x1=\"165\" y1=\"179\" x2=\"188\" y2=\"175\" stroke=\"var(--plum)\" stroke-width=\"2.5\"/><line x1=\"165\" y1=\"186\" x2=\"188\" y2=\"182\" stroke=\"var(--plum)\" stroke-width=\"2.5\"/><text x=\"176\" y=\"158\" font-size=\"10.5\" text-anchor=\"middle\" fill=\"var(--plum)\" font-weight=\"600\" font-family=\"Inter,sans-serif\">Syndesmose</text><line x1=\"180\" y1=\"218\" x2=\"222\" y2=\"206\" stroke=\"var(--acc)\" stroke-width=\"3\" stroke-dasharray=\"5 3\"/><text x=\"232\" y=\"216\" font-size=\"16\" text-anchor=\"start\" fill=\"var(--acc)\" font-weight=\"700\" font-family=\"Inter,sans-serif\">A</text><text x=\"252\" y=\"216\" font-size=\"10.5\" text-anchor=\"start\" fill=\"var(--ink)\" font-weight=\"400\" font-family=\"Inter,sans-serif\">unterhalb der Syndesmose</text><line x1=\"180\" y1=\"184\" x2=\"222\" y2=\"172\" stroke=\"var(--acc)\" stroke-width=\"3\" stroke-dasharray=\"5 3\"/><text x=\"232\" y=\"182\" font-size=\"16\" text-anchor=\"start\" fill=\"var(--acc)\" font-weight=\"700\" font-family=\"Inter,sans-serif\">B</text><text x=\"252\" y=\"182\" font-size=\"10.5\" text-anchor=\"start\" fill=\"var(--ink)\" font-weight=\"400\" font-family=\"Inter,sans-serif\">auf Höhe der Syndesmose</text><line x1=\"180\" y1=\"106\" x2=\"222\" y2=\"94\" stroke=\"var(--acc)\" stroke-width=\"3\" stroke-dasharray=\"5 3\"/><text x=\"232\" y=\"104\" font-size=\"16\" text-anchor=\"start\" fill=\"var(--acc)\" font-weight=\"700\" font-family=\"Inter,sans-serif\">C</text><text x=\"252\" y=\"104\" font-size=\"10.5\" text-anchor=\"start\" fill=\"var(--ink)\" font-weight=\"400\" font-family=\"Inter,sans-serif\">oberhalb der Syndesmose</text><text x=\"110\" y=\"250\" font-size=\"10.5\" text-anchor=\"middle\" fill=\"var(--mute)\" font-weight=\"400\" font-family=\"Inter,sans-serif\">Talus</text><text x=\"110\" y=\"30\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--mute)\" font-weight=\"400\" font-family=\"Inter,sans-serif\">Tibia</text><text x=\"200\" y=\"30\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--mute)\" font-weight=\"400\" font-family=\"Inter,sans-serif\">Fibula</text></svg>", "myelo": "<svg viewBox=\"0 0 340 215\" role=\"img\" aria-label=\"Skizze Faseranordnung im Myelon: sakral außen, zervikal innen\"><circle cx=\"120\" cy=\"105\" r=\"92\" fill=\"none\" stroke=\"var(--plum)\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><circle cx=\"120\" cy=\"105\" r=\"78\" fill=\"var(--lil2)\"/><circle cx=\"120\" cy=\"105\" r=\"56\" fill=\"var(--lil1)\"/><circle cx=\"120\" cy=\"105\" r=\"34\" fill=\"var(--lil3)\"/><text x=\"120\" y=\"42\" font-size=\"12\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"700\" font-family=\"Inter,sans-serif\">sakral</text><text x=\"120\" y=\"64\" font-size=\"12\" text-anchor=\"middle\" fill=\"var(--plum)\" font-weight=\"700\" font-family=\"Inter,sans-serif\">lumbal</text><text x=\"120\" y=\"110\" font-size=\"12\" text-anchor=\"middle\" fill=\"var(--plum)\" font-weight=\"700\" font-family=\"Inter,sans-serif\">zervikal</text><text x=\"120\" y=\"208\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--mute)\" font-weight=\"400\" font-family=\"Inter,sans-serif\">Dura mater</text><path d=\"M330 60 L226 80\" stroke=\"var(--acc)\" stroke-width=\"3\" marker-end=\"url(#ar)\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"var(--acc)\"/></marker></defs><text x=\"334\" y=\"40\" font-size=\"11.5\" text-anchor=\"end\" fill=\"var(--acc)\" font-weight=\"700\" font-family=\"Inter,sans-serif\">Druck von außen</text><text x=\"334\" y=\"54\" font-size=\"11\" text-anchor=\"end\" fill=\"var(--ink)\" font-weight=\"400\" font-family=\"Inter,sans-serif\">→ zuerst sakral</text><text x=\"334\" y=\"150\" font-size=\"11.5\" text-anchor=\"end\" fill=\"var(--acc)\" font-weight=\"700\" font-family=\"Inter,sans-serif\">Druck von innen</text><text x=\"334\" y=\"164\" font-size=\"11\" text-anchor=\"end\" fill=\"var(--ink)\" font-weight=\"400\" font-family=\"Inter,sans-serif\">→ zuerst zervikal</text><path d=\"M140 112 L222 150\" stroke=\"var(--acc)\" stroke-width=\"3\" marker-end=\"url(#ar)\"/></svg>"};
 
 {
@@ -2152,6 +2374,9 @@ ALL.forEach(c=>c.id=hash(c.t+c.q));
 let st={p:{},sel:TOPICS.map(t=>t.id),mode:'all'};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)st={...st,...s}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+// neue Themen automatisch auswählen
+if(!st.knownT){const OLD=['aufbau','stadien','instab','lumbrad','zervbs','zervrad','myelo','hcanat','hcpatho','hwspatho','vask','lwspatho','isg','neuro','kopf'];st.knownT=OLD}
+{const nt=TOPICS.map(x=>x.id).filter(i=>!st.knownT.includes(i));if(nt.length){st.sel=[...new Set([...st.sel,...nt])];st.knownT=TOPICS.map(x=>x.id);save()}}
 const today=()=>{const d=new Date();return Math.floor((d-d.getTimezoneOffset()*6e4)/864e5)};
 const esc=s=>s.replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const isDue=c=>{const p=st.p[c.id];return !p||p.d<=today()};
@@ -2484,7 +2709,7 @@ syncUI();if(!onGithub)syncState('err','Im alten Link gibt es keinen Sync. Bitte 
 // einmalige Gym-Meldung (nur beim nächsten Öffnen, bis 7.12.)
 try{if(!localStorage.getItem('wsk-gym-1')&&today()<=dnum(2026,12,7)){$('gymPop').classList.remove('hidden');localStorage.setItem('wsk-gym-1','1')}}catch(e){}
 $('gymOk').onclick=()=>$('gymPop').classList.add('hidden');
-try{if(!localStorage.getItem('wsk-news-3')&&$('gymPop').classList.contains('hidden')){lilac($('lilac3'),Math.max(.35,progress()));$('newsPop').classList.remove('hidden');localStorage.setItem('wsk-news-3','1')}}catch(e){}
+try{if(!localStorage.getItem('wsk-news-3')&&$('gymPop').classList.contains('hidden')){lilac($('lilac3'),Math.max(.35,progress()));$('newsN').textContent=ALL.length;$('newsPop').classList.remove('hidden');localStorage.setItem('wsk-news-3','1')}}catch(e){}
 $('newsOk').onclick=()=>$('newsPop').classList.add('hidden');
 home();
 }
