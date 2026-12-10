@@ -97,6 +97,18 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .pop h2{font-size:24px;color:var(--plum);margin:6px 0 8px}
 .pop p{margin:0 0 18px;color:var(--ink);font-size:16px}
 </style>
+<div class="pop hidden" id="kaiPop" role="dialog" aria-modal="true" aria-labelledby="kaiH">
+  <div class="box" style="padding:0;overflow:hidden">
+    <img src="sonja/s11.jpg" alt="Sonja gähnt" style="display:block;width:100%;max-height:46vh;object-fit:cover;object-position:50% 25%">
+    <div style="padding:18px 20px 18px">
+      <p style="margin:0 0 4px;color:var(--acc);font:600 13px Outfit,sans-serif">Guten Morgen, Anna Maus ☀️</p>
+      <h2 id="kaiH" style="margin:0 0 10px;font-size:23px">Haha, du Opfer musst jetzt schon lernen! 😝</h2>
+      <p style="margin:0 0 16px;font-size:16px">Kai kann in der Zeit noch Heia machen 😴🛌<br>Du Opfer, lololol 🤭</p>
+      <p style="margin:-6px 0 16px;font-size:13px;color:var(--mute)">(Sonja gähnt solidarisch mit dir 🐾)</p>
+      <button class="btn pri" id="kaiOk" style="width:100%">Pff… na gut, los geht's 🙄💜</button>
+    </div>
+  </div>
+</div>
 <div class="pop hidden" id="newsPop" role="dialog" aria-modal="true" aria-labelledby="newsH">
   <div class="box" style="text-align:left;max-height:88vh;overflow:auto">
     <div style="display:flex;gap:12px;align-items:center;margin-bottom:6px"><svg viewBox="0 0 110 130" id="lilac3" style="width:54px;height:64px;flex:none" aria-hidden="true"></svg><div><p style="margin:0;color:var(--acc);font:600 14px Outfit,sans-serif">Hallo Anna Maus 💜</p><h2 id="newsH" style="margin:2px 0 0;font-size:22px">Neu in deiner App</h2></div></div>
@@ -2751,7 +2763,11 @@ syncUI();if(!onGithub)syncState('err','Im alten Link gibt es keinen Sync. Bitte 
 try{if(!localStorage.getItem('wsk-gym-1')&&today()<=dnum(2026,12,7)){$('gymPop').classList.remove('hidden');localStorage.setItem('wsk-gym-1','1')}}catch(e){}
 $('gymOk').onclick=()=>$('gymPop').classList.add('hidden');
 try{if(!localStorage.getItem('wsk-news-3')&&$('gymPop').classList.contains('hidden')){lilac($('lilac3'),Math.max(.35,progress()));$('newsN').textContent=ALL.length;$('newsPop').classList.remove('hidden');localStorage.setItem('wsk-news-3','1')}}catch(e){}
-$('newsOk').onclick=()=>$('newsPop').classList.add('hidden');
+$('newsOk').onclick=()=>{$('newsPop').classList.add('hidden');kaiMsg()};
+// Morgen-Gruß von Kai: einmalig am 11.12. ab 5 Uhr
+function kaiMsg(){try{const n=new Date();if(today()===dnum(2026,12,11)&&n.getHours()>=5&&!localStorage.getItem('wsk-kai-1')&&$('newsPop').classList.contains('hidden')&&$('gymPop').classList.contains('hidden')){$('kaiPop').classList.remove('hidden');localStorage.setItem('wsk-kai-1','1')}}catch(e){}}
+kaiMsg();
+$('kaiOk').onclick=()=>$('kaiPop').classList.add('hidden');
 home();
 }
 </script>
