@@ -2613,7 +2613,7 @@ function rate(r){
   else{p.b=Math.min(p.b+1,INT.length-1);p.d=today()+INT[p.b];doneN++}
   p.u=Date.now();st.p[cur.id]=p;save();syncSoon();
   if(sess!=='exam'&&r>0&&doneN%10===0&&q.length)toast(pick(CHEER));
-  if(sess!=='exam'){st.c3=(st.c3||0)+1;if(st.c3%3===0)setTimeout(showDog,120)}
+  if(sess!=='exam'){st.c3=(st.c3||0)+1;if(st.c3%5===0)setTimeout(showDog,120)}
   next();
 }
 document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.mode=b.dataset.mode;save();home()});
