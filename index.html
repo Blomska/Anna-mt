@@ -349,6 +349,18 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .done svg{width:120px;height:140px;margin-bottom:8px}
 .done p{color:var(--mute);margin:0 0 24px}
 </style>
+<style>
+.dog{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:18px;background:rgba(40,24,56,.55);animation:in .25s ease-out;cursor:pointer}
+.dog .card{background:var(--card);border-radius:24px;max-width:380px;width:100%;overflow:hidden;box-shadow:0 24px 60px -20px rgba(40,24,56,.7);border:1px solid var(--line)}
+.dog img{display:block;width:100%;max-height:62vh;object-fit:cover;object-position:50% 22%;background:var(--accsoft)}
+.dog .txt{padding:14px 18px 16px;text-align:center}
+.dog .who{font:600 13px Outfit,sans-serif;color:var(--acc);margin:0 0 2px}
+.dog .cap{font:600 18px/1.3 Outfit,sans-serif;color:var(--plum);margin:0 0 12px}
+.dog .hint{font-size:12px;color:var(--mute);margin-top:8px}
+</style>
+<div class="dog hidden" id="dog" role="dialog" aria-modal="true" aria-labelledby="dogCap">
+  <div class="card"><img id="dogImg" alt="Sonja"><div class="txt"><p class="who">🐾 Belohnung von Sonja</p><p class="cap" id="dogCap"></p><button class="btn pri" id="dogOk" style="width:100%">Weiter lernen 💜</button><p class="hint">Irgendwo tippen zum Schließen</p></div></div>
+</div>
 <div class="pop hidden" id="repPop" role="dialog" aria-modal="true" aria-labelledby="repH">
   <div class="box" style="text-align:left">
     <h2 id="repH" style="font-size:20px">Karte falsch? ✏️</h2>
@@ -2523,6 +2535,32 @@ const isRed=c=>RED_RE.test(c.q+' '+c.a);
 const SK_MAP=[['Nenne die 5 Stadien der BS','stadien'],['Was ist der CCD-Winkel','ccd'],['Coxa valga: Ursache','ccd'],['Coxa vara: Befund','ccd'],['CAM- vs. Pincer-Deformität','campincer'],['CAM-Impingement: Ursache','campincer'],['Pincer-Impingement: Ursache','campincer'],['Meniskus: Symptome, Kollagen','meniskus'],['Weber-Frakturen','weber'],['Wie sind die Fasern im ventralen','myelo'],['Warum treten bei Druck von außen zuerst sakrale','myelo']];
 const skOf=c=>{const m=SK_MAP.find(([s])=>c.q.startsWith(s));return m?SK[m[1]]:''};
 let sess='learn',exam=[];
+const SONJA=[
+ ['s01','Sonja bringt dir ihr Lieblingsspielzeug, weil du so fleißig bist! 🦴'],
+ ['s02','Sonja im Tunnel: Du bist schon so weit gekommen, nur noch ein bisschen durch! 🌀'],
+ ['s03','Sonja sitzt stolz auf ihrem Thron und ist noch stolzer auf dich 👑'],
+ ['s04','Sonja grinst: Schon wieder drei Karten geschafft! 😄'],
+ ['s05','Sonja schaut zu dir hoch: Mein Frauchen weiß einfach alles 🥹'],
+ ['s06','Sonja strahlt mit dir um die Wette: Du machst das super! ☀️'],
+ ['s07','Sonja hält dir den Platz warm. Noch ein paar Karten, dann wird gekuschelt 🛋️'],
+ ['s08','Sonja wartet schon auf dich: Nach dem Lernen gehen wir raus! 💙'],
+ ['s09','Sonja chillt, damit du in Ruhe lernen kannst 😌'],
+ ['s10','Sonja freut sich riesig über jede richtige Antwort! 🥰'],
+ ['s11','Sonja gähnt: So viel Wissen macht müde, aber du schaffst das! 😴'],
+ ['s12','Sonja unterm Weihnachtsbaum: Das schönste Geschenk ist deine bestandene Prüfung 🎄'],
+ ['s13','Sonja hat sich extra schick gemacht, um dich anzufeuern ❤️'],
+ ['s14','Sonja im Schnee: Cool bleiben, du hast das drauf ❄️'],
+ ['s15','Sonja im Sonnenuntergang: Das Ziel ist schon in Sicht 🌅'],
+ ['s16','Sonja mit Halstuch im Schnee: Bleib dran, Anna Maus! 🐾']
+];
+const dogSrc=k=>'sonja/'+k+'.jpg';
+function nextDog(){
+  let o=st.dogO;if(!Array.isArray(o)||o.length!==SONJA.length||st.dogI>=o.length){
+    const last=Array.isArray(o)&&o.length?o[o.length-1]:-1;o=shuffle(SONJA.map((_,i)=>i));if(o[0]===last&&o.length>1)[o[0],o[1]]=[o[1],o[0]];st.dogO=o;st.dogI=0}
+  const d=SONJA[o[st.dogI]];st.dogI++;save();return d}
+function preloadDog(){try{const o=st.dogO,i=st.dogI;if(Array.isArray(o)&&i<o.length){const im=new Image();im.src=dogSrc(SONJA[o[i]][0])}}catch(e){}}
+function showDog(){const d=nextDog();$('dogImg').src=dogSrc(d[0]);$('dogCap').textContent=d[1];$('dog').classList.remove('hidden');ttsStop();preloadDog()}
+function hideDog(){$('dog').classList.add('hidden')}
 function fmt(a){
   return a.split('\n').map(l=>{
     let s=esc(l);
@@ -2563,6 +2601,7 @@ function rate(r){
   else{p.b=Math.min(p.b+1,INT.length-1);p.d=today()+INT[p.b];doneN++}
   p.u=Date.now();st.p[cur.id]=p;save();syncSoon();
   if(sess!=='exam'&&r>0&&doneN%10===0&&q.length)toast(pick(CHEER));
+  if(sess!=='exam'){st.c3=(st.c3||0)+1;if(st.c3%3===0)setTimeout(showDog,120)}
   next();
 }
 document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.mode=b.dataset.mode;save();home()});
@@ -2626,6 +2665,8 @@ $('study').addEventListener('click',e=>{
     const showA=!$('ans').classList.contains('hidden');speak(showA?$('ans').innerText:cur.q)}});
 $('show').onclick=reveal;
 $('rate').addEventListener('click',e=>{const b=e.target.closest('button');if(b)rate(+b.dataset.r)});
+$('dog').addEventListener('click',hideDog);
+document.addEventListener('keydown',e=>{if(!$('dog').classList.contains('hidden')&&(e.key==='Escape'||e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopImmediatePropagation();hideDog()}},true);
 $('quit').onclick=()=>{ttsStop();home()};$('back').onclick=home;
 $('reset').onclick=()=>$('resetBox').classList.remove('hidden');
 $('resetNo').onclick=()=>$('resetBox').classList.add('hidden');
