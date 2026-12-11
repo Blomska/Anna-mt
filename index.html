@@ -305,6 +305,11 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
       <div class="row"><button class="btn sec" id="xferCopy">Code kopieren</button><button class="btn sec" id="xferIn">Code übernehmen</button></div>
     </details>
   </section>
+  <section class="sync" id="repList" style="margin-top:14px">
+    <h3>✏️ Meine Meldungen</h3>
+    <p>So läuft es: Du meldest einen Fehler auf der Karte → die Meldung wird gespeichert → Kai lässt sie von Claude prüfen → die Karte wird korrigiert und bekommt den grünen Hinweis „Korrigiert nach deiner Meldung“.</p>
+    <div id="repItems"></div>
+  </section>
   <p class="note"> Tipp fürs iPhone: in Safari öffnen → Teilen → „Zum Home-Bildschirm“, dann startet es wie eine App.<br>
   <button id="reset">Fortschritt zurücksetzen</button></p>
   <div id="resetBox" class="hidden" style="margin-top:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px">
@@ -328,6 +333,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .kk .tools button{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;color:var(--plum);border:1px solid var(--line);background:var(--bg);font-size:16px}
 .kk .tools button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
 .kk .meta{flex:1;text-align:right;padding-right:6px}
+.fixb{display:inline-block;margin:0 0 10px;padding:3px 10px;border-radius:999px;background:var(--okbg);color:var(--ok);font-size:13px;font-weight:600;white-space:normal}
 .sk{margin:0 0 14px;padding:10px;border-radius:14px;background:var(--card);border:1px solid var(--line);white-space:normal}
 .sk svg{width:100%;height:auto;display:block}
 .sk figcaption{font-size:12px;color:var(--mute);margin-top:4px}
@@ -443,7 +449,8 @@ Die Grundsubstanz besteht aus Proteoglykanaggregaten (an einer Hyaluronsäureket
 2. Bindungskraft der Proteoglykane (negative Ladung)
 3. Kompression durch das Körpergewicht
 4. Abstoßungskräfte von Keratan- und Chondroitinsulfat
-5. Dehnungsrezeptoren, die bei maximaler Wassermenge den Stopp auslösen`},
+5. Dehnungsrezeptoren, die bei maximaler Wassermenge den Stopp auslösen
+Tendenz: 1 + 2 eher Wasser rein, 3–5 eher Wasser raus.`, fix:'Ergänzt: Tendenz Wasser rein/raus'},
 {t:'aufbau', q:`Beschreibe Hydration und Dehydration der Bandscheibe im Tagesverlauf.`, a:`• Tagsüber: Sitzen und Stehen bringen viel Kompression → Dehydration (wird durch die Proteoglykanaggregate begrenzt)
 • Nachts: Bindungskraft der Proteoglykanaggregate → Hydration (begrenzt durch Dehnungsrezeptoren)
 → Morgens viel Wasser, tagsüber nimmt es ab, in Entlastungsphasen kommt wieder Wasser hinein.`},
@@ -1144,9 +1151,9 @@ Modic:
 • Lumbale/paravertebrale Schmerzen + Anlaufschmerz + Funktionseinschränkungen + homonyme Ext schmerzhaft
 • Unilateral & multisegmental: beteiligte Wirbel, z. B. L4/5, und der darüberliegende L3`},
 {t:'lwspatho', q:`Spondylolisthesis: Ursache, Verlauf und Klassifikation?`, a:`Degenerativ oder kongenital; Röntgen: „Scotty Dog“.
-• Frühes Stadium oft symptomlos, später unspezifische Rückenschmerzen, ggf. Radikulopathie/Kauda-equina-Syndrom
+• Frühes Stadium oft symptomlos, später unspezifische Rückenschmerzen, ggf. Radikulopathie im Foramen/Kauda-equina-Syndrom
 • I. d. R. anteriores Gleiten von L5 gegenüber S1 → Nerven bekommen von dorsal Druck (physiologisch eigentlich nicht möglich, weil tieflumbal die Facetten frontal ausgerichtet sind)
-Meyerding: I 0–25 %, II 26–50 %, III 51–75 %, IV 76–100 %, V > 100 % = Spondyloptose`},
+Meyerding: I 0–25 %, II 26–50 %, III 51–75 %, IV 76–100 %, V > 100 % = Spondyloptose`, fix:'Ergänzt: Radikulopathie im Foramen'},
 {t:'lwspatho', q:`Degenerative Retrolisthesis (LWS): Entstehung und Klinik?`, a:`Resultiert aus Osteochondrose + Spondylarthrose: Höhenabnahme des Diskus → Translation des LWK nach dorsal/kaudal.
 • Langsames Gehen + Stehen verschlimmert die Schmerzen (dorsales Gleiten)
 • Uni- oder bilaterale Ausstrahlung möglich (Druck auf den lateralen Rezessus, wo z. B. S1 austritt)
@@ -1943,7 +1950,8 @@ Vorgehen: Ärztliche Abklärung.
 (Einteilung AO: A Kompression → umliegende Segmente vorsichtig mobilisieren, B Distraktion, C Translation.)`},
 {t:'lwspatho', q:`Ein Patient zeigt mit dem Finger auf einen Schmerz unilateral über der Crista iliaca. Aus welchem Bereich kommt dieser Schmerz?`, a:`Konklusion: Schmerzen lateral an der Crista sind eine Ausnahme beim Referred Pain: Sie kommen von hochlumbal (Hautnerven L1/2/3, die zur Crista ziehen).
 → Hochlumbale Segmente untersuchen, nicht nur tieflumbal.`},
-{t:'lwspatho', q:`Ein Patient hat unilaterale Schmerzen paravertebral auf Höhe L3 bis L5. Ein anderer hat bilaterale, über 6–9 Segmente ausgedehnte Rückenschmerzen. Welche Strukturen passen jeweils?`, a:`Patient 1: unilateral & multisegmental (2–3 Segmente) → Facettengelenk oder laterales Drittel des Diskus (z. B. L4/5 → Ausstrahlung L3/4/5, oben immer, unten manchmal) oder Muskulatur.
+{t:'lwspatho', q:`Ein Patient hat unilaterale Schmerzen paravertebral auf Höhe L3 bis L5. Ein anderer hat bilaterale, über 6–9 Segmente ausgedehnte Rückenschmerzen. Welche Strukturen passen jeweils?`, fix:'Klargestellt: Segmente = Referred Pain', a:`Wichtig: Die Segmentangaben beziehen sich auf den Referred Pain, also wo der Patient den Schmerz spürt, nicht auf den Ort der geschädigten Struktur.
+Patient 1: unilateral & multisegmental (2–3 Segmente) → Facettengelenk oder laterales Drittel des Diskus (z. B. L4/5 → Ausstrahlung L3/4/5, oben immer, unten manchmal) oder Muskulatur.
 Patient 2: bilateral & 6–9 (12) Segmente → Dura mater (Durazeichen: starker, multisegmentaler Referred Pain).
 Monosegmental & unilateral wäre nur der Duralärmel.`},
 
@@ -2519,6 +2527,8 @@ function home(){
   const ex=(st.exams||[]).slice(-1)[0];
   $('examInfo').textContent=ex?`Letztes Ergebnis: ${String(ex.p).replace('.',',')} / ${ex.n}`:'10 zufällige Fälle mit Auswertung';
   $('goExam').disabled=!ALL.some(c=>c.f&&st.sel.includes(c.t));
+  const R=(st.reports||[]).slice().reverse();
+  $('repItems').innerHTML=R.length?R.map(r=>{const done=REPFIX[r.ts];const tp=TOPICS.find(x=>x.id===r.t);return `<div style="border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;background:var(--bg)"><div style="display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--mute);margin-bottom:4px"><span>${esc(tp?tp.short:'')} · ${new Date(r.ts).toLocaleDateString('de-DE')}</span><b style="color:${done?'var(--ok)':'var(--warn)'};white-space:nowrap">${done?'✓ erledigt':'⏳ offen'}</b></div><div style="font-size:14px">„${esc(r.m)}“</div>${done?`<div style="font-size:13px;color:var(--ok);margin-top:4px">${esc(done)}</div>`:''}</div>`}).join(''):'<p style="margin:0">Noch keine Meldungen.</p>';
   plan();moveLink();
   if(!st.sel.length){$('goDue').textContent='Erst Themen wählen';$('goDue').disabled=true}
   show('home');
@@ -2546,6 +2556,12 @@ const RED_RE=/red flag|notfall|notarzt|sofort (zum|ärztlich|arzt)|\beile\b|zum 
 const isRed=c=>RED_RE.test(c.q+' '+c.a);
 const SK_MAP=[['Nenne die 5 Stadien der BS','stadien'],['Was ist der CCD-Winkel','ccd'],['Coxa valga: Ursache','ccd'],['Coxa vara: Befund','ccd'],['CAM- vs. Pincer-Deformität','campincer'],['CAM-Impingement: Ursache','campincer'],['Pincer-Impingement: Ursache','campincer'],['Meniskus: Symptome, Kollagen','meniskus'],['Weber-Frakturen','weber'],['Wie sind die Fasern im ventralen','myelo'],['Warum treten bei Druck von außen zuerst sakrale','myelo']];
 const skOf=c=>{const m=SK_MAP.find(([s])=>c.q.startsWith(s));return m?SK[m[1]]:''};
+const REPFIX={
+ 1796909475174:'Karte „unilaterale Schmerzen L3–L5 …“: Hinweis ergänzt, dass sich die Segmente auf den Referred Pain beziehen.',
+ 1796910653351:'Die Meldung war versehentlich an der falschen Karte (Tastatur-Fehler, behoben). Die Ergänzung „1 + 2 eher Wasser rein, 3–5 eher Wasser raus“ steht jetzt bei „5 Faktoren des Wasseraustauschs“.',
+ 1796911269263:'Spondylolisthesis: „Radikulopathie im Foramen“ ergänzt.',
+ 1796975224379:'Gleiche Meldung wie die vom 10.12., ebenfalls an der falschen Karte gelandet. Erledigt bei „5 Faktoren des Wasseraustauschs“.'
+};
 let sess='learn',exam=[];
 const SONJA=[
  ['s01','Sonja bringt dir ihr Lieblingsspielzeug, weil du so fleißig bist! 🦴'],
@@ -2590,7 +2606,7 @@ function next(){
   const ext=cur.e||/➕/.test(cur.a);
   const tag=sess==='exam'?'Probeprüfung':sess==='red'?'🚩 Red Flag':cur.f?'Fallbeispiel':'Wissen';
   const sk=skOf(cur);
-  $('card').outerHTML=`<article class="kk" id="card"><div class="tab"><span class="tag ${sess==='red'?'red':cur.f?'fall':''}">${tag}</span><span class="meta">${esc(t.short)}${sess==='exam'?'':p?` · Stufe ${p.b}`:' · neu'}</span><span class="tools">${hasTTS?'<button id="ttsB" aria-label="Vorlesen" title="Vorlesen">🔊</button>':''}<button id="repB" aria-label="Karte falsch melden" title="Karte falsch?">✏️</button></span></div><div class="q ${cur.f?'case':''}">${esc(cur.q)}${cur.f?'<br><br><strong style="color:var(--plum)">Was liegt vor und wie gehst du vor?</strong>':''}</div><div class="a hidden" id="ans">${sk?`<figure class="sk">${sk}<figcaption>Skizze, vereinfacht</figcaption></figure>`:''}${cur.e?'<span class="ext">➕ Ergänzung, nicht aus dem Skript</span>\n':''}${fmt(cur.a)}</div></article>`;
+  $('card').outerHTML=`<article class="kk" id="card"><div class="tab"><span class="tag ${sess==='red'?'red':cur.f?'fall':''}">${tag}</span><span class="meta">${esc(t.short)}${sess==='exam'?'':p?` · Stufe ${p.b}`:' · neu'}</span><span class="tools">${hasTTS?'<button id="ttsB" aria-label="Vorlesen" title="Vorlesen">🔊</button>':''}<button id="repB" aria-label="Karte falsch melden" title="Karte falsch?">✏️</button></span></div><div class="q ${cur.f?'case':''}">${esc(cur.q)}${cur.f?'<br><br><strong style="color:var(--plum)">Was liegt vor und wie gehst du vor?</strong>':''}</div><div class="a hidden" id="ans">${cur.fix?`<span class="fixb">✓ Korrigiert nach deiner Meldung: ${esc(cur.fix)}</span>\n`:''}${sk?`<figure class="sk">${sk}<figcaption>Skizze, vereinfacht</figcaption></figure>`:''}${cur.e?'<span class="ext">➕ Ergänzung, nicht aus dem Skript</span>\n':''}${fmt(cur.a)}</div></article>`;
   const b=(p||{b:0}).b;$('nextInt').textContent=`in ${INT[Math.min(b+1,INT.length-1)]} Tag${INT[Math.min(b+1,INT.length-1)]===1?'':'en'}`;
   $('show').classList.remove('hidden');$('rate').classList.add('hidden');
   const ex=sess==='exam';
@@ -2666,11 +2682,12 @@ function speak(txt){
   speechSynthesis.speak(u);
 }
 // Karte falsch melden
-function openRep(){$('repQ').textContent=cur.q.length>140?cur.q.slice(0,140)+' …':cur.q;$('repTxt').value='';$('repPop').classList.remove('hidden');setTimeout(()=>$('repTxt').focus(),50)}
+let repCard=null;
+function openRep(){repCard=cur;$('repQ').textContent=cur.q.length>140?cur.q.slice(0,140)+' …':cur.q;$('repTxt').value='';$('repPop').classList.remove('hidden');setTimeout(()=>$('repTxt').focus(),50)}
 $('repNo').onclick=()=>$('repPop').classList.add('hidden');
 $('repGo').onclick=()=>{const m=$('repTxt').value.trim();if(!m){$('repTxt').focus();return}
-  st.reports=(st.reports||[]).concat([{id:cur.id,t:cur.t,q:cur.q.slice(0,200),m:m.slice(0,1000),ts:Date.now()}]);save();syncSoon(0);
-  $('repPop').classList.add('hidden');toast('Danke! Die Meldung ist gespeichert 💜',2600)};
+  const c=repCard||cur;st.reports=(st.reports||[]).concat([{id:c.id,t:c.t,q:c.q.slice(0,200),m:m.slice(0,1000),ts:Date.now()}]);save();syncSoon(0);
+  $('repPop').classList.add('hidden');toast('Danke! Die Meldung ist gespeichert 💜 Du findest sie unten bei „Meine Meldungen“.',3200)};
 $('study').addEventListener('click',e=>{
   if(e.target.closest('#repB'))openRep();
   else if(e.target.closest('#ttsB')){const b=$('ttsB');if(b.classList.contains('on')){ttsStop();return}
@@ -2683,7 +2700,9 @@ $('quit').onclick=()=>{ttsStop();home()};$('back').onclick=home;
 $('reset').onclick=()=>$('resetBox').classList.remove('hidden');
 $('resetNo').onclick=()=>$('resetBox').classList.add('hidden');
 $('resetYes').onclick=()=>{st.p={};st.ms=[];st.day=null;st.resetAt=Date.now();save();syncSoon(0);$('resetBox').classList.add('hidden');home()};
-document.addEventListener('keydown',e=>{if($('study').classList.contains('hidden'))return;
+const typing=e=>{const el=e.target;return el&&(el.tagName==='TEXTAREA'||el.tagName==='INPUT'||el.isContentEditable)};
+const popOpen=()=>[...document.querySelectorAll('.pop,.dog')].some(x=>!x.classList.contains('hidden'));
+document.addEventListener('keydown',e=>{if($('study').classList.contains('hidden')||typing(e)||popOpen())return;
   if(e.key===' '&&!$('show').classList.contains('hidden')){e.preventDefault();reveal()}
   else if(!$('rate').classList.contains('hidden')&&['1','2','3'].includes(e.key))rate(+e.key-1)});
 
