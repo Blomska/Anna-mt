@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wirbelsäule Karteikarten</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ruhig, klar, ermutigend – ein Lernwerkzeug, kein Poster
+   IDEA: echte Karteikarte aus dem Karteikasten, mit Reiter-Farbe pro Thema
+   PICTURE: die Karte selbst, groß, oben, mit Fortschritt darüber
+   COLOUR and TYPE: warmes Weiß + tiefes Pflaumenviolett + Korallrot (Markerfarbe der Skripte); Outfit + Inter
+   LAYOUT: eine Spalte, max 640px, Daumen-Buttons unten */
+:root{color-scheme:light dark;
+--bg:light-dark(#f8f3fc,#18121f);--card:light-dark(#ffffff,#231a2d);--ink:light-dark(#2c2038,#f1e9f7);
+--mute:light-dark(#6f6380,#b6a8c6);--line:light-dark(#e6dbf2,#3b2f4a);--acc:light-dark(#8e5cc8,#c9a4f2);
+--accsoft:light-dark(#efe4fa,#33264a);--plum:light-dark(#4a2e66,#e4d2f7);--ok:light-dark(#2f7d63,#7fd8b4);--okbg:light-dark(#e2f4ec,#173329);
+--lil1:#c8a8e9;--lil2:#a77fd6;--lil3:#e2cff5;--leaf:#7aa878;
+--warn:light-dark(#9a5b00,#f2b866);--warnbg:light-dark(#fdf0dc,#3a2a12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:640px;margin:0 auto;padding:20px 16px 40px}
+.hidden{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.hero{position:relative;background:linear-gradient(160deg,var(--accsoft),var(--bg) 85%);border:1px solid var(--line);border-radius:22px;padding:18px 18px 16px;margin-bottom:18px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:8px;align-items:center}
+.hero h1{font-size:clamp(26px,7vw,36px);font-weight:700;color:var(--plum)}
+.hero .hi{font:600 15px Outfit,sans-serif;color:var(--acc);margin:0 0 4px}
+.hero p{margin:6px 0 0;color:var(--mute);font-size:14px}
+.hero .mot{margin-top:12px;font-size:15px;color:var(--ink);font-style:italic}
+.hero .sprig{align-self:end;text-align:center;margin-bottom:-6px}
+.hero svg{width:110px;height:130px;display:block}
+.hero .pct{font:600 13px Outfit,sans-serif;color:var(--plum);margin-top:-2px}
+.cd{display:inline-block;margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:7px 12px;font-size:14px;line-height:1.3;color:var(--mute)}
+.cd b{font:700 20px Outfit,sans-serif;color:var(--acc)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--plum);color:var(--bg);padding:12px 18px;border-radius:999px;font-weight:600;font-size:15px;opacity:0;pointer-events:none;transition:.3s;max-width:90vw;text-align:center;z-index:9}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs><g id="bl"><circle cx="-2.2" cy="0" r="2.6"/><circle cx="2.2" cy="0" r="2.6"/><circle cx="0" cy="-2.2" r="2.6"/><circle cx="0" cy="2.2" r="2.6"/><circle r="1.1" fill="#fff" opacity=".7"/></g></defs>
+</svg>
+<header class="hero" id="hero">
+  <div>
+    <p class="hi">Hallo Anna Maus 💜</p>
+    <h1>Wirbelsäule</h1>
+    <p id="sub">Karteikarten Physiotherapie</p>
+    <p class="mot" id="mot"></p>
+    <div class="cd" id="cd"></div>
+  </div>
+  <div class="sprig"><svg viewBox="0 0 110 130" id="lilac" aria-label="Fliederzweig, blüht mit dem Lernfortschritt"></svg><div class="pct" id="pct">0 % erblüht</div></div>
+</header>
+
+<style>
+.plan{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:16px}
+.plan h2{font-size:18px;color:var(--plum);margin-bottom:10px}
+.plan .lbl{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--mute);margin-bottom:6px}
+.plan .lbl b{color:var(--ink);font-weight:600}
+.plan .trk{height:10px;border-radius:5px;background:var(--accsoft);overflow:hidden;margin-bottom:14px}
+.plan .trk i{display:block;height:100%;background:linear-gradient(90deg,var(--lil1),var(--acc));border-radius:5px;transition:width .4s}
+.ms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-align:center}
+.ms div{font-size:12px;line-height:1.3;color:var(--mute)}
+.ms svg{width:34px;height:34px;display:block;margin:0 auto 4px}
+.ms .got{color:var(--plum);font-weight:600}
+.banner{background:var(--accsoft);color:var(--plum);border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:12px;font-weight:500}
+</style>
+<section class="plan" id="plan">
+  <div class="banner hidden" id="banner"></div>
+  <div id="goalBox">
+    <h2 id="goalH">Tagesziel</h2>
+    <div class="lbl"><span id="goalTxt"></span><b id="goalNum"></b></div>
+    <div class="trk"><i id="goalBar"></i></div>
+  </div>
+  <div class="lbl"><span>Meilensteine bis zur Prüfung</span><b id="msNum"></b></div>
+  <div class="ms" id="ms"></div>
+</section>
+
+<style>
+.move{display:block;text-decoration:none;background:linear-gradient(135deg,var(--acc),var(--lil2));color:#fff;border-radius:18px;padding:16px 18px;margin-bottom:16px;box-shadow:0 10px 24px -14px rgba(74,46,102,.7)}
+.move b{display:block;font:700 18px Outfit,sans-serif;margin-bottom:4px}
+.move span{font-size:14px;opacity:.95}
+</style>
+<a class="move hidden" id="move" href="https://blomska.github.io/Anna-mt/"><b>Bitte in die neue App umziehen 💜</b><span>Hier antippen: Dein Lernstand wird automatisch mitgenommen. Danach nur noch die neue App benutzen.</span></a>
+<div class="toast" id="toast"></div>
+<style>
+.pop{position:fixed;inset:0;background:rgba(40,24,56,.45);display:grid;place-items:center;padding:20px;z-index:20;animation:in .25s ease-out}
+.pop .box{background:var(--card);border-radius:24px;max-width:360px;width:100%;padding:22px 22px 18px;text-align:center;box-shadow:0 20px 50px -20px rgba(40,24,56,.6);border:1px solid var(--line)}
+.pop h2{font-size:24px;color:var(--plum);margin:6px 0 8px}
+.pop p{margin:0 0 18px;color:var(--ink);font-size:16px}
+</style>
+<div class="pop hidden" id="kaiPop" role="dialog" aria-modal="true" aria-labelledby="kaiH">
+  <div class="box" style="padding:0;overflow:hidden">
+    <img src="sonja/s11.jpg" alt="Sonja gähnt" style="display:block;width:100%;max-height:46vh;object-fit:cover;object-position:50% 25%">
+    <div style="padding:18px 20px 18px">
+      <p style="margin:0 0 4px;color:var(--acc);font:600 13px Outfit,sans-serif">Guten Morgen, Anna Maus ☀️</p>
+      <h2 id="kaiH" style="margin:0 0 10px;font-size:23px">Haha, du Opfer musst jetzt schon lernen! 😝</h2>
+      <p style="margin:0 0 16px;font-size:16px">Kai kann in der Zeit noch Heia machen 😴🛌<br>Du Opfer, lololol 🤭</p>
+      <p style="margin:-6px 0 16px;font-size:13px;color:var(--mute)">(Sonja gähnt solidarisch mit dir 🐾)</p>
+      <button class="btn pri" id="kaiOk" style="width:100%">Pff… na gut, los geht's 🙄💜</button>
+    </div>
+  </div>
+</div>
+<div class="pop hidden" id="newsPop" role="dialog" aria-modal="true" aria-labelledby="newsH">
+  <div class="box" style="text-align:left;max-height:88vh;overflow:auto">
+    <div style="display:flex;gap:12px;align-items:center;margin-bottom:6px"><svg viewBox="0 0 110 130" id="lilac3" style="width:54px;height:64px;flex:none" aria-hidden="true"></svg><div><p style="margin:0;color:var(--acc);font:600 14px Outfit,sans-serif">Hallo Anna Maus 💜</p><h2 id="newsH" style="margin:2px 0 0;font-size:22px">Neu in deiner App</h2></div></div>
+    <p style="font-size:15px;margin:10px 0 6px"><b>Neue Themen</b>, jetzt <span id="newsN"></span> Karten:</p>
+    <ul style="margin:0 0 12px;padding-left:20px;font-size:15px;line-height:1.5">
+      <li>Pathologie <b>Hüfte</b>, <b>Knie</b> und <b>Fuß & Sprunggelenk</b></li>
+      <li>Die <b>5 Beckendurchtritte</b> beim ISG</li>
+      <li>Neuer Ordner <b>„Pathologien Becken & Beine“</b></li>
+    </ul>
+    <p style="font-size:15px;margin:0 0 6px"><b>Neue Funktionen:</b></p>
+    <ul style="margin:0 0 16px;padding-left:20px;font-size:15px;line-height:1.55">
+      <li><b>🚩 Red-Flag-Runde:</b> alle Notfälle und „sofort zum Arzt“-Karten auf einen Blick</li>
+      <li><b>🩺 Probeprüfung:</b> 10 zufällige Fälle mit Auswertung deiner schwächsten Themen</li>
+      <li><b>🔊 Vorlesen:</b> das Handy liest dir Frage und Antwort vor</li>
+      <li><b>✏️ Karte falsch?</b> Melde Fehler direkt auf der Karte, sie werden korrigiert</li>
+      <li><b>Skizzen</b> zu CCD-Winkel, Impingement, Meniskus, Weber, Bandscheibenstadien und Myelon</li>
+    </ul>
+    <button class="btn pri" id="newsOk" style="width:100%">Super, los geht's! 🌸</button>
+  </div>
+</div>
+<div class="pop hidden" id="gymPop" role="dialog" aria-modal="true" aria-labelledby="gymH">
+  <div class="box">
+    <svg viewBox="0 0 200 190" width="170" height="160" aria-label="Gezeichneter Mini Australian Shepherd">
+  <ellipse cx="100" cy="180" rx="62" ry="7" fill="#000" opacity=".08"/>
+  <!-- Körper -->
+  <path d="M58 178 C50 140 62 112 100 108 C138 112 150 140 142 178Z" fill="#8f9aa6"/>
+  <path d="M80 112 C88 140 112 140 120 112 C116 150 112 168 100 178 C88 168 84 150 80 112Z" fill="#fff"/>
+  <path d="M64 132 C70 128 76 134 74 142 C68 146 62 140 64 132Z M126 150 C134 146 140 152 136 160 C128 162 124 156 126 150Z" fill="#3b3f47"/>
+  <!-- Pfoten -->
+  <ellipse cx="82" cy="178" rx="13" ry="8" fill="#fff"/><ellipse cx="118" cy="178" rx="13" ry="8" fill="#fff"/>
+  <ellipse cx="82" cy="172" rx="9" ry="5" fill="#d8894a" opacity=".55"/><ellipse cx="118" cy="172" rx="9" ry="5" fill="#d8894a" opacity=".55"/>
+  <!-- Ohren -->
+  <path d="M52 52 C44 28 58 16 74 30 C72 44 64 54 52 52Z" fill="#3b3f47"/>
+  <path d="M148 52 C156 28 142 16 126 30 C128 44 136 54 148 52Z" fill="#8f9aa6"/>
+  <path d="M136 30 C142 28 146 34 144 40 C138 40 135 36 136 30Z" fill="#3b3f47"/>
+  <!-- Kopf -->
+  <path d="M100 26 C140 26 156 52 152 80 C148 104 128 118 100 118 C72 118 52 104 48 80 C44 52 60 26 100 26Z" fill="#8f9aa6"/>
+  <path d="M60 50 C70 40 84 44 86 60 C84 74 70 78 58 70 C54 62 55 55 60 50Z" fill="#3b3f47"/>
+  <path d="M124 42 C132 38 140 44 138 52 C132 56 124 52 124 42Z" fill="#3b3f47"/>
+  <!-- Blesse & Schnauze -->
+  <path d="M94 28 C98 26 102 26 106 28 C108 50 116 70 124 84 C122 108 78 108 76 84 C84 70 92 50 94 28Z" fill="#fff"/>
+  <!-- Kupferabzeichen -->
+  <ellipse cx="78" cy="64" rx="7" ry="4" fill="#d8894a"/><ellipse cx="122" cy="64" rx="7" ry="4" fill="#d8894a"/>
+  <ellipse cx="70" cy="92" rx="9" ry="6" fill="#d8894a" opacity=".8"/><ellipse cx="130" cy="92" rx="9" ry="6" fill="#d8894a" opacity=".8"/>
+  <!-- Augen: eins braun, eins blau -->
+  <circle cx="80" cy="74" r="8" fill="#3a2414"/><circle cx="120" cy="74" r="8" fill="#5aa9e6"/>
+  <circle cx="120" cy="74" r="4" fill="#1d2a38"/>
+  <circle cx="83" cy="71" r="2.6" fill="#fff"/><circle cx="123" cy="71" r="2.6" fill="#fff"/>
+  <!-- Nase & Mund -->
+  <path d="M92 90 C92 84 108 84 108 90 C108 96 102 99 100 99 C98 99 92 96 92 90Z" fill="#2a2a2e"/>
+  <path d="M100 99 C100 104 94 108 89 105 M100 99 C100 104 106 108 111 105" stroke="#2a2a2e" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  <path d="M95 106 C96 116 104 116 105 106Z" fill="#ef7f9b"/>
+  <!-- Wangen -->
+  <circle cx="68" cy="100" r="5" fill="#f4a6bd" opacity=".55"/><circle cx="132" cy="100" r="5" fill="#f4a6bd" opacity=".55"/>
+  <!-- Herz -->
+  <path d="M160 26 C160 20 168 18 170 24 C172 18 180 20 180 26 C180 34 170 38 170 40 C170 38 160 34 160 26Z" fill="var(--lil2)"/>
+</svg>
+    <h2 id="gymH">Richtig toll, dass du im Gym warst! 💪</h2>
+    <p>Aber jetzt wieder zurück an den Schreibtisch, Anna Maus. Die Karten warten schon auf dich. 📚</p>
+    <button class="btn pri" id="gymOk" style="width:100%">Okay, los geht's!</button>
+  </div>
+</div>
+
+
+<style>
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px;margin-bottom:16px}
+.seg button{min-height:44px;border-radius:10px;font-weight:600;font-size:15px;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--plum);color:var(--bg)}
+.topics{display:grid;gap:8px;margin-bottom:18px}
+.fold{margin-top:14px}
+.fold:first-child{margin-top:0}
+.ftab{display:inline-flex;align-items:center;gap:8px;background:var(--fc);color:light-dark(#fff,#1b1424);border-radius:14px 14px 0 0;padding:8px 16px 7px;font:600 14px Outfit,sans-serif;position:relative;top:1px}
+.ftab svg{width:18px;height:18px}
+.fbody{background:var(--fbg);border:1px solid var(--line);border-top:3px solid var(--fc);border-radius:0 18px 18px 18px;padding:12px}
+.fhead{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;margin-bottom:10px}
+.fhead .meta{font-size:13px;color:var(--mute);line-height:1.35}
+.fhead .meta b{color:var(--ink);font-weight:600}
+.fbar{grid-column:1/-1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.fbar i{display:block;height:100%;background:var(--fc);border-radius:3px}
+.fbtn{min-height:40px;padding:0 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--plum);white-space:nowrap}
+.fbtn.chev{width:40px;padding:0;font-size:16px}
+.fold.closed .flist{display:none}
+.fold.closed .fhead{margin-bottom:0}
+.flist{display:grid;gap:8px}
+.f-patho{--fc:var(--acc);--fbg:light-dark(#f4ecfc,#241b31)}
+.f-extr{--fc:light-dark(#b0607e,#f0a3bf);--fbg:light-dark(#fbeff3,#2b1c23)}
+.f-allg{--fc:light-dark(#b07a2c,#e6b56c);--fbg:light-dark(#fbf4ea,#2a2216)}
+.f-grund{--fc:light-dark(#5b7d6a,#8fc2a4);--fbg:light-dark(#eef5f0,#1b2621)}
+.tp{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-align:left;min-height:60px}
+.tp .box{width:24px;height:24px;border-radius:7px;border:2px solid var(--line);display:grid;place-items:center;color:var(--bg);font-size:15px;font-weight:700}
+.tp[aria-pressed=true] .box{background:var(--acc);border-color:var(--acc)}
+.tp[aria-pressed=false]{opacity:.6}
+.tp b{display:block;font-weight:600;font-size:15px;line-height:1.3}
+.tp small{color:var(--mute);font-size:13px}
+.tp .bar{height:5px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden}
+.tp .bar i{display:block;height:100%;background:var(--ok);border-radius:3px}
+.tp .due{font:600 13px Outfit,sans-serif;color:var(--acc);white-space:nowrap}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.btn{flex:1 1 160px;min-height:52px;border-radius:14px;font-weight:600;font-size:16px;padding:0 16px}
+.btn.pri{background:var(--acc);color:#fff}
+.btn.sec{background:var(--card);border:1px solid var(--line);color:var(--plum)}
+.btn:disabled{opacity:.45;cursor:default}
+.note{font-size:13px;color:var(--mute);margin:18px 0 0}
+.note button{text-decoration:underline;color:var(--mute);font-size:13px;padding:6px 0}
+.legend{font-size:13px;color:var(--mute);margin:-6px 0 14px}
+</style>
+<section id="home">
+  <div class="seg" role="group" aria-label="Kartenart">
+    <button data-mode="all" aria-pressed="true">Alle</button>
+    <button data-mode="w" aria-pressed="false">Wissen</button>
+    <button data-mode="f" aria-pressed="false">Fälle</button>
+  </div>
+  <style>
+  .stk{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:14px}
+  .stk h3{font:700 16px Outfit,sans-serif;color:var(--plum);margin:0 0 4px}
+  .stk .sub{font-size:13px;color:var(--mute);margin:0 0 10px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 6px 0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:14px;font-weight:600;color:var(--plum)}
+  .chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+  .chip .x{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:14px;opacity:.7}
+  .chip.solo{padding:0 14px}
+  .selbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 0;padding-top:12px;border-top:1px dashed var(--line)}
+  .selbar span{flex:1 1 140px;font-size:14px}
+  .selbar span b{color:var(--plum)}
+  .sbtn{min-height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-size:14px;font-weight:600;color:var(--plum)}
+  .savebox{display:flex;gap:8px;margin-top:10px}
+  .savebox input{flex:1;min-width:0;font:16px Inter,sans-serif;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+  .tpw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:stretch}
+  .tplay{width:48px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--acc);font-size:16px;display:grid;place-items:center}
+  </style>
+  <section class="stk" id="stk">
+    <h3>Meine Lernstapel</h3>
+    <p class="sub">Stapel antippen = genau diese Themen lernen. ▶ neben einem Thema lernt nur dieses Thema.</p>
+    <div class="chips" id="chips"></div>
+    <div class="selbar">
+      <span id="selInfo"></span>
+      <button class="sbtn" id="selAll">Alle</button>
+      <button class="sbtn" id="selNone">Keine</button>
+      <button class="sbtn" id="selSave">＋ Als Stapel speichern</button>
+    </div>
+    <div class="savebox hidden" id="saveBox"><input id="stkName" maxlength="40" placeholder="Name, z. B. Hüfte + Knie" aria-label="Name des Stapels"><button class="btn pri" id="stkOk" style="flex:none;min-height:44px">Speichern</button></div>
+  </section>
+  <p class="legend">Themen antippen, um sie an- oder abzuwählen. Ordner lassen sich auf- und zuklappen.</p>
+  <div class="topics" id="topics"></div>
+  <div class="row">
+    <button class="btn pri" id="goDue">Fällige lernen</button>
+    <button class="btn sec" id="goAll">Alle gemischt</button>
+  </div>
+  <style>
+  .modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+  .mode{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;min-height:84px}
+  .mode b{font:700 16px Outfit,sans-serif;color:var(--plum)}
+  .mode small{font-size:13px;color:var(--mute);line-height:1.35}
+  .mode.red{border-color:light-dark(#f1c4cf,#5a2a37);background:light-dark(#fff4f6,#2a1820)}
+  .mode.red b{color:light-dark(#c0304f,#ff8fa6)}
+  </style>
+  <div class="modes">
+    <button class="mode red" id="goRed"><b>🚩 Red-Flag-Runde</b><small id="redInfo"></small></button>
+    <button class="mode" id="goExam"><b>🩺 Probeprüfung</b><small id="examInfo">10 zufällige Fälle</small></button>
+  </div>
+  <style>
+  .sync{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:18px}
+  .sync h3{font-size:17px;color:var(--plum);display:flex;align-items:center;gap:8px;margin-bottom:6px}
+  .sync h3 svg{width:22px;height:22px;flex:none}
+  .sync p{margin:0 0 10px;font-size:14px;color:var(--mute)}
+  .sync .st{display:flex;align-items:center;gap:8px;font-size:14px;margin-bottom:12px;color:var(--ink)}
+  .sync .dot{width:10px;height:10px;border-radius:50%;background:var(--line);flex:none}
+  .sync .dot.ok{background:var(--ok)}.sync .dot.err{background:#d9534f}.sync .dot.busy{background:var(--lil1)}
+  .sync input,.sync textarea{width:100%;font:16px Inter,sans-serif;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:10px}
+  .sync textarea{min-height:90px;font-size:13px;resize:vertical}
+  .sync input:focus,.sync textarea:focus{outline:3px solid var(--acc);outline-offset:1px}
+  .sync details{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+  .sync summary{cursor:pointer;font-weight:600;color:var(--plum);font-size:14px;min-height:32px}
+  .sync .msg{font-size:13px;margin:0 0 10px;color:var(--acc)}
+  </style>
+  <section class="sync" id="sync">
+    <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4 4 0 0 1-.5 9.5z"/><path d="M12 11v5m-2-2 2 2 2-2"/></svg>Automatischer Sync</h3>
+    <p>Dein Fortschritt ist auf all deinen Geräten automatisch gleich.</p>
+    <div id="syncOff">
+      <p>Gib auf jedem Gerät denselben Lerncode ein (mind. 10 Zeichen, z. B. <i>flieder-anna-1912</i>). Dann ist dein Fortschritt überall gleich.</p>
+      <input id="syncCode" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Dein Lerncode" aria-label="Lerncode">
+      <p class="msg hidden" id="syncMsg"></p>
+      <button class="btn pri" id="syncGo" style="width:100%">Verbinden</button>
+    </div>
+    <div id="syncOn" class="hidden">
+      <div class="st"><span class="dot" id="syncDot"></span><span id="syncTxt"></span></div>
+      <button class="btn sec" id="syncNow" style="width:100%">Jetzt synchronisieren</button>
+    </div>
+    <details>
+      <summary>Fortschritt per Code übertragen</summary>
+      <p>Für den Umzug vom alten Link: Auf dem alten Gerät „Code kopieren“, hier einfügen und übernehmen. Nichts geht verloren, beides wird zusammengeführt.</p>
+      <textarea id="xfer" placeholder="Übertragungs-Code" aria-label="Übertragungs-Code"></textarea>
+      <p class="msg hidden" id="xferMsg"></p>
+      <div class="row"><button class="btn sec" id="xferCopy">Code kopieren</button><button class="btn sec" id="xferIn">Code übernehmen</button></div>
+    </details>
+  </section>
+  <section class="sync" id="repList" style="margin-top:14px">
+    <h3>✏️ Meine Meldungen</h3>
+    <p>So läuft es: Du meldest einen Fehler auf der Karte → die Meldung wird gespeichert → Kai lässt sie von Claude prüfen → die Karte wird korrigiert und bekommt den grünen Hinweis „Korrigiert nach deiner Meldung“.</p>
+    <div id="repItems"></div>
+  </section>
+  <p class="note"> Tipp fürs iPhone: in Safari öffnen → Teilen → „Zum Home-Bildschirm“, dann startet es wie eine App.<br>
+  <button id="reset">Fortschritt zurücksetzen</button></p>
+  <div id="resetBox" class="hidden" style="margin-top:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px">
+    <p style="margin:0 0 10px">Wirklich den gesamten Lernfortschritt löschen?</p>
+    <div class="row"><button class="btn sec" id="resetNo">Abbrechen</button><button class="btn pri" id="resetYes">Ja, löschen</button></div>
+  </div>
+</section>
+
+<style>
+.prog{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:14px;color:var(--mute)}
+.prog .track{flex:1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.prog .track i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.prog button{min-height:44px;padding:0 4px;color:var(--plum);font-weight:600}
+.kk{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 1px 0 var(--line),0 10px 30px -18px rgba(59,36,72,.45);overflow:hidden;animation:in .25s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.kk .tab{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:10px 16px;border-bottom:1px dashed var(--line);font-size:13px;color:var(--mute)}
+.kk .tag{font-weight:600;color:var(--acc)}
+.kk .tag.fall{color:var(--plum)}
+.kk .tag.red{color:light-dark(#c0304f,#ff8fa6)}
+.kk .tools{display:flex;gap:4px;align-items:center}
+.kk .tools button{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;color:var(--plum);border:1px solid var(--line);background:var(--bg);font-size:16px}
+.kk .tools button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.kk .meta{flex:1;text-align:right;padding-right:6px}
+.fixb{display:inline-block;margin:0 0 10px;padding:3px 10px;border-radius:999px;background:var(--okbg);color:var(--ok);font-size:13px;font-weight:600;white-space:normal}
+.sk{margin:0 0 14px;padding:10px;border-radius:14px;background:var(--card);border:1px solid var(--line);white-space:normal}
+.sk svg{width:100%;height:auto;display:block}
+.sk figcaption{font-size:12px;color:var(--mute);margin-top:4px}
+.kk .q{padding:20px 18px 22px;font-size:18px;line-height:1.5;font-weight:500}
+.kk .q.case{font-size:17px;font-weight:400}
+.kk .a{padding:18px;border-top:1px solid var(--line);background:light-dark(#fffdfc,#1d1621);font-size:16px;line-height:1.6;white-space:pre-line}
+.kk .a strong{color:var(--plum)}
+.ext{display:inline-block;margin:0 0 10px;padding:3px 10px;border-radius:999px;background:var(--warnbg);color:var(--warn);font-size:13px;font-weight:600;white-space:normal}
+.show{width:100%;min-height:56px;margin-top:14px;border-radius:14px;background:var(--plum);color:var(--bg);font-weight:600;font-size:16px}
+.rate{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.rate button{min-height:60px;border-radius:14px;font-weight:600;font-size:15px;line-height:1.2;border:1px solid var(--line);background:var(--card)}
+.rate small{display:block;font-weight:400;font-size:12px;color:var(--mute);margin-top:2px}
+.rate .r0{color:var(--acc);border-color:var(--acc)}
+.rate .r1{color:var(--warn)}
+.rate .r2{color:var(--ok);background:var(--okbg);border-color:transparent}
+</style>
+<section id="study" class="hidden">
+  <div class="prog"><button id="quit">‹ Zurück</button><div class="track"><i id="bar"></i></div><span id="cnt"></span></div>
+  <article class="kk" id="card"></article>
+  <button class="show" id="show">Antwort zeigen</button>
+  <div class="rate hidden" id="rate">
+    <button class="r0" data-r="0"><span id="l0">Nochmal</span><small id="s0">gleich wieder</small></button>
+    <button class="r1" data-r="1"><span id="l1">Schwer</span><small id="s1">morgen</small></button>
+    <button class="r2" data-r="2"><span id="l2">Gewusst</span><small id="nextInt">später</small></button>
+  </div>
+</section>
+
+<style>
+.done{text-align:center;padding:40px 10px}
+.done h2{font-size:32px;color:var(--plum);margin-bottom:8px}
+.done svg{width:120px;height:140px;margin-bottom:8px}
+.done p{color:var(--mute);margin:0 0 24px}
+</style>
+<style>
+.dog{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:18px;background:rgba(40,24,56,.55);animation:in .25s ease-out;cursor:pointer}
+.dog .card{background:var(--card);border-radius:24px;max-width:380px;width:100%;overflow:hidden;box-shadow:0 24px 60px -20px rgba(40,24,56,.7);border:1px solid var(--line)}
+.dog img{display:block;width:100%;max-height:62vh;object-fit:cover;object-position:50% 22%;background:var(--accsoft)}
+.dog .txt{padding:14px 18px 16px;text-align:center}
+.dog .who{font:600 13px Outfit,sans-serif;color:var(--acc);margin:0 0 2px}
+.dog .cap{font:600 18px/1.3 Outfit,sans-serif;color:var(--plum);margin:0 0 12px}
+.dog .hint{font-size:12px;color:var(--mute);margin-top:8px}
+</style>
+<div class="dog hidden" id="dog" role="dialog" aria-modal="true" aria-labelledby="dogCap">
+  <div class="card"><img id="dogImg" alt="Sonja"><div class="txt"><p class="who">🐾 Belohnung von Sonja</p><p class="cap" id="dogCap"></p><button class="btn pri" id="dogOk" style="width:100%">Weiter lernen 💜</button><p class="hint">Irgendwo tippen zum Schließen</p></div></div>
+</div>
+<div class="pop hidden" id="repPop" role="dialog" aria-modal="true" aria-labelledby="repH">
+  <div class="box" style="text-align:left">
+    <h2 id="repH" style="font-size:20px">Karte falsch? ✏️</h2>
+    <p style="font-size:14px;color:var(--mute);margin-bottom:10px">Schreib kurz, was nicht stimmt oder anders im Unterricht war. Die Karte wird dann korrigiert.</p>
+    <p id="repQ" style="font-size:13px;background:var(--bg);border-radius:10px;padding:8px 10px;margin-bottom:10px"></p>
+    <textarea id="repTxt" style="width:100%;min-height:100px;font:16px Inter,sans-serif;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:12px" placeholder="z. B. Im Unterricht hieß es …"></textarea>
+    <div class="row"><button class="btn sec" id="repNo">Abbrechen</button><button class="btn pri" id="repGo">Senden</button></div>
+  </div>
+</div>
+<section id="done" class="hidden">
+  <div class="done"><svg viewBox="0 0 110 130" id="lilac2" aria-hidden="true"></svg><h2 id="doneH">Geschafft!</h2><p id="doneTxt"></p><div id="examRes" style="text-align:left;margin:-8px 0 22px"></div><button class="btn pri" id="back" style="max-width:280px;width:100%">Zur Übersicht</button></div>
+</section>
+
+</div>
+<script>
+/*DATA*/
+/*SK*/
+{
+const INT=[0,1,2,4,8,16,32]; // Tage je Box
+const KEY='wsk-karten-v1';
+const ALL=[...W.map(c=>({...c,f:0})),...F.map(c=>({...c,f:1}))];
+const hash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return 'k'+(h>>>0).toString(36)};
+ALL.forEach(c=>c.id=hash(c.t+c.q));
+let st={p:{},sel:TOPICS.map(t=>t.id),mode:'all'};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)st={...st,...s}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+// neue Themen automatisch auswählen
+if(!st.knownT){const OLD=['aufbau','stadien','instab','lumbrad','zervbs','zervrad','myelo','hcanat','hcpatho','hwspatho','vask','lwspatho','isg','neuro','kopf'];st.knownT=OLD}
+{const nt=TOPICS.map(x=>x.id).filter(i=>!st.knownT.includes(i));if(nt.length){st.sel=[...new Set([...st.sel,...nt])];st.knownT=TOPICS.map(x=>x.id);save()}}
+const today=()=>{const d=new Date();return Math.floor((d-d.getTimezoneOffset()*6e4)/864e5)};
+const esc=s=>s.replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const isDue=c=>{const p=st.p[c.id];return !p||p.d<=today()};
+const known=c=>{const p=st.p[c.id];return p&&p.b>=3};
+const $=id=>document.getElementById(id);
+const pool=()=>ALL.filter(c=>st.sel.includes(c.t)&&(st.mode==='all'||(st.mode==='f')==!!c.f));
+
+const MOT=['Du schaffst das, Anna Maus! 💜','Jede Karte bringt dich näher an die Prüfung.','Kleine Schritte, großer Erfolg.','Heute ein bisschen, morgen ein bisschen mehr.','Du wirst eine großartige Physiotherapeutin.','Stolz auf dich, dass du dranbleibst!','Wirbel für Wirbel zum Ziel. 🌸','Erst lernen, dann gemütlich Pause machen.','Du bist klüger, als du denkst.','Flieder blüht auch nicht an einem Tag.'];
+const CHEER=['Super gemacht! 💜','Weiter so, Anna Maus!','Läuft bei dir! 🌸','Wow, du bist richtig gut!','Zehn Karten mehr im Kopf! ✋','Stark! Noch ein paar Karten.'];
+const DONE=['Geschafft, Anna Maus! 💜','Fertig! Zeit für eine Pause. 🌸','Großartig gelernt!'];
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+// ---- Prüfungsplan ----
+const dnum=(y,m,d)=>Math.floor(Date.UTC(y,m-1,d)/864e5);
+const EXAM=dnum(2026,12,19);       // Prüfung Sa 19.12.2026
+const NEWEND=EXAM-3;               // bis Mi 16.12. alles einmal gelernt
+const SPURT=EXAM-2;                // Do 17. + Fr 18.12. nur Wiederholung
+const box=c=>(st.p[c.id]||{b:-1}).b;
+const progress=()=>ALL.reduce((s,c)=>{const b=box(c);return s+(b>=3?1:b>=1?.6:b===0?.25:0)},0)/ALL.length;
+const MS=[{v:.25,n:'Erste Knospen'},{v:.5,n:'Halb erblüht'},{v:.75,n:'Fast in voller Blüte'},{v:1,n:'Prüfungsbereit'}];
+function dayState(){
+  const t=today(),days=Math.max(1,NEWEND-t+1);
+  if(!st.day||st.day.d!==t){
+    const unseen=ALL.filter(c=>!st.p[c.id]).length;
+    st.day={d:t,n:0,g:t>NEWEND?0:Math.ceil(unseen/days),tot:ALL.length};save();
+  }
+  // neue Karten im Laufe des Tages dazugekommen: Ziel anheben
+  if(ALL.length>(st.day.tot||ALL.length)&&t<=NEWEND){st.day.g+=Math.ceil((ALL.length-st.day.tot)/days);st.day.tot=ALL.length;save()}
+  st.day.tot=st.day.tot||ALL.length;
+  return st.day;
+}
+let LIL=null;
+function lilacPos(){
+  let s=7,r=()=>{s=(s*9301+49297)%233280;return s/233280};const a=[];
+  for(let i=0;i<46;i++){const t=r();const y=8+t*72;const w=(6+t*30);a.push({x:52+(r()*2-1)*w,y,sc:.8+r()*.5,rot:r()*90,c:Math.floor(r()*3)})}
+  return a.sort((p,q)=>q.y-p.y);
+}
+function lilac(svg,frac){
+  LIL=LIL||lilacPos();
+  const cols=['var(--lil1)','var(--lil2)','var(--lil3)'];
+  const n=frac>=1?LIL.length:Math.round(frac*LIL.length);
+  let h=`<path d="M58 128 C56 105 54 80 52 52" stroke="#6f8f5f" stroke-width="2.4" fill="none" stroke-linecap="round"/>`+
+  `<path d="M55 104 C38 100 26 108 20 122 C36 124 48 116 55 104Z" fill="var(--leaf)"/><path d="M57 94 C74 88 88 94 96 108 C80 112 66 106 57 94Z" fill="var(--leaf)" opacity=".85"/>`;
+  LIL.forEach((p,i)=>{const on=i<n;
+    h+=`<use href="#bl" transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) scale(${(on?p.sc:.42).toFixed(2)}) rotate(${p.rot.toFixed(0)})" fill="${on?cols[p.c]:'#d4c6e6'}"/>`});
+  svg.innerHTML=h;
+}
+const flower=(on)=>`<svg viewBox="-9 -9 18 18" aria-hidden="true">${on?'<use href="#bl" transform="scale(1.45)" fill="var(--lil2)"/>':'<circle r="7" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="3 3"/>'}</svg>`;
+let tt;function toast(m,ms=1800){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),ms)}
+function plan(){
+  const t=today(),left=EXAM-t,pr=progress();
+  $('cd').innerHTML=left>1?`Noch <b>${left}</b> Tage<br>bis zur Prüfung am 19.12.`:left===1?`<b>Morgen</b> ist Prüfung – du packst das!`:left===0?`<b>Heute</b> ist Prüfung – viel Glück! 🍀`:`Prüfung geschafft – stolz auf dich! 💜`;
+  lilac($('lilac'),pr);lilac($('lilac2'),pr);
+  $('pct').textContent=`${Math.round(pr*100)} % erblüht`;
+  // Meilensteine
+  st.ms=st.ms||[];
+  $('ms').innerHTML=MS.map(m=>{const got=pr>=m.v-1e-9||st.ms.includes(m.v);return `<div class="${got?'got':''}">${flower(got)}${Math.round(m.v*100)} %<br>${m.n}</div>`}).join('');
+  const newly=MS.filter(m=>pr>=m.v-1e-9&&!st.ms.includes(m.v));
+  if(newly.length){const m=newly[newly.length-1];st.ms.push(...newly.map(x=>x.v));save();setTimeout(()=>toast(`🌸 Meilenstein: ${m.n}! Toll gemacht, Anna Maus!`,3200),400)}
+  $('msNum').textContent=`${MS.filter(m=>st.ms.includes(m.v)).length} / 4`;
+  // Tagesziel / Endspurt
+  const p=pool(),unseen=p.filter(c=>!st.p[c.id]),due=p.filter(c=>st.p[c.id]&&isDue(c));
+  $('banner').classList.add('hidden');$('goalBox').classList.remove('hidden');
+  if(t>=SPURT&&t<=EXAM){
+    $('banner').textContent='Endspurt! Jetzt nur noch wiederholen – die schwierigsten Karten kommen zuerst.';$('banner').classList.remove('hidden');
+    $('goalBox').classList.add('hidden');
+    const n=p.filter(c=>st.p[c.id]).length||p.length;
+    $('goDue').textContent=`Endspurt wiederholen (${n})`;$('goDue').disabled=!p.length;mode='spurt';
+  }else if(t>EXAM){
+    $('goalBox').classList.add('hidden');
+    $('goDue').textContent=due.length?`Fällige wiederholen (${due.length})`:'Nichts fällig';$('goDue').disabled=!due.length;mode='due';
+  }else{
+    const d=dayState(),rest=Math.max(0,d.g-d.n);
+    $('goalH').textContent=d.n>=d.g?'Tagesziel geschafft 🌸':'Tagesziel';
+    $('goalTxt').textContent=`Neue Karten heute${due.length?` · dazu ${due.length} Wiederholungen`:''}`;
+    $('goalNum').textContent=`${Math.min(d.n,d.g)} / ${d.g}`;
+    $('goalBar').style.width=(d.g?Math.min(100,d.n/d.g*100):100)+'%';
+    const todo=due.length+Math.min(rest,unseen.length);
+    if(todo){$('goDue').textContent=`Heute lernen (${todo})`;$('goDue').disabled=false;mode='today'}
+    else if(unseen.length){$('goDue').textContent='Bonusrunde: 10 neue Karten';$('goDue').disabled=false;mode='bonus'}
+    else{$('goDue').textContent='Alles erledigt für heute 💜';$('goDue').disabled=true;mode='today'}
+  }
+}
+let mode='today';
+function home(){
+  $('mot').textContent=pick(MOT);
+  document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===st.mode));
+  const tpl=t=>{
+    const cs=ALL.filter(c=>c.t===t.id&&(st.mode==='all'||(st.mode==='f')==!!c.f));
+    const nw=cs.filter(c=>!c.f).length,nf=cs.filter(c=>c.f).length;
+    const k=cs.filter(known).length,d=cs.filter(c=>st.p[c.id]&&isDue(c)).length,nu=cs.filter(c=>!st.p[c.id]).length;
+    const on=st.sel.includes(t.id);
+    return `<div class="tpw"><button class="tp" data-t="${t.id}" aria-pressed="${on}"><span class="box">${on?'✓':''}</span><span><b>${esc(t.name)}</b><small>${nw} Wissen · ${nf} Fälle · ${nu} neu</small><span class="bar"><i style="width:${cs.length?Math.round(k/cs.length*100):0}%"></i></span></span><span class="due">${d?d+' fällig':''}</span></button><button class="tplay" data-play="${t.id}" aria-label="Nur ${esc(t.name)} lernen" title="Nur dieses Thema lernen">▶</button></div>`};
+  st.closed=st.closed||[];
+  const S=(st.stacks&&st.stacks.list)||[];const same=(a,b)=>a.length===b.length&&a.every(x=>b.includes(x));
+  $('chips').innerHTML=S.length?S.map(s=>`<span class="chip ${same(s.sel,st.sel)?'on':''}"><button data-stk="${s.id}" style="color:inherit;font:inherit">${esc(s.name)}</button><button class="x" data-del="${s.id}" aria-label="Stapel ${esc(s.name)} löschen">✕</button></span>`).join(''):'<span style="font-size:14px;color:var(--mute)">Noch keine Stapel. Wähle Themen aus und tippe auf „Als Stapel speichern“.</span>';
+  const nSel=st.sel.length,nC=ALL.filter(c=>st.sel.includes(c.t)&&(st.mode==='all'||(st.mode==='f')==!!c.f)).length;
+  $('selInfo').innerHTML=`<b>${nSel}</b> von ${TOPICS.length} Themen gewählt · ${nC} Karten`;
+  $('selSave').disabled=!nSel;
+  $('topics').innerHTML=FOLDERS.map(f=>{
+    const ts=TOPICS.filter(t=>f.ids.includes(t.id));
+    const cs=ALL.filter(c=>f.ids.includes(c.t)&&(st.mode==='all'||(st.mode==='f')==!!c.f));
+    const k=cs.filter(known).length,pc=cs.length?Math.round(k/cs.length*100):0;
+    const allOn=ts.every(t=>st.sel.includes(t.id));
+    const cl=st.closed.includes(f.id);
+    return `<div class="fold f-${f.id} ${cl?'closed':''}"><div class="ftab"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h4l2 2.2h7A2.5 2.5 0 0 1 21 8.7v8.8A2.5 2.5 0 0 1 18.5 20h-13A2.5 2.5 0 0 1 3 17.5z"/></svg>${esc(f.name)}</div>
+    <div class="fbody"><div class="fhead"><div class="meta"><b>${ts.length} Themen · ${cs.length} Karten</b><br>${pc} % sicher gelernt</div>
+    <button class="fbtn" data-all="${f.id}">${allOn?'Alle abwählen':'Alle wählen'}</button>
+    <button class="fbtn chev" data-fold="${f.id}" aria-expanded="${!cl}" aria-label="Ordner ${cl?'öffnen':'schließen'}">${cl?'▾':'▴'}</button>
+    <div class="fbar"><i style="width:${pc}%"></i></div></div>
+    <div class="flist">${ts.map(tpl).join('')}</div></div></div>`}).join('');
+  $('goAll').disabled=!pool().length;
+  const k=ALL.filter(known).length;
+  $('sub').textContent=`${ALL.length} Karten · ${k} sicher gelernt`;
+  const reds=ALL.filter(c=>st.sel.includes(c.t)&&isRed(c)).length;
+  $('redInfo').textContent=`${reds} Karten mit Notfällen & Arzt-Überweisung`;$('goRed').disabled=!reds;
+  const ex=(st.exams||[]).slice(-1)[0];
+  $('examInfo').textContent=ex?`Letztes Ergebnis: ${String(ex.p).replace('.',',')} / ${ex.n}`:'10 zufällige Fälle mit Auswertung';
+  $('goExam').disabled=!ALL.some(c=>c.f&&st.sel.includes(c.t));
+  const R=(st.reports||[]).slice().reverse();
+  $('repItems').innerHTML=R.length?R.map(r=>{const done=REPFIX[r.ts];const tp=TOPICS.find(x=>x.id===r.t);return `<div style="border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;background:var(--bg)"><div style="display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--mute);margin-bottom:4px"><span>${esc(tp?tp.short:'')} · ${new Date(r.ts).toLocaleDateString('de-DE')}</span><b style="color:${done?'var(--ok)':'var(--warn)'};white-space:nowrap">${done?'✓ erledigt':'⏳ offen'}</b></div><div style="font-size:14px">„${esc(r.m)}“</div>${done?`<div style="font-size:13px;color:var(--ok);margin-top:4px">${esc(done)}</div>`:''}</div>`}).join(''):'<p style="margin:0">Noch keine Meldungen.</p>';
+  plan();moveLink();
+  if(!st.sel.length){$('goDue').textContent='Erst Themen wählen';$('goDue').disabled=true}
+  show('home');
+}
+let curV='';function show(v){['home','study','done'].forEach(x=>$(x).classList.toggle('hidden',x!==v));['hero','plan'].forEach(x=>$(x).classList.toggle('hidden',v!=='home'));$('move').style.display=v==='home'?'':'none';if(v!==curV)window.scrollTo(0,0);curV=v}
+let q=[],cur=null,total=0,doneN=0;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function start(main,kind){
+  sess=kind||'learn';exam=[];
+  const p=pool();
+  if(sess==='red'){q=shuffle(ALL.filter(c=>st.sel.includes(c.t)&&isRed(c))).sort((a,b)=>box(a)-box(b));total=q.length;doneN=0;next();return}
+  if(sess==='exam'){q=shuffle(ALL.filter(c=>c.f&&st.sel.includes(c.t))).slice(0,10);total=q.length;doneN=0;next();return}
+  if(!main)q=shuffle(p.slice());
+  else if(mode==='spurt'){const seen=p.filter(c=>st.p[c.id]);q=shuffle(seen.length?seen:p.slice()).sort((a,b)=>box(a)-box(b))}
+  else if(mode==='due')q=shuffle(p.filter(c=>st.p[c.id]&&isDue(c))).sort((a,b)=>box(a)-box(b));
+  else{
+    const d=dayState(),due=shuffle(p.filter(c=>st.p[c.id]&&isDue(c))).sort((a,b)=>box(a)-box(b));
+    const nn=mode==='bonus'?10:Math.max(0,d.g-d.n);
+    const nw=shuffle(p.filter(c=>!st.p[c.id])).slice(0,nn);
+    q=[];while(due.length||nw.length){if(due.length)q.push(due.shift());if(nw.length)q.push(nw.shift())}
+  }
+  total=q.length;doneN=0;next();
+}
+const RED_RE=/red flag|notfall|notarzt|sofort (zum|ärztlich|arzt)|\beile\b|zum arzt|→ arzt|keine mt/i;
+const isRed=c=>RED_RE.test(c.q+' '+c.a);
+const SK_MAP=[['Nenne die 5 Stadien der BS','stadien'],['Was ist der CCD-Winkel','ccd'],['Coxa valga: Ursache','ccd'],['Coxa vara: Befund','ccd'],['CAM- vs. Pincer-Deformität','campincer'],['CAM-Impingement: Ursache','campincer'],['Pincer-Impingement: Ursache','campincer'],['Meniskus: Symptome, Kollagen','meniskus'],['Weber-Frakturen','weber'],['Wie sind die Fasern im ventralen','myelo'],['Warum treten bei Druck von außen zuerst sakrale','myelo']];
+const skOf=c=>{const m=SK_MAP.find(([s])=>c.q.startsWith(s));return m?SK[m[1]]:''};
+const REPFIX={
+ 1796909475174:'Karte „unilaterale Schmerzen L3–L5 …“: Hinweis ergänzt, dass sich die Segmente auf den Referred Pain beziehen.',
+ 1796910653351:'Die Meldung war versehentlich an der falschen Karte (Tastatur-Fehler, behoben). Die Ergänzung „1 + 2 eher Wasser rein, 3–5 eher Wasser raus“ steht jetzt bei „5 Faktoren des Wasseraustauschs“.',
+ 1796911269263:'Spondylolisthesis: „Radikulopathie im Foramen“ ergänzt.',
+ 1796975432760:'Große Protrusion: Flexionstest-Befund bei der Leitsymptomatik ergänzt.',
+ 1797155408914:'C2-Innervation: Diskus C1/C2 gestrichen (zwischen C1 und C2 gibt es keine Bandscheibe).',
+ 1797176915099:'Spondylolisthesis: jetzt klar formuliert, dass die Radikulopathie im Foramen stattfindet.',
+ 1796975224379:'Gleiche Meldung wie die vom 10.12., ebenfalls an der falschen Karte gelandet. Erledigt bei „5 Faktoren des Wasseraustauschs“.'
+};
+let sess='learn',exam=[];
+const SONJA=[
+ ['s01','Sonja bringt dir ihr Lieblingsspielzeug, weil du so fleißig bist! 🦴'],
+ ['s02','Sonja im Tunnel: Du bist schon so weit gekommen, nur noch ein bisschen durch! 🌀'],
+ ['s03','Sonja sitzt stolz auf ihrem Thron und ist noch stolzer auf dich 👑'],
+ ['s04','Sonja grinst: Schon wieder drei Karten geschafft! 😄'],
+ ['s05','Sonja schaut zu dir hoch: Mein Frauchen weiß einfach alles 🥹'],
+ ['s06','Sonja strahlt mit dir um die Wette: Du machst das super! ☀️'],
+ ['s07','Sonja hält dir den Platz warm. Noch ein paar Karten, dann wird gekuschelt 🛋️'],
+ ['s08','Sonja wartet schon auf dich: Nach dem Lernen gehen wir raus! 💙'],
+ ['s09','Sonja chillt, damit du in Ruhe lernen kannst 😌'],
+ ['s10','Sonja freut sich riesig über jede richtige Antwort! 🥰'],
+ ['s11','Sonja gähnt: So viel Wissen macht müde, aber du schaffst das! 😴'],
+ ['s12','Sonja unterm Weihnachtsbaum: Das schönste Geschenk ist deine bestandene Prüfung 🎄'],
+ ['s13','Sonja hat sich extra schick gemacht, um dich anzufeuern ❤️'],
+ ['s14','Sonja im Schnee: Cool bleiben, du hast das drauf ❄️'],
+ ['s15','Sonja im Sonnenuntergang: Das Ziel ist schon in Sicht 🌅'],
+ ['s16','Sonja mit Halstuch im Schnee: Bleib dran, Anna Maus! 🐾']
+];
+const dogSrc=k=>'sonja/'+k+'.jpg';
+function nextDog(){
+  let o=st.dogO;if(!Array.isArray(o)||o.length!==SONJA.length||st.dogI>=o.length){
+    const last=Array.isArray(o)&&o.length?o[o.length-1]:-1;o=shuffle(SONJA.map((_,i)=>i));if(o[0]===last&&o.length>1)[o[0],o[1]]=[o[1],o[0]];st.dogO=o;st.dogI=0}
+  const d=SONJA[o[st.dogI]];st.dogI++;save();return d}
+function preloadDog(){try{const o=st.dogO,i=st.dogI;if(Array.isArray(o)&&i<o.length){const im=new Image();im.src=dogSrc(SONJA[o[i]][0])}}catch(e){}}
+function showDog(){const d=nextDog();$('dogImg').src=dogSrc(d[0]);$('dogCap').textContent=d[1];$('dog').classList.remove('hidden');ttsStop();preloadDog()}
+function hideDog(){$('dog').classList.add('hidden')}
+function fmt(a){
+  return a.split('\n').map(l=>{
+    let s=esc(l);
+    if(l.startsWith('➕'))return `<span class="ext">${s}</span>`;
+    const m=s.match(/^([A-ZÄÖÜ][^:•]{1,32}):(.*)$/);
+    return m?`<strong>${m[1]}:</strong>${m[2]}`:s}).join('\n');
+}
+function next(){
+  if(!q.length&&sess==='exam'&&exam.length){examEnd();return}
+  $('examRes').innerHTML='';
+  if(!q.length){syncSoon(0);lilac($('lilac2'),progress());$('doneH').textContent=pick(DONE);$('doneTxt').textContent=`${doneN} Karten bearbeitet. ${pick(MOT)}`;show('done');save();return}
+  cur=q.shift();
+  const t=TOPICS.find(x=>x.id===cur.t);
+  const p=st.p[cur.id];
+  const ext=cur.e||/➕/.test(cur.a);
+  const tag=sess==='exam'?'Probeprüfung':sess==='red'?'🚩 Red Flag':cur.f?'Fallbeispiel':'Wissen';
+  const sk=skOf(cur);
+  $('card').outerHTML=`<article class="kk" id="card"><div class="tab"><span class="tag ${sess==='red'?'red':cur.f?'fall':''}">${tag}</span><span class="meta">${esc(t.short)}${sess==='exam'?'':p?` · Stufe ${p.b}`:' · neu'}</span><span class="tools">${hasTTS?'<button id="ttsB" aria-label="Vorlesen" title="Vorlesen">🔊</button>':''}<button id="repB" aria-label="Karte falsch melden" title="Karte falsch?">✏️</button></span></div><div class="q ${cur.f?'case':''}">${esc(cur.q)}${cur.f?'<br><br><strong style="color:var(--plum)">Was liegt vor und wie gehst du vor?</strong>':''}</div><div class="a hidden" id="ans">${cur.fix?`<span class="fixb">✓ Korrigiert nach deiner Meldung: ${esc(cur.fix)}</span>\n`:''}${sk?`<figure class="sk">${sk}<figcaption>Skizze, vereinfacht</figcaption></figure>`:''}${cur.e?'<span class="ext">➕ Ergänzung, nicht aus dem Skript</span>\n':''}${fmt(cur.a)}</div></article>`;
+  const b=(p||{b:0}).b;$('nextInt').textContent=`in ${INT[Math.min(b+1,INT.length-1)]} Tag${INT[Math.min(b+1,INT.length-1)]===1?'':'en'}`;
+  $('show').classList.remove('hidden');$('rate').classList.add('hidden');
+  const ex=sess==='exam';
+  $('l0').textContent=ex?'Falsch':'Nochmal';$('s0').textContent=ex?'0 Punkte':'gleich wieder';
+  $('l1').textContent=ex?'Teilweise':'Schwer';$('s1').textContent=ex?'½ Punkt':'morgen';
+  $('l2').textContent=ex?'Richtig':'Gewusst';if(ex)$('nextInt').textContent='1 Punkt';
+  $('show').textContent=ex?'Lösung zeigen':'Antwort zeigen';
+  ttsStop();
+  const done=total-q.length-1;
+  $('cnt').textContent=`${done+1} / ${total}`;$('bar').style.width=(done/total*100)+'%';
+  show('study');
+}
+function reveal(){const wasSpeaking=$('ttsB')&&$('ttsB').classList.contains('on');$('ans').classList.remove('hidden');if(wasSpeaking)speak($('ans').innerText);$('show').classList.add('hidden');$('rate').classList.remove('hidden');$('ans').scrollIntoView({behavior:'smooth',block:'start'})}
+function rate(r){
+  if(!st.p[cur.id]){dayState();st.day.n++}
+  const p=st.p[cur.id]||{b:0,d:0};
+  if(sess==='exam')exam.push({t:cur.t,s:r/2});
+  if(r===0){p.b=0;p.d=today();if(sess!=='exam'){q.splice(Math.min(3,q.length),0,cur);total++}else doneN++}
+  else if(r===1){p.b=Math.max(1,p.b);p.d=today()+1;doneN++}
+  else{p.b=Math.min(p.b+1,INT.length-1);p.d=today()+INT[p.b];doneN++}
+  p.u=Date.now();st.p[cur.id]=p;save();syncSoon();
+  if(sess!=='exam'&&r>0&&doneN%10===0&&q.length)toast(pick(CHEER));
+  if(sess!=='exam'){st.c3=(st.c3||0)+1;if(st.c3%5===0)setTimeout(showDog,120)}
+  next();
+}
+document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.mode=b.dataset.mode;save();home()});
+$('topics').addEventListener('click',e=>{
+  const fa=e.target.closest('[data-all]');if(fa){const f=FOLDERS.find(x=>x.id===fa.dataset.all);const allOn=f.ids.every(i=>st.sel.includes(i));st.sel=allOn?st.sel.filter(i=>!f.ids.includes(i)):[...new Set([...st.sel,...f.ids])];save();home();return}
+  const fo=e.target.closest('[data-fold]');if(fo){const id=fo.dataset.fold;st.closed=st.closed.includes(id)?st.closed.filter(x=>x!==id):[...st.closed,id];save();home();return}
+  const pl=e.target.closest('[data-play]');if(pl){startTopic(pl.dataset.play);return}
+  const b=e.target.closest('.tp');if(!b)return;const t=b.dataset.t;st.sel=st.sel.includes(t)?st.sel.filter(x=>x!==t):[...st.sel,t];save();home()});
+$('goDue').onclick=()=>start(true);$('goAll').onclick=()=>start(false);
+function startTopic(id){
+  sess='learn';exam=[];
+  q=ALL.filter(c=>c.t===id&&(st.mode==='all'||(st.mode==='f')==!!c.f));
+  q=shuffle(q).sort((a,b)=>(isDue(b)-isDue(a))||(box(a)-box(b)));
+  total=q.length;doneN=0;next();
+}
+function stacksSave(list){st.stacks={u:Date.now(),list};save();syncSoon();home()}
+$('selAll').onclick=()=>{st.sel=TOPICS.map(t=>t.id);save();home()};
+$('selNone').onclick=()=>{st.sel=[];save();home()};
+$('selSave').onclick=()=>{$('saveBox').classList.toggle('hidden');$('stkName').value='';setTimeout(()=>$('stkName').focus(),50)};
+$('stkOk').onclick=()=>{const n=$('stkName').value.trim()||st.sel.map(i=>TOPICS.find(t=>t.id===i).short).slice(0,3).join(' + ');
+  const S=(st.stacks&&st.stacks.list)||[];$('saveBox').classList.add('hidden');
+  stacksSave(S.concat([{id:'s'+Date.now(),name:n,sel:st.sel.slice()}]));toast(`Stapel „${n}“ gespeichert 💜`)};
+$('stkName').addEventListener('keydown',e=>{if(e.key==='Enter')$('stkOk').click()});
+$('chips').addEventListener('click',e=>{const S=(st.stacks&&st.stacks.list)||[];
+  const d=e.target.closest('[data-del]');if(d){stacksSave(S.filter(s=>s.id!==d.dataset.del));return}
+  const s=e.target.closest('[data-stk]');if(s){const x=S.find(y=>y.id===s.dataset.stk);if(x){st.sel=x.sel.filter(i=>TOPICS.some(t=>t.id===i));save();home();toast(`Stapel „${x.name}“ aktiv`,1500)}}});
+$('goRed').onclick=()=>start(true,'red');$('goExam').onclick=()=>start(true,'exam');
+function examEnd(){
+  const pts=exam.reduce((s,e)=>s+e.s,0),n=exam.length;
+  st.exams=(st.exams||[]).concat([{d:Date.now(),p:pts,n}]).slice(-20);save();syncSoon(0);
+  const by={};exam.forEach(e=>{(by[e.t]=by[e.t]||{p:0,n:0});by[e.t].p+=e.s;by[e.t].n++});
+  const rows=Object.entries(by).sort((a,b)=>a[1].p/a[1].n-b[1].p/b[1].n).map(([k,v])=>{const pc=Math.round(v.p/v.n*100);return `<div style="display:flex;justify-content:space-between;gap:8px;padding:8px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line);margin-bottom:6px;font-size:14px"><span>${esc(TOPICS.find(x=>x.id===k).name)}</span><b style="color:${pc<50?'var(--acc)':pc<100?'var(--warn)':'var(--ok)'};white-space:nowrap">${String(v.p).replace('.',',')} / ${v.n}</b></div>`}).join('');
+  const pc=pts/n;
+  lilac($('lilac2'),progress());
+  $('doneH').textContent=pc>=.8?'Stark, Anna Maus! 💜':pc>=.5?'Gut gemacht! 🌸':'Dranbleiben, das wird! 💪';
+  $('doneTxt').textContent=`Probeprüfung: ${String(pts).replace('.',',')} von ${n} Punkten (${Math.round(pc*100)} %).`;
+  $('examRes').innerHTML=`<p style="font-size:14px;color:var(--mute);margin:0 0 8px">Nach Themen, Schwächstes zuerst:</p>${rows}`;
+  show('done');
+}
+// Vorlesen
+const hasTTS='speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
+function ttsStop(){try{if(hasTTS)speechSynthesis.cancel()}catch(e){}const b=$('ttsB');if(b)b.classList.remove('on')}
+function speak(txt){
+  if(!hasTTS)return;ttsStop();
+  const clean=txt.replace(/➕ Ergänzung[^\n]*/g,'').replace(/[•→]/g,', ').replace(/\bz\. ?B\./g,'zum Beispiel').replace(/\bi\. ?d\. ?R\./g,'in der Regel').replace(/\bggf\./g,'gegebenenfalls').replace(/\bbzw\./g,'beziehungsweise').replace(/\bvs\./g,'versus').replace(/\bSz\b/g,'Schmerz').replace(/\bMT\b/g,'Manuelle Therapie').replace(/\bBS\b/g,'Bandscheibe').replace(/\bRö\b/g,'Röntgen').replace(/\bEG\b/g,'Endgefühl').replace(/\n+/g,'. ');
+  const u=new SpeechSynthesisUtterance(clean);u.lang='de-DE';u.rate=1;
+  const v=(speechSynthesis.getVoices()||[]).find(v=>/^de/i.test(v.lang));if(v)u.voice=v;
+  const b=$('ttsB');if(b)b.classList.add('on');
+  u.onend=u.onerror=()=>{const b=$('ttsB');if(b)b.classList.remove('on')};
+  speechSynthesis.speak(u);
+}
+// Karte falsch melden
+let repCard=null;
+function openRep(){repCard=cur;$('repQ').textContent=cur.q.length>140?cur.q.slice(0,140)+' …':cur.q;$('repTxt').value='';$('repPop').classList.remove('hidden');setTimeout(()=>$('repTxt').focus(),50)}
+$('repNo').onclick=()=>$('repPop').classList.add('hidden');
+$('repGo').onclick=()=>{const m=$('repTxt').value.trim();if(!m){$('repTxt').focus();return}
+  const c=repCard||cur;st.reports=(st.reports||[]).concat([{id:c.id,t:c.t,q:c.q.slice(0,200),m:m.slice(0,1000),ts:Date.now()}]);save();syncSoon(0);
+  $('repPop').classList.add('hidden');toast('Danke! Die Meldung ist gespeichert 💜 Du findest sie unten bei „Meine Meldungen“.',3200)};
+$('study').addEventListener('click',e=>{
+  if(e.target.closest('#repB'))openRep();
+  else if(e.target.closest('#ttsB')){const b=$('ttsB');if(b.classList.contains('on')){ttsStop();return}
+    const showA=!$('ans').classList.contains('hidden');speak(showA?$('ans').innerText:cur.q)}});
+$('show').onclick=reveal;
+$('rate').addEventListener('click',e=>{const b=e.target.closest('button');if(b)rate(+b.dataset.r)});
+$('dog').addEventListener('click',hideDog);
+document.addEventListener('keydown',e=>{if(!$('dog').classList.contains('hidden')&&(e.key==='Escape'||e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopImmediatePropagation();hideDog()}},true);
+$('quit').onclick=()=>{ttsStop();home()};$('back').onclick=home;
+$('reset').onclick=()=>$('resetBox').classList.remove('hidden');
+$('resetNo').onclick=()=>$('resetBox').classList.add('hidden');
+$('resetYes').onclick=()=>{st.p={};st.ms=[];st.day=null;st.resetAt=Date.now();save();syncSoon(0);$('resetBox').classList.add('hidden');home()};
+const typing=e=>{const el=e.target;return el&&(el.tagName==='TEXTAREA'||el.tagName==='INPUT'||el.isContentEditable)};
+const popOpen=()=>[...document.querySelectorAll('.pop,.dog')].some(x=>!x.classList.contains('hidden'));
+document.addEventListener('keydown',e=>{if($('study').classList.contains('hidden')||typing(e)||popOpen())return;
+  if(e.key===' '&&!$('show').classList.contains('hidden')){e.preventDefault();reveal()}
+  else if(!$('rate').classList.contains('hidden')&&['1','2','3'].includes(e.key))rate(+e.key-1)});
+
+// ---- Sync (Firebase Firestore, REST) ----
+const FB={project:'anna-mt',key:'AIzaSyDp4zv5onrzwBDlVlGsugTy6O6AhqjrpyA'};
+const FIXED='anna-maus-flieder-karteikarten-2026';
+st.code=FIXED;
+const docUrl=c=>`https://firestore.googleapis.com/v1/projects/${FB.project}/databases/(default)/documents/progress/${encodeURIComponent(c)}?key=${FB.key}`;
+const payload=()=>({p:st.p,ms:st.ms||[],day:st.day||null,resetAt:st.resetAt||0,reports:st.reports||[],exams:st.exams||[],stacks:st.stacks||null});
+const unionTs=(a,b)=>{const m=new Map();[...(a||[]),...(b||[])].forEach(x=>m.set(x.ts||x.d,x));return [...m.values()].sort((x,y)=>(x.ts||x.d)-(y.ts||y.d))};
+function merge(r){
+  if(!r)return false;let ch=false;
+  const ra=Math.max(st.resetAt||0,r.resetAt||0);
+  if(ra>(st.resetAt||0)){st.resetAt=ra;for(const k in st.p)if((st.p[k].u||0)<ra){delete st.p[k];ch=true}st.ms=[];}
+  for(const k in (r.p||{})){const a=st.p[k],b=r.p[k];if((b.u||0)<ra)continue;
+    if(!a||(b.u||0)>(a.u||0)||((b.u||0)===(a.u||0)&&b.b>a.b)){st.p[k]=b;ch=true}}
+  const rp=unionTs(st.reports,r.reports);if(rp.length!==(st.reports||[]).length){st.reports=rp;ch=true}
+  const xs=unionTs(st.exams,r.exams).slice(-20);if(xs.length!==(st.exams||[]).length){st.exams=xs;ch=true}
+  if(r.stacks&&(!st.stacks||(r.stacks.u||0)>(st.stacks.u||0))){st.stacks=r.stacks;ch=true}
+  const ms=[...new Set([...(st.ms||[]),...(r.ms||[])])];if(ms.length!==(st.ms||[]).length){st.ms=ms;ch=true}
+  if(r.day&&st.day&&r.day.d===st.day.d&&r.day.n>st.day.n){st.day.n=r.day.n;st.day.g=Math.max(st.day.g,r.day.g);ch=true}
+  else if(r.day&&(!st.day||r.day.d>st.day.d)){st.day=r.day;ch=true}
+  return ch;
+}
+let syncT=null,syncBusy=false;
+function syncState(cls,txt){$('syncDot').className='dot '+cls;$('syncTxt').textContent=txt}
+async function sync(){
+  if(!st.code||syncBusy)return;
+  if(!onGithub){syncState('err','Im alten Link gibt es keinen Sync. Bitte oben auf „In die neue App umziehen“ tippen.');return}syncBusy=true;syncState('busy','Synchronisiere …');
+  try{
+    const g=await fetch(docUrl(st.code));
+    if(g.ok){const j=await g.json();const s=j.fields&&j.fields.data&&j.fields.data.stringValue;if(s&&merge(JSON.parse(s)))save()}
+    else if(g.status!==404)throw new Error(g.status);
+    const body={fields:{data:{stringValue:JSON.stringify(payload())},updated:{integerValue:String(Date.now())}}};
+    const w=await fetch(docUrl(st.code),{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),keepalive:true});
+    if(!w.ok)throw new Error(w.status);
+    st.lastSync=Date.now();save();
+    const d=new Date(st.lastSync);syncState('ok',`Synchronisiert · zuletzt ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')} Uhr`);
+    if(!$('home').classList.contains('hidden'))home();
+  }catch(e){syncState('err',`Sync gerade nicht möglich. Du kannst offline weiterlernen, es wird später abgeglichen. Im Claude-Link funktioniert Sync nicht, nur in der GitHub-Version.`)}
+  syncBusy=false;
+}
+function syncSoon(ms=4000){if(!st.code)return;clearTimeout(syncT);syncT=setTimeout(sync,ms)}
+function syncUI(){
+  $('syncOff').classList.toggle('hidden',!!st.code);$('syncOn').classList.toggle('hidden',!st.code);
+}
+$('syncGo').onclick=()=>{
+  const c=$('syncCode').value.trim().toLowerCase();
+  const m=$('syncMsg');
+  if(!/^[a-z0-9äöüß_-]{10,60}$/.test(c)){m.textContent='Bitte mind. 10 Zeichen: Buchstaben, Zahlen, - oder _ (keine Leerzeichen).';m.classList.remove('hidden');return}
+  m.classList.add('hidden');st.code=c;save();syncUI();sync();
+};
+$('syncNow').onclick=()=>sync();
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncSoon(300);else if(syncT){clearTimeout(syncT);sync()}});
+// Übertragungs-Code
+const enc=o=>'WSK1:'+btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+const dec=s=>{s=String(s).replace(/\s+/g,'');const i=s.indexOf('WSK1:');if(i<0)throw 0;s=s.slice(i+5).replace(/[^A-Za-z0-9+/=]/g,'');return JSON.parse(decodeURIComponent(escape(atob(s))))};
+function xmsg(t){$('xferMsg').textContent=t;$('xferMsg').classList.remove('hidden')}
+$('xferCopy').onclick=async()=>{const c=enc(payload());const ta=$('xfer');ta.value=c;
+  let ok=false;try{await navigator.clipboard.writeText(c);ok=true}catch(e){}
+  if(!ok){try{ta.focus();ta.select();ta.setSelectionRange(0,c.length);ok=document.execCommand('copy')}catch(e){}}
+  xmsg(ok?'Code kopiert. Jetzt in der neuen App einfügen.':'Kopieren wurde blockiert. Bitte lange ins Feld tippen → „Alles auswählen“ → „Kopieren“.')};
+$('xferIn').onclick=()=>{try{const r=dec($('xfer').value);merge(r);save();xmsg(`Übernommen: ${Object.keys(r.p||{}).length} Karten mit Lernstand. 💜`);syncSoon(0);home()}catch(e){xmsg('Der Code ist ungültig. Bitte vollständig einfügen.')}};
+
+// Umzug: Link trägt den Lernstand, neue App übernimmt ihn beim Öffnen
+const onGithub=/github\.io$/.test(location.hostname);
+function moveLink(){if(onGithub)return;const a=$('move');a.classList.remove('hidden');a.href='https://blomska.github.io/Anna-mt/#import='+enc(payload()).slice(5)}
+if(onGithub&&location.hash.startsWith('#import=')){
+  try{const r=dec('WSK1:'+location.hash.slice(8));merge(r);save();
+    setTimeout(()=>toast(`Umzug geklappt: ${Object.keys(r.p||{}).length} Karten übernommen 💜`,3500),600)}
+  catch(e){setTimeout(()=>toast('Der Umzugs-Link war unvollständig. Bitte nochmal antippen.',3500),600)}
+  try{history.replaceState(null,'',location.pathname)}catch(e){location.hash=''}
+}
+syncUI();if(!onGithub)syncState('err','Im alten Link gibt es keinen Sync. Bitte oben auf „In die neue App umziehen“ tippen.');else{syncState('busy','Verbinde …');syncSoon(200)}
+
+// einmalige Gym-Meldung (nur beim nächsten Öffnen, bis 7.12.)
+try{if(!localStorage.getItem('wsk-gym-1')&&today()<=dnum(2026,12,7)){$('gymPop').classList.remove('hidden');localStorage.setItem('wsk-gym-1','1')}}catch(e){}
+$('gymOk').onclick=()=>$('gymPop').classList.add('hidden');
+try{if(!localStorage.getItem('wsk-news-3')&&$('gymPop').classList.contains('hidden')){lilac($('lilac3'),Math.max(.35,progress()));$('newsN').textContent=ALL.length;$('newsPop').classList.remove('hidden');localStorage.setItem('wsk-news-3','1')}}catch(e){}
+$('newsOk').onclick=()=>{$('newsPop').classList.add('hidden');kaiMsg()};
+// Morgen-Gruß von Kai: einmalig am 11.12. ab 5 Uhr
+function kaiMsg(){try{const n=new Date();if(today()===dnum(2026,12,11)&&n.getHours()>=5&&!localStorage.getItem('wsk-kai-1')&&$('newsPop').classList.contains('hidden')&&$('gymPop').classList.contains('hidden')){$('kaiPop').classList.remove('hidden');localStorage.setItem('wsk-kai-1','1')}}catch(e){}}
+kaiMsg();
+$('kaiOk').onclick=()=>$('kaiPop').classList.add('hidden');
+home();
+}
+</script>
+</body>
+</html>
