@@ -417,11 +417,13 @@ const TOPICS = [
   {id:'schmerz', name:'Schmerzarten & Referred Pain', short:'Schmerzarten'},
   {id:'wund', name:'Flaggensystem & Wundheilung', short:'Flaggen & Wundheilung'},
   {id:'einteil', name:'Einteilung der Pathologie', short:'Einteilung Patho'},
-  {id:'auto', name:'Autoimmunerkrankungen', short:'Autoimmun'}
+  {id:'auto', name:'Autoimmunerkrankungen', short:'Autoimmun'},
+  {id:'bwspatho', name:'Pathologie BWS', short:'Patho BWS'},
+  {id:'rippen', name:'Pathologie Rippen & Sternum', short:'Rippen & Sternum'}
 ];
 
 const FOLDERS=[
-  {id:'patho', name:'Pathologien Wirbelsäule', ids:['stadien','instab','lumbrad','zervbs','zervrad','myelo','hcpatho','hwspatho','vask','lwspatho']},
+  {id:'patho', name:'Pathologien Wirbelsäule & Thorax', ids:['stadien','instab','lumbrad','zervbs','zervrad','myelo','hcpatho','hwspatho','vask','bwspatho','rippen','lwspatho']},
   {id:'extr', name:'Pathologien Becken & Beine', ids:['isg','huefte','knie','fuss']},
   {id:'allg', name:'Allgemeine Pathologie', ids:['einteil','bindeg','wund','schmerz','auto']},
   {id:'grund', name:'Anatomie & Untersuchung', ids:['aufbau','hcanat','neuro','kopf']}
@@ -2393,6 +2395,271 @@ Frakturen: Einteilung nach AO; je nach Schwere konservativ oder operativ.`},
 → Red Flag, Arzt: Behandlung durch Antibiose.`},
 {t:'auto', q:`Eine Patientin mit bekannter Colitis ulcerosa hat 4 kg abgenommen und fühlt sich schlapp. Ist das eine B-Symptomatik?`, a:`Konklusion: Nicht unbedingt. Während eines Schubes haben Patienten mit Colitis ulcerosa oft Appetitlosigkeit, Übelkeit & dadurch Gewichtsverlust; sie entwickeln oft eine Anämie (→ Schlappheit). Das muss von der B-Symptomatik abgegrenzt werden.
 Nachfragen: Fällt der Gewichtsverlust mit einem Schub zusammen? Nachtschweiß, Fieber, bewegungsunabhängiger Schmerz? Im Zweifel ärztlich abklären.`},
+);
+
+// ===== Pathologie BWS =====
+W.push(
+{t:'bwspatho', q:`Segmentationsstörungen der BWS: komplett vs. inkomplett?`, a:`Ausbleibende oder nicht komplett vollzogene Segmentation des Mesenchyms der WS.
+• Komplett = Blockwirbel: monosegmental oder multisegmental (ventral: kyphotische Fixierung, oder vertikal). MT: keine Bewegung auf dem Segment + hartes Ende
+• Inkomplett: Skoliose, pathologische Kyphose & Lordose; unilateral + multisegmental → Skoliosen`},
+{t:'bwspatho', q:`Formationsstörungen der BWS: Was ist das und welche Befunde sind möglich?`, a:`Fehlanlagen der Wirbel → seitlicher Defekt eines oder mehrerer Wirbel; von kleinen Formvarianten bis zur Asomie (Ausbleiben eines Wirbels).
+Mögliche Befunde:
+• Solitäre laterale Halbwirbel → Skoliosen
+• Solitäre ventrale Halbwirbel → Kyphosen`},
+{t:'bwspatho', q:`Thorakale Spondylolyse & Spina bifida: Wie relevant sind sie?`, a:`Können in der gesamten WS vorkommen, relevant sind sie aber an der LWS!`},
+{t:'bwspatho', q:`Kongenitale Skoliose: Ursache, Einordnung, Therapie?`, a:`• Folge multipler Formations-/Segmentationsstörungen
+• Gehört zu den symptomatischen Skoliosen, also mit bekannter Ursache (nur ca. 15 % haben Ursachen)
+• Kräftigung Rumpf + Mobi
+• OP ist bei kongenitalen wahrscheinlicher als bei idiopathischen`},
+{t:'bwspatho', q:`Kapselläsion der BWS: Ursache und Symptom?`, a:`Selten.
+• Falsch durchgeführte Manipulation
+• Begleitverletzung, z. B. nach Sturz
+• Schmerz bei homonymer Ext`},
+{t:'bwspatho', q:`BWS-Frakturen: Arten, Ursachen, Behandlung?`, a:`Red Flag!
+• Kompression: Sturz aus großer Höhe
+• Rotation: Sturz Motorrad/Fahrrad
+• Distraktion: Verkehrsunfälle in Flex/Ext
+• Inadäquat: z. B. Osteoporose
+Oft einhergehend mit Sternum- oder Rippenverletzungen oder Organbeteiligung.
+Stabile Frakturen konservativ, instabile operativ.`},
+{t:'bwspatho', q:`Bandscheibenläsionen und Luxationen an der BWS?`, a:`• BS-Läsionen: isoliert sehr selten; wenn, dann in Verbindung mit Frakturen nach z. B. Verkehrsunfällen (Distraktions- & Rotationsverletzung); es besteht Luxationsgefahr
+• Luxationen: wenn, dann in Verbindung mit Frakturen nach Verkehrsunfällen; oft in Kombi mit Rippenfrakturen; Luxation bei horizontaler BS-Ruptur oder dislozierter Fraktur`},
+{t:'bwspatho', q:`Entzündliche Erkrankungen der BWS: rheumatisch vs. postinfektiös?`, a:`• Rheumatisch: Spondylarthritiden wie Bechterew, Reiter, M. Crohn, Colitis ulcerosa; Schübe & Remission; multiple Regionen; Gelenke, Muskeln, Faszien
+• Postinfektiös: postinfektiöse Osteomyelitis; persistierender Schmerz, der bei Belastung schlimmer wird; geschwollene, gerötete, warme Gelenke (an der WS schwer zu erkennen); zurückliegender Infekt/Wunden/OP; endogene & exogene Keime`},
+{t:'bwspatho', q:`Thorakale Spondylarthrose: Häufigkeit, Symptome, Untersuchung?`, a:`= Facettengelenksarthrose; oft durch Haltungsinsuffizienzen, entzündliche/posttraumatische Folgen, kongenitale Erkrankungen.
+• Thorakal seltener als lumbal & zervikal → weniger Belastung + bessere Sicherung durch die Rippen
+• I. d. R. lokale, belastungsabhängige Beschwerden
+• Untersuchung: homonyme Ext → in der klinischen Untersuchung nicht sicher abzugrenzen von der Osteochondrosis intervertebralis
+• Ansonsten „typische Arthrosebeschwerden“ + Referred Pain aus Facetten: unilateral, multisegmental (3 Segmente)`},
+{t:'bwspatho', q:`Warum ist die thorakale Osteochondrose/BS-Degeneration selten?`, a:`Die thorakale BS ist durch weniger Bewegungsreize schlechter durchblutet + hat eine geringe Höhe → selten!`},
+{t:'bwspatho', q:`Thorakale Bandscheibenpathomorphologie: Wer, Merkmale, Symptome?`, a:`• Eher ältere Patienten
+• Thorakale BS ist durch weniger Bewegungsreize schlechter durchblutet + geringe Höhe + bindet weniger Wasser
+• Ein BS-Staging wie an der LWS gibt es nicht
+• Patienten sind ggf. asymptomatisch oder haben stechende lokale Schmerzen mit Verschlimmerung bei Ext`},
+{t:'bwspatho', q:`Warum ist eine thorakale Radikulopathie selten und wie äußert sie sich, wenn sie auftritt?`, a:`Thorakal gibt es keine Nerven im lateralen Rezessus: Die Spinalnerven verlaufen direkt nach lateral/kaudal zum nächsten Foramen intervertebrale und treten noch im Foramen aus → können nicht von tiefer liegenden BS tangiert werden.
+Wenn doch: interkostale Parästhesien bzw. Taubheit & neuropathischer Schmerz im Sinne einer Interkostalneuralgie.`},
+{t:'bwspatho', q:`Welche Red Flag gibt es bei spontanen thorakalen Schmerzen?`, a:`Spontan auftretende zentrale thorakale Schmerzen → osteoporotische Fraktur!`},
+{t:'bwspatho', q:`Neoplastische Erkrankungen BWS: Warnzeichen und Knochentumore?`, a:`Red Flag:
+• Unerklärliche Schmerzen & Schwellung
+• B-Symptomatik: ungewollter Gewichtsverlust, subfebrile Temperatur, Nachtschweißigkeit
+Knochentumore: primär Tumore selten, öfter hämatogene Metastasierung.
+Organtumore in der Thoraxregion können unklare Schmerzen im Bereich BWS/Thorax zeigen.`},
+{t:'bwspatho', q:`Lungenkarzinom: Symptome und Hauptrisikofaktor?`, a:`• In frühen Stadien oft unspezifisch
+• Später: chronischer Husten, rezidivierende Erkältungen, Hämoptysen, Atemnot, Trommelschlägelfinger/Uhrglasfinger
+• Hauptrisikofaktor: Rauchen!`},
+{t:'bwspatho', q:`Pancoast-Tumor: Was ist das und welche Symptome?`, a:`Lungenspitzentumor! = peripheres Bronchialkarzinom im Bereich der Lungenapex.
+• Schmerzen im Bereich der Rippen und in der Schulter- & Oberarmregion
+• Unklare Parästhesien oder Dysästhesien im Unterarm!
+• Obere Einflussstauung
+• Horner-Syndrom: Miosis (Engstellung Pupille), Ptosis (herabhängendes Augenlid), Enophthalmus (Einsinken des Augapfels in die Orbitahöhle) → immer Red Flag!
+• Gefahr: Durchbrechen der Pleura mit Infiltration des Plexus brachialis, der WS oder Rippen`},
+{t:'bwspatho', q:`Wann entsteht beim Pancoast-Tumor ein Horner-Syndrom und worauf musst du achten?`, a:`Nur bei infiltrativem Wachstum mit Affektion des Ganglion stellatum (Nervenknoten des sympathischen Nervensystems).
+CAVE: Ohne Horner-Syndrom entsprechen die Symptome einem TOCS!`},
+{t:'bwspatho', q:`Pankreas- und Magenkarzinom: Früh- und Spätsymptome?`, a:`Pankreas:
+• Frühphase oft aspezifisch/unspezifisch: Oberbauchschmerz, Appetitmangel oder Gewichtsabnahme, Rückenschmerzen
+• Spätphase: Ikterus, Schmerzen durch nervale Tumorinfiltration
+• Wird oft zu spät erkannt → hohe Todesrate
+Magen:
+• Frühphase oft aspezifisch/unspezifisch
+• Später: anhaltende Bauchschmerzen, Appetitverlust, Gewichtsabnahme`},
+{t:'bwspatho', q:`Tumore des Herzens: Was musst du wissen?`, a:`• Primärtumore selten, maligne enden fast immer tödlich
+• Symptome: B-Symptomatik, Husten, Herzgeräusche, Brustenge, Brustschmerz, Atemnot`},
+{t:'bwspatho', q:`Funktionsstörungen der BWS: Besonderheiten, Restriktion und Blockierung?`, a:`• Ausrichtung der Facettengelenke von dorsal/kaudal nach ventral/kranial, variiert durch individuelle Ausprägung von Kyphosen
+• Geringere Bewegungsamplitude aufgrund von Rippen & Sternum als in der LWS
+• Restriktion: festeres 3-D-Ende in Flex/Ext im Seitenvergleich + geringes Nachfedern → Behandlung 3D-Mobi
+• Blockierung: festeres 3-D-Ende + kein Nachfedern → Behandlung Manipulation
+Entstehen durch Immobilisation, Folge von Traumata, postinfektiös, degenerativ.
+Die Inter-Rater-Reliabilität der segmentalen Untersuchung ist schlecht.`},
+{t:'bwspatho', q:`Warum darf man an der BWS bei Älteren nur in Flexion manipulieren?`, a:`CAVE: Bei Ext/Rot kommt die A. von Adamkiewicz (Blutversorgung des thorakalen Myelons) auf Zug → Manipulation (bei Älteren) nur in Flex! (Gap in BL)`},
+{t:'bwspatho', q:`Idiopathische Skoliose: Häufigkeit, Prognose, Befund, OP-Indikation?`, a:`• Ca. 85–90 % sind idiopathisch
+• Je früher der Krankheitsbeginn, desto schlechter die Prognose
+• I. d. R. asymptomatisch & Zufallsbefund zw. 10 & 12 LJ
+• Rotationsstellung in Richtung der Konkavität, Rippenbuckel, Schulterhochstand auf der konvexen Seite
+• Starke Ausprägung: mögliche kardiopulmonale oder abdominale Störung
+• OP bei Abweichung lumbal > 35° & thorakal > 50°`},
+{t:'bwspatho', q:`M. Scheuermann: Ursache, Klinik, Pathomechanismus?`, a:`• Häufigste WS-Erkrankung bei Jugendlichen; i. d. R. multifaktoriell vererbte Disposition + begünstigt durch Haltungsinsuffizienzen/sportliche Überlastung
+• Zumeist ohne Klinik; Jungs > Mädchen
+• Belastungsabhängige lokale Schmerzen + Myalgie; lumbale & zervikale Überlastungssyndrome
+• Vermehrte BWS-Kyphose!
+• Wachstumsstörung der ventralen hyalinen Deckplatten an einem oder mehreren WK, i. d. R. thorakal/thorakolumbal
+• Im Verlauf: Höhenabnahme + Eindringen von BS-Material in die Spongiosa der WK → wird nach & nach von sklerotischem Saum umgeben = Schmorl'sche Knötchen
+• Durch den Verlust von BS-Material: mehr Kyphose
+• Heilt i. d. R. bis zum 18. LJ aus`},
+{t:'bwspatho', q:`M. Forestier vs. M. Bechterew: Wie unterscheiden sie sich?`, a:`M. Forestier = diffuse idiopathische Skeletthyperostose → Versteifung der WS durch Spangenbildung, insb. BWS.
+• Idiopathisch, dickere Leute eher, > 60 Jahre, Risikofaktor Diabetes
+• Unspezifische Schmerzen, Steifigkeit, Kyphose, Tendinosen Kalkaneus & Becken
+Im Vergleich Bechterew:
+• Schübe & Remissionen
+• Organbeteiligung & Auge beteiligt
+• Leitsymptomatik: morgendlicher, tiefsitzender Rückenschmerz`},
+{t:'bwspatho', q:`Thorakale Hernien: Wo und welche Symptome?`, a:`Thorakal: epigastrische Hernien (i. d. R. Linea alba).
+Oberbauchschmerz bei Niesen, Husten, Pressen.`},
+{t:'bwspatho', q:`Thorakales Aortenaneurysma (TAA): Risikofaktoren und Symptome?`, a:`• Risikofaktoren: Bluthochdruck, Adipositas, Bewegungsmangel, Rauchen & Alkohol; überwiegend > 65 J.
+• Frühphase oft asymptomatisch
+• Später: Brustschmerz, Schmerz zw. Scapulae, Husten & Heiserkeit, Atemnot
+• Dissektion: plötzlich starke Brustschmerzen
+• Arterieller Verschluss: 6 P's`},
+{t:'bwspatho', q:`Bauchaortenaneurysma (AAA): Risikofaktoren und Symptome?`, a:`• Risikofaktoren: Übergewicht, Rauchen, RR, > 65 J.
+• 4× häufiger als thorakal
+• Frühphase: oft asymptomatisch
+• Später: thorakolumbale Schmerzen, Schmerzen in den Oberschenkeln
+• Dissektion: starke, stechende thorakolumbale Schmerzen → lebensbedrohlich
+• Arterieller Verschluss: 6 P's
+DD: degenerative Retrolisthese mit Druck auf beide Duralärmel S1!`},
+{t:'bwspatho', q:`Was sind die 6 P's beim arteriellen Verschluss?`, a:`• Pain (Schmerz)
+• Pulselessness (Pulslosigkeit)
+• Paleness (Blässe)
+• Prostration (Erschöpfung)
+• Paresthesia (sensible Störung/Ausfall)
+• Paralysis (motorische Störung/Ausfall)`},
+);
+
+// ===== Pathologie Rippen & Sternum =====
+W.push(
+{t:'rippen', q:`Wie artikulieren die Rippen mit der Wirbelsäule (Kostovertebral- und Kostotransversalgelenke)?`, a:`12 Rippenpaare.
+• 1., 11., 12. Rippe: Kontakt mit dem gleichnamigen Brustwirbel
+• 2.–10. Rippe: artikulieren mit der Fovea costalis inf. des obenliegenden Wirbels, der Fovea costalis sup. des gleichnamigen Wirbels & der dazwischenliegenden BS → daraus gehen die Art. capitis costae (Kostovertebralgelenke) hervor
+• Alle Rippen artikulieren zusätzlich mit dem homolateralen Proc. transversus des gleichnamigen Wirbels → Art. costotransversaria
+• Die kostotransversale Gelenkausrichtung verändert sich zw. Rippen 6 & 7 von kranial nach kaudal!`},
+{t:'rippen', q:`Wie verlaufen die Rippen und wie sind sie mit dem Sternum verbunden?`, a:`• Die 1. Rippe verläuft unmittelbar vom Proc. transversus nach ventral, die weiteren zunehmend nach lateral/kaudal
+• 1.–7. Rippe: eigener Gelenkknorpel zum Sternum (Costae verae)
+• Knorpel der 8.–10. Rippe verbinden sich & gehen gemeinsam zum Sternum (Costae spuriae)
+• 11. & 12. Rippe: keine Verbindung zum Sternum
+• In der LWS: rudimentäre Procc. costales`},
+{t:'rippen', q:`Wie ist das Sternum aufgebaut?`, a:`• Manubrium mit jeweils einer Gelenkfläche re & li zur Clavicula + zur ersten Rippe
+• Zw. Manubrium & Corpus: Gelenkfläche zur 2. Rippe
+• Kaudal: Proc. xiphoideus`},
+{t:'rippen', q:`Trichterbrust: Ursache, Begleiterscheinungen, Symptome, MT?`, a:`Einziehung des Sternums mit individueller Ausprägung; im Säuglingsalter nur flach, später symmetrisch oder asymmetrisch.
+• Ursache: Veränderung der Knorpelverbindung zum Sternum und Einziehung des Proc. xiphoideus (verwächst dann mit dem Diaphragma)
+• Oft kombiniert mit BWS-Kyphose
+• Kann mit Herz-/Lungenproblemen einhergehen (Herzschlag reduziert & Verlust Leistungsfähigkeit)
+• Symptome: reduzierte Ausdauer, Kurzatmigkeit, Engegefühl, Schwindel, thorakale Schmerzen, Palpitationen
+• MT: Wir können nur BWS & Rippen mobilisieren, um Funktionsstörungen zu lindern + der Lunge zu helfen`},
+{t:'rippen', q:`Kielbrust und Harrenstein-Deformität: Was ist das?`, a:`Kielbrust:
+• Vorwölben des Sternums & der kostosternalen Übergänge
+• Entwickelt sich während des Wachstums progredient, durch starkes Wachstum der ventralen Rippenabschnitte
+• Symptome: Vorwölbung Sternum/kostosternale Übergänge = ventrale Konvexität, Einziehung der Rippen an den Thoraxseiten, BWS-Kyphose
+Harrenstein-Deformität: asymmetrische Kielbrust.`},
+{t:'rippen', q:`Gabelrippe, Rippenfusion und Brustbeinspalte?`, a:`• Gabelrippe: ventrale Spaltung einer oder mehrerer Rippen; bleibt i. d. R. stumm → möglich ist ein TOCS oder Schmerz, aber selten
+• Rippenfusion: Verwachsungen zweier oder mehrerer Rippen; oft in Kombi mit Klippel-Feil oder Blockwirbeln; können Ursache einer Skoliose sein
+• Brustbeinspalte: von klinisch nicht relevantem, angedeutetem Spalt bis zur totalen Körperspalte mit Beteiligung der Organe; je nach Ausmaß kann eine OP lebensnotwendig sein; sicht- & tastbare sternale Spaltbildung; Einteilung in obere, untere, totale Spaltung`},
+{t:'rippen', q:`Kapsel-/Bandläsionen und Rippenprellung: Ursache, Symptome, Behandlung?`, a:`Kapsel-/Bandläsionen:
+• Isoliert so gut wie nie; wenn, dann durch falsch ausgeführte Manipulationen (auch dann eher Frakturen)
+• Eher als Begleitverletzung nach Sturz, Schlag, Unfall; dumpfe, diffuse lokale Schmerzen
+Rippenprellung:
+• Durch direkte, stumpfe Gewalteinwirkung (i. d. R. Schläge, Tritte, Verkehrsunfälle)
+• Symptome: atemabhängige Schmerzen, bewegungsabhängige Schmerzen, Druckdolenz, Hämatome
+• Behandlung: AT, Detonisierung, ab Proliferationsphase Rippenmobi`},
+{t:'rippen', q:`Rippenfrakturen: Ursache, Häufigkeit, Lokalisation?`, a:`• Traumatisch oder pathologisch (Osteoporose oder Neoplasie)
+• Häufigste Verletzung im Bereich des Thorax
+• I. d. R. Verkehrsunfälle; ansonsten Reanimationen, Schläge
+• 4.–9. Rippe am häufigsten
+• Lokalisation: parasternal, ventral, dorsal, lateral (ventral beeinträchtigt die Atmung)
+• Durch direkte, stumpfe Gewalteinwirkung
+• 1. & 2. Rippe nach großer Krafteinwirkung → Beteiligung umliegender Gefäße + Plexus brachialis möglich
+• Axilläre & posteriore Frakturen bei Kindern: V. a. Misshandlung!`},
+{t:'rippen', q:`Warum haben Kinder häufiger Organverletzungen ohne Rippenfraktur? Welche Begleitverletzungen gibt es?`, a:`Kinder haben elastischere Rippen → häufiger posttraumatische Organverletzungen ohne Rippenfrakturen.
+Häufige Begleitverletzungen bei Rippenfrakturen: Pneumothorax, Hämatothorax, Myokardverletzungen, Rupturen thorakale Aorta, Niere, Milz.`},
+{t:'rippen', q:`Rippenfrakturen: Symptome und Klassifikation?`, a:`Symptome: atemabhängige Schmerzen, bewegungsabhängige Schmerzen, Druckdolenz, Hämatome, Prellmarken.
+Klassifikation:
+• Solitär: einzelne Rippe im knöchernen oder knorpeligen Bereich
+• Rippenserienfraktur: ≥ 3 übereinanderliegende Rippen
+• Instabiler Thorax: Rippenserienfraktur in zwei oder mehr Fragmente
+Die Frakturheilung ist durch die permanente Atmung verzögert.`},
+{t:'rippen', q:`Sternumfrakturen: Ursache, Begleitverletzungen, Symptome, Klassifikation?`, a:`• I. d. R. Autounfälle (Aufprall aufs Lenkrad), seltener stumpfes Trauma oder Osteoporose
+• Oft in Kombi mit Rippenfrakturen
+• Querfrakturen z. B. bei American Football; Abrissfraktur Proc. xiphoideus nach Flexionstrauma
+• Kinder: durch Misshandlung
+• Begleitverletzungen: BWS, Rippen, Clavicula, Lunge, Herz (am häufigsten zum Ende der Diastole, Herz ist gefüllt), Zwerchfell, Kopf
+• Symptome: atemabhängige Schmerzen, lokales Hämatom, Schwellung, Krepitationen
+• Klassifikation: isoliert = ohne Begleitverletzung; manubriosternale Luxation = Corpus nach ventral oder dorsal (selten)`},
+{t:'rippen', q:`Hämatopneumothorax: offen vs. geschlossen, Symptome?`, a:`• Offen: durch spitze Verletzungen der Thoraxwand, z. B. Schüsse, Stiche, Splitter → Verletzung von Pleura visceralis, Lungenparenchym & Thoraxwand; Kontakt zur Außenwelt → OP-Indikation
+• Geschlossen: stumpfes Thoraxtrauma, z. B. Verkehrsunfall, Stürze → Verletzung von Pleura visceralis & Lungenparenchym; äußerlich intakt, z. B. durch Rippenfraktur
+Symptome: lokaler Druckschmerz & Kompressionsschmerz, Tachypnoe, abgeschwächtes Atemgeräusch, Zyanose, Petechien, Hautemphysem am Thorax.`},
+{t:'rippen', q:`Contusio cordis und Myokardtamponade: Was ist das?`, a:`Begleitverletzungen nach Thoraxtrauma:
+• Contusio cordis: Prellung Myokard
+• Myokardtamponade: Ruptur des Myokards (komplett oder inkomplett) mit Einblutung ins Myokard & Kompression der V. cava; abgeschwächte Herztöne, paradoxer Puls, Stauung Halsvene
+Bei Ventrikelbeteiligung: kaum Überlebenschance.`},
+{t:'rippen', q:`Zwerchfellruptur: Ursache, Seite, Symptome?`, a:`• Durch massive Steigung des intraabdominellen Drucks → Hochrasanztrauma des Beckens oder des Thorax
+• Immer einhergehend mit SHT, Thoraxtrauma, Organbeteiligung, Beckenfrakturen
+• 90 % linksseitig = schlechter Schutz durch Bauchorgane
+• Symptome: abgeschwächte Atmung, ggf. Atemgeräusche der Axilla, Oberbauchschmerz, unspezifische Schmerzen`},
+{t:'rippen', q:`Traumatische Milzruptur: Ursache und Symptome?`, a:`• Durch stumpfes abdominelles Trauma (indirekte oder direkte Gewalteinwirkung), Perforation der Rippen, intraoperative Rupturen
+• Symptome: abdominelle Schmerzen im linken unteren Quadranten, ggf. Ausstrahlung in die linke Schulter (Kehr-Zeichen), Druckschmerz Milzpunkt`},
+{t:'rippen', q:`Thoraxtrauma: Was ist am häufigsten und welche Gefahr besteht?`, a:`Am häufigsten Rippenfrakturen, seltener Sternumfraktur.
+Gefahr: Begleitverletzung Lunge, Herz, Milz, Zwerchfell.
+Thorakotomie: Die OP selbst ist ein traumatisches Ereignis für Thorax/Rippen/Sternum.`},
+{t:'rippen', q:`Kostovertebral-/Kostotransversalarthrosen: Relevanz und Symptome?`, a:`Möglich, aber ohne Relevanz.
+Typische Arthrosezeichen + Referred Pain im Verlauf der Rippen nach lateral/ventral + ggf. Interkostalneuralgie durch Osteophyten.`},
+{t:'rippen', q:`Was ist bei Inspiration an Rippen, Sternum und Zwerchfell beteiligt?`, a:`Grundlage für physiologische Atmung, insb. Einatmung: Die Lunge entfaltet sich; es ist kostovertebrale Traktion & kostotransversale Traktion & Translation nötig + Rippenhebung. Ventral ermöglichen die flexiblen sternokostalen Rippenknorpel die Rippenhebung.
+• Rippenknorpel = Flexibilität
+• Obere Rippen = Vergrößerung sagittaler Durchmesser
+• Untere Rippen = Vergrößerung transversaler Durchmesser
+• Zwerchfell senkt sich → Vergrößerung vertikaler Durchmesser
+• Bauchmuskeln fixieren indirekt das Diaphragma → Diaphragma kontrahiert weiter → untere Rippen heben an`},
+{t:'rippen', q:`Was ist die Kompromissachse der Rippen und wie ändert sie sich?`, a:`Bei Inspiration heben sich die Rippen um eine Kompromissachse, die aus kostotransversaler & kostovertebraler Gelenkposition resultiert.
+Sie ändert sich von kranial nach kaudal: kranial läuft sie frontal (→ wie Sternum nach vorne/hinten = sagittal), kaudal eher sagittal (→ nach oben/außen = Anheben untere Rippen, vergrößerter transversaler Thoraxdurchmesser).`},
+{t:'rippen', q:`Was passiert in der letzten Phase der Inspiration und bei insuffizienten Bauchmuskeln?`, a:`• Letzte Phase: Bauchmuskeln begrenzen die Organe, das Diaphragma läuft auf Höhe BWK 9 fest & wird zum Punctum fixum, da die Bauchorgane nicht weiter nach unten gedrückt werden können → das fixierte Diaphragma hebt die unteren Rippen an → Thoraxdurchmesser wird noch größer
+• Insuffiziente Bauchmuskeln: Bauchorgane weichen ab, Diaphragma sinkt weiter, Rippen heben nicht an → Lunge wird schlechter belüftet`},
+{t:'rippen', q:`Welche Muskeln sind an Inspiration und Expiration beteiligt?`, a:`• Inspiration: Mm. intercostales externi + interni, Diaphragma & Bauchmuskeln; AHM (Sternocleido & Scaleni)
+• Expiration: Mm. intercostales interni & Bauchmuskeln`},
+{t:'rippen', q:`Nenne die Lungenvolumina mit Werten (Atemzugvolumen bis Residualvolumen).`, a:`• Atemzugvolumen: Luftmenge während normaler Inspiration + Expiration ≈ 0,5 L
+• Inspiratorisches Reservevolumen: nach normaler Inspiration zusätzlich einatembar ≈ 1,5 L
+• Inspirationskapazität: Atemzugvolumen + insp. Reservevolumen ≈ 2 L
+• Exspiratorisches Reservevolumen: nach normaler Expiration zusätzlich ausatembar ≈ 1,5 L
+• Residualvolumen: bleibt nach max. Expiration immer in der Lunge ≈ 0,5 L`},
+{t:'rippen', q:`Vitalkapazität, funktionelle Residualkapazität, totale Lungenkapazität und Atemminutenvolumen?`, a:`• Vitalkapazität: Atemzugvolumen + insp. & exsp. Reservevolumen = max. Luftmenge, die an Inspi & Expi beteiligt sein kann ≈ 3,5 L
+• Funktionelle Residualkapazität: Luftmenge, die bei normaler Atmung in der Lunge verbleibt = Residualvolumen + exsp. Reservevolumen ≈ 2 L
+• Totale Lungenkapazität: Vitalkapazität + Residualvolumen ≈ 4 L
+• Respiratorisches Minutenvolumen: Produkt aus Atemfrequenz & Atemzugvolumen; AF ↑ = Atemzugvolumen ↑ → weiterer Anstieg AF = Atemzugvolumen ↓
+Für max. Inspiration & max. Expiration unter Nutzung der Reservevolumina ist eine physiologische Rippenmobi erforderlich.`},
+{t:'rippen', q:`Rippen: Restriktion vs. Blockierung, Entstehung und Behandlung?`, a:`• Restriktion: festeres 3-D-Ende in Flex/Ext im Seitenvergleich + geringes Nachfedern; durch Immobilisation, Folge von Traumata, postinfektiös, degenerativ → 3D-Mobi
+• Blockierung: festeres 3-D-Ende + kein Nachfedern; durch abrupte Bewegungen, i. d. R. nach explosiven Armbewegungen in Elevation oder Folge von Stürzen → Manipulation`},
+{t:'rippen', q:`Facettengelenk- vs. Rippenblockierung: Woran erkennst du sie und wie manipulierst du?`, a:`• Facettengelenke blockieren i. d. R. in Flex-Stellung (haltungsbedingt) → der BWK hält die Rippen (re & li) in Expirationsstellung → im Befund gehen die Rippen nicht in Inspiration mit → Manipulation Facettengelenk!
+• Rippen blockieren i. d. R. in Inspirationsstellung nach Elevation Arm + Ext BWS → die Rippe geht nicht in Expiration mit, aber die kontralaterale Rippe kann sich bewegen → Manipulation in Expiration (z. B. Mitnehmer im Sitz)!`},
+{t:'rippen', q:`Interkostalneuralgie: Ursachen, Symptome, Provokation?`, a:`= thorakale Radikulopathie.
+• Multifaktorielle Ursache: BS, Osteochondrosen, Arthrosen, Frakturen, Neoplasien …
+• Bewegungsabhängiger neuropathischer Schmerz im Rippenverlauf, ggf. mit Parästhesien im Rippenverlauf
+• Provokation durch forcierte Atmung, Husten`},
+{t:'rippen', q:`Tietze-Syndrom und Fassthorax: Was ist das?`, a:`• Tietze-Syndrom: idiopathisch oder Überlastungssyndrom (sternosymphysiale Haltung) oder posttraumatisch; lokale chondrosternale Schmerzen, lokale Schwellung; Chondropathie des Rippenknorpels → 90 % mehrere Knorpel betroffen
+• Fassthorax: durch Degeneration in der BWS oder Lungenemphysem (weiterschicken zum Arzt); Thorax ist in Inspirationsstellung fixiert, „kurz & breit“`},
+);
+
+F.push(
+// --- BWS ---
+{t:'bwspatho', q:`Eine 74-jährige Patientin bekam beim Anheben eines Wäschekorbs plötzlich starke Schmerzen mittig in der Brustwirbelsäule. Kein Sturz. Sie ist seit 20 Jahren in der Menopause.`, a:`Konklusion: Red Flag: spontan auftretende zentrale thorakale Schmerzen → Verdacht auf osteoporotische Fraktur (inadäquates Trauma bei Frau nach der Menopause).
+→ Sofort ärztliche Abklärung (Röntgen), keine MT.`},
+{t:'bwspatho', q:`Ein 58-jähriger Raucher hat seit Wochen Schmerzen an den oberen Rippen und in der Schulter, Kribbeln im Unterarm. Seine Frau bemerkt, dass ein Augenlid hängt und die Pupille kleiner wirkt.`, a:`Konklusion: Verdacht auf Pancoast-Tumor (Lungenspitzentumor): Schmerzen Rippen/Schulter/Oberarm, unklare Parästhesien im Unterarm + Horner-Syndrom (Miosis, Ptosis, ggf. Enophthalmus) durch Infiltration des Ganglion stellatum. Hauptrisikofaktor Rauchen.
+→ Immer Red Flag, sofort zum Arzt.
+CAVE: Ohne Horner-Syndrom würden die Symptome einem TOCS entsprechen.`},
+{t:'bwspatho', q:`Ein 15-jähriger Junge hat eine auffällig runde BWS und belastungsabhängige lokale Rückenschmerzen nach dem Sport. Im Röntgen sieht man an mehreren Wirbelkörpern Einbrüche der Deckplatten mit kleinen, sklerotisch umrandeten Knötchen.`, a:`Konklusion: M. Scheuermann: häufigste WS-Erkrankung bei Jugendlichen (Jungs > Mädchen), Wachstumsstörung der ventralen hyalinen Deckplatten; Eindringen von BS-Material in die Spongiosa → Schmorl'sche Knötchen; vermehrte BWS-Kyphose.
+Heilt i. d. R. bis zum 18. LJ aus. Begünstigt durch Haltungsinsuffizienzen/sportliche Überlastung → Belastung anpassen.`},
+{t:'bwspatho', q:`Eine 11-jährige Schülerin fällt beim Schulsport mit einem Schulterhochstand rechts auf. In der Vorbeuge zeigt sich rechts ein Rippenbuckel. Schmerzen hat sie keine.`, a:`Konklusion: Verdacht auf idiopathische Skoliose (85–90 % idiopathisch; i. d. R. asymptomatisch & Zufallsbefund zw. 10 & 12 LJ). Rippenbuckel & Schulterhochstand auf der konvexen Seite, Rotation in Richtung der Konkavität.
+Je früher der Beginn, desto schlechter die Prognose → ärztliche Abklärung (Röntgen, Cobb-Winkel). OP bei Abweichung lumbal > 35°, thorakal > 50°.`},
+{t:'bwspatho', q:`Ein 67-jähriger Patient, übergewichtig und Raucher, hat seit einiger Zeit Schmerzen im unteren Rücken und in beiden Oberschenkeln. Heute kam plötzlich ein starker, stechender Schmerz thorakolumbal dazu.`, a:`Konklusion: Verdacht auf Bauchaortenaneurysma (AAA) mit Dissektion: Risikofaktoren Übergewicht, Rauchen, > 65 J.; später thorakolumbale Schmerzen und Schmerzen in den Oberschenkeln; Dissektion = starke, stechende thorakolumbale Schmerzen → lebensbedrohlich!
+→ Notarzt. Auf die 6 P's achten (Pain, Pulselessness, Paleness, Prostration, Paresthesia, Paralysis).
+DD: degenerative Retrolisthese mit Druck auf beide Duralärmel S1.`},
+{t:'bwspatho', q:`Ein 70-jähriger Patient hat eine Blockierung der mittleren BWS. Die Kollegin will in Extension und Rotation manipulieren. Was sagst du?`, a:`Konklusion: CAVE: Bei Ext/Rot kommt die A. von Adamkiewicz (Blutversorgung des thorakalen Myelons) auf Zug → bei Älteren nur in Flex manipulieren (Gap in BL)!
+Blockierung: festeres 3-D-Ende in Flex/Ext im Seitenvergleich + kein Nachfedern → Manipulation. Die Inter-Rater-Reliabilität der segmentalen Untersuchung ist schlecht.`},
+{t:'bwspatho', q:`Ein 64-jähriger Patient mit Diabetes hat eine zunehmend steife BWS, unspezifische Schmerzen und Schmerzen an der Ferse. Morgensteifigkeit, Schübe oder Augenentzündungen hat er nie gehabt.`, a:`Konklusion: Verdacht auf M. Forestier (diffuse idiopathische Skeletthyperostose): Versteifung der WS durch Spangenbildung insb. BWS; > 60 J., Risikofaktor Diabetes; Tendinosen Kalkaneus & Becken.
+Abgrenzung Bechterew: Schübe & Remissionen, Organ- & Augenbeteiligung, morgendlicher tiefsitzender Rückenschmerz, eher jüngere Patienten.`},
+// --- Rippen ---
+{t:'rippen', q:`Ein Handballspieler bekam im Spiel einen Ellenbogen gegen die seitlichen Rippen. Er hat Schmerzen beim tiefen Einatmen und bei Bewegung, die Stelle ist druckdolent und es gibt ein Hämatom.`, a:`Konklusion: Rippenprellung oder Rippenfraktur (beides: atem- & bewegungsabhängige Schmerzen, Druckdolenz, Hämatome; bei Fraktur oft Prellmarken). Direkte, stumpfe Gewalteinwirkung. 4.–9. Rippe am häufigsten.
+→ Fraktur ausschließen (Röntgen); auf Begleitverletzungen achten (Pneumothorax: Tachypnoe, abgeschwächtes Atemgeräusch).
+Bei Prellung: AT, Detonisierung, ab Proliferationsphase Rippenmobi.`},
+{t:'rippen', q:`Nach einem Autounfall hat ein Patient einen Druckschmerz am Sternum, ein Hämatom und atemabhängige Schmerzen. Er war beim Aufprall gegen das Lenkrad gestoßen.`, a:`Konklusion: Verdacht auf Sternumfraktur (i. d. R. Autounfälle, Aufprall aufs Lenkrad), oft kombiniert mit Rippenfrakturen.
+Begleitverletzungen beachten: BWS, Rippen, Clavicula, Lunge, Herz (Contusio cordis, Myokardtamponade: abgeschwächte Herztöne, paradoxer Puls, Halsvenenstauung), Zwerchfell, Kopf.
+→ Red Flag, ärztliche Abklärung.`},
+{t:'rippen', q:`Ein 2-jähriges Kind wird mit Schmerzen am Brustkorb vorgestellt. Im Röntgen zeigen sich mehrere hintere Rippenfrakturen. Die Eltern sagen, es sei vom Sofa gefallen.`, a:`Konklusion: Axilläre & posteriore Rippenfrakturen bei Kindern → V. a. Misshandlung! Kinder haben elastische Rippen, ein Sturz vom Sofa erklärt hintere Rippenfrakturen nicht.
+→ Ärztlich abklären lassen bzw. Kinderschutz einschalten.`},
+{t:'rippen', q:`Nach einem Fahrradsturz auf die Seite hat ein Patient Schmerzen im linken Oberbauch, die in die linke Schulter ausstrahlen. Am linken Rippenbogen ist er druckdolent.`, a:`Konklusion: Verdacht auf traumatische Milzruptur (stumpfes abdominelles Trauma; abdominelle Schmerzen links, Ausstrahlung in die linke Schulter = Kehr-Zeichen, Druckschmerz Milzpunkt). Ggf. begleitend Rippenfraktur.
+→ Notfall, sofort ärztlich abklären.`},
+{t:'rippen', q:`Ein Tennisspieler hat nach einem explosiven Aufschlag einen stechenden Schmerz rechts an einer Rippe. Bei tiefer Ausatmung geht die Rippe nicht mit, die Gegenseite schon.`, a:`Konklusion: Rippenblockierung in Inspirationsstellung (nach explosiver Armbewegung in Elevation + Ext BWS): die Rippe geht nicht in Expiration mit, die kontralaterale Rippe bewegt sich.
+Behandlung: Manipulation in Expiration (z. B. Mitnehmer im Sitz).
+Abgrenzung: Facettenblockierung (meist in Flex) → BWK hält die Rippen beidseits in Expirationsstellung, sie gehen nicht in Inspiration mit → Manipulation Facettengelenk.`},
+{t:'rippen', q:`Eine 35-jährige Patientin hat seit Wochen Schmerzen und eine Schwellung am Übergang mehrerer Rippenknorpel zum Brustbein. Kein Trauma, Herz und Lunge sind ärztlich abgeklärt.`, a:`Konklusion: Tietze-Syndrom: lokale chondrosternale Schmerzen + lokale Schwellung; Chondropathie des Rippenknorpels (90 % mehrere Knorpel betroffen); idiopathisch, Überlastung (sternosymphysiale Haltung) oder posttraumatisch.`},
+{t:'rippen', q:`Ein Patient hat einschießende, brennende Schmerzen gürtelförmig entlang einer Rippe. Husten und tiefes Atmen verstärken sie, entlang der Rippe kribbelt es.`, a:`Konklusion: Interkostalneuralgie (= thorakale Radikulopathie): bewegungsabhängiger neuropathischer Schmerz im Rippenverlauf, ggf. Parästhesien; Provokation durch forcierte Atmung, Husten. Multifaktorielle Ursache: BS, Osteochondrosen, Arthrosen, Frakturen, Neoplasien.
+Weil thorakal kein Nerv im lateralen Rezessus liegt, sind thorakale Radikulopathien selten → Ursache ärztlich abklären, auch Neoplasien bedenken.`},
 );
 
 const SK={"stadien": "<svg viewBox=\"0 0 520 140\" role=\"img\" aria-label=\"Skizze der fünf Stadien der Bandscheiben-Pathomorphologie\"><ellipse cx=\"55\" cy=\"52\" rx=\"42\" ry=\"25\" fill=\"var(--lil3)\" stroke=\"var(--lil2)\" stroke-width=\"2\"/><ellipse cx=\"55\" cy=\"48\" rx=\"14\" ry=\"10\" fill=\"var(--acc)\"/><text x=\"55\" y=\"128\" font-size=\"12\" text-anchor=\"middle\" fill=\"var(--ink)\" font-weight=\"500\" font-family=\"Inter,sans-serif\">Bulging Disc</text><ellipse cx=\"157\" cy=\"52\" rx=\"38\" ry=\"28\" fill=\"var(--lil3)\" stroke=\"var(--lil2)\" stroke-width=\"2\"/><ellipse cx=\"157\" cy=\"48\" rx=\"14\" ry=\"10\" fill=\"var(--acc)\"/><path d=\"M153 55 L154 70 L160 70 L161 55Z\" fill=\"var(--acc)\"/><text x=\"157\" y=\"128\" font-size=\"12\" text-anchor=\"middle\" fill=\"var(--ink)\" font-weight=\"500\" font-family=\"Inter,sans-serif\">kl. Protrusion</text><ellipse cx=\"259\" cy=\"80\" rx=\"13\" ry=\"7\" fill=\"var(--lil3)\" stroke=\"var(--lil2)\" stroke-width=\"2\"/><ellipse cx=\"259\" cy=\"52\" rx=\"38\" ry=\"28\" fill=\"var(--lil3)\" stroke=\"var(--lil2)\" stroke-width=\"2\"/><ellipse cx=\"259\" cy=\"80\" rx=\"11\" ry=\"5\" fill=\"var(--lil3)\"/><ellipse cx=\"259\" cy=\"48\" rx=\"14\" ry=\"10\" fill=\"var(--acc)\"/><path d=\"M255 55 L256 83 L262 83 L263 55Z\" fill=\"var(--acc)\"/><text x=\"259\" y=\"128\" font-size=\"12\" text-anchor=\"middle\" fill=\"var(--ink)\" font-weight=\"500\" font-family=\"Inter,sans-serif\">gr. Protrusion</text><ellipse cx=\"361\" cy=\"52\" rx=\"38\" ry=\"28\" fill=\"var(--lil3)\" stroke=\"var(--lil2)\" stroke-width=\"2\"/><ellipse cx=\"361\" cy=\"48\" rx=\"14\" ry=\"10\" fill=\"var(--acc)\"/><path d=\"M357 55 L358 82 L364 82 L365 55Z\" fill=\"var(--acc)\"/><ellipse cx=\"361\" cy=\"89\" rx=\"10\" ry=\"7\" fill=\"var(--acc)\"/><text x=\"361\" y=\"128\" font-size=\"12\" text-anchor=\"middle\" fill=\"var(--ink)\" font-weight=\"500\" font-family=\"Inter,sans-serif\">Prolaps</text><ellipse cx=\"463\" cy=\"52\" rx=\"38\" ry=\"28\" fill=\"var(--lil3)\" stroke=\"var(--lil2)\" stroke-width=\"2\"/><ellipse cx=\"463\" cy=\"48\" rx=\"14\" ry=\"10\" fill=\"var(--acc)\"/><path d=\"M459 55 L460 74 L466 74 L467 55Z\" fill=\"var(--acc)\"/><ellipse cx=\"471\" cy=\"102\" rx=\"9\" ry=\"6\" fill=\"var(--acc)\"/><text x=\"463\" y=\"128\" font-size=\"12\" text-anchor=\"middle\" fill=\"var(--ink)\" font-weight=\"500\" font-family=\"Inter,sans-serif\">Sequester</text><text x=\"512\" y=\"13\" font-size=\"11\" text-anchor=\"end\" fill=\"var(--mute)\" font-weight=\"400\" font-family=\"Inter,sans-serif\">unten = dorsal</text></svg>", "ccd": "<svg viewBox=\"0 0 480 205\" role=\"img\" aria-label=\"Skizze CCD-Winkel: Coxa vara, normal, Coxa valga\"><line x1=\"95\" y1=\"175\" x2=\"95\" y2=\"100\" stroke=\"var(--lil1)\" stroke-width=\"24\" stroke-linecap=\"round\"/><line x1=\"95\" y1=\"100\" x2=\"37.5\" y2=\"76.8\" stroke=\"var(--lil1)\" stroke-width=\"17\" stroke-linecap=\"round\"/><circle cx=\"37.5\" cy=\"76.8\" r=\"19\" fill=\"var(--lil1)\" stroke=\"var(--lil2)\" stroke-width=\"2\"/><line x1=\"95\" y1=\"100\" x2=\"95\" y2=\"168\" stroke=\"var(--plum)\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><line x1=\"95\" y1=\"100\" x2=\"37.5\" y2=\"76.8\" stroke=\"var(--plum)\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><path d=\"M95 126 A26 26 0 0 1 70.9 90.3\" fill=\"none\" stroke=\"var(--acc)\" stroke-width=\"3\"/><text x=\"95\" y=\"197\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"var(--plum)\" font-weight=\"600\" font-family=\"Inter,sans-serif\">Coxa vara < 120°</text><line x1=\"245\" y1=\"175\" x2=\"245\" y2=\"100\" stroke=\"var(--lil1)\" stroke-width=\"24\" stroke-linecap=\"round\"/><line x1=\"245\" y1=\"100\" x2=\"195.5\" y2=\"62.7\" stroke=\"var(--lil1)\" stroke-width=\"17\" stroke-linecap=\"round\"/><circle cx=\"195.5\" cy=\"62.7\" r=\"19\" fill=\"var(--lil1)\" stroke=\"var(--lil2)\" stroke-width=\"2\"/><line x1=\"245\" y1=\"100\" x2=\"245\" y2=\"168\" stroke=\"var(--plum)\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><line x1=\"245\" y1=\"100\" x2=\"195.5\" y2=\"62.7\" stroke=\"var(--plum)\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><path d=\"M245 126 A26 26 0 0 1 224.2 84.4\" fill=\"none\" stroke=\"var(--lil2)\" stroke-width=\"3\"/><text x=\"245\" y=\"197\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"var(--plum)\" font-weight=\"600\" font-family=\"Inter,sans-serif\">normal ≈ 125°</text><line x1=\"395\" y1=\"175\" x2=\"395\" y2=\"100\" stroke=\"var(--lil1)\" stroke-width=\"24\" stroke-linecap=\"round\"/><line x1=\"395\" y1=\"100\" x2=\"364.0\" y2=\"46.3\" stroke=\"var(--lil1)\" stroke-width=\"17\" stroke-linecap=\"round\"/><circle cx=\"364.0\" cy=\"46.3\" r=\"19\" fill=\"var(--lil1)\" stroke=\"var(--lil2)\" stroke-width=\"2\"/><line x1=\"395\" y1=\"100\" x2=\"395\" y2=\"168\" stroke=\"var(--plum)\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><line x1=\"395\" y1=\"100\" x2=\"364.0\" y2=\"46.3\" stroke=\"var(--plum)\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><path d=\"M395 126 A26 26 0 0 1 382.0 77.5\" fill=\"none\" stroke=\"var(--acc)\" stroke-width=\"3\"/><text x=\"395\" y=\"197\" font-size=\"12.5\" text-anchor=\"middle\" fill=\"var(--plum)\" font-weight=\"600\" font-family=\"Inter,sans-serif\">Coxa valga > 140°</text></svg>", "campincer": "<svg viewBox=\"0 0 480 175\" role=\"img\" aria-label=\"Skizze CAM-, Pincer- und kombiniertes Impingement\"><line x1=\"100\" y1=\"80\" x2=\"138\" y2=\"140\" stroke=\"var(--lil1)\" stroke-width=\"28\" stroke-linecap=\"round\"/><circle cx=\"90\" cy=\"70\" r=\"30\" fill=\"var(--lil1)\" stroke=\"var(--lil2)\" stroke-width=\"2\"/><path d=\"M52.1 66.7 A38 38 0 0 1 127.9 66.7\" fill=\"none\" stroke=\"var(--plum)\" stroke-width=\"9\" stroke-linecap=\"round\"/><circle cx=\"117\" cy=\"92\" r=\"10\" fill=\"var(--acc)\"/><text x=\"100\" y=\"165\" font-size=\"13\" text-anchor=\"middle\" fill=\"var(--plum)\" font-weight=\"600\" font-family=\"Inter,sans-serif\">CAM</text><line x1=\"250\" y1=\"80\" x2=\"288\" y2=\"140\" stroke=\"var(--lil1)\" stroke-width=\"28\" stroke-linecap=\"round\"/><circle cx=\"240\" cy=\"70\" r=\"30\" fill=\"var(--lil1)\" stroke=\"var(--lil2)\" stroke-width=\"2\"/><path d=\"M202.1 66.7 A38 38 0 0 1 277.9 66.7\" fill=\"none\" stroke=\"var(--plum)\" stroke-width=\"9\" stroke-linecap=\"round\"/><path d=\"M277.9 66.7 A38 38 0 0 1 274.4 86.1\" fill=\"none\" stroke=\"var(--acc)\" stroke-width=\"9\" stroke-linecap=\"round\"/><text x=\"250\" y=\"165\" font-size=\"13\" text-anchor=\"middle\" fill=\"var(--plum)\" font-weight=\"600\" font-family=\"Inter,sans-serif\">Pincer</text><line x1=\"400\" y1=\"80\" x2=\"438\" y2=\"140\" stroke=\"var(--lil1)\" stroke-width=\"28\" stroke-linecap=\"round\"/><circle cx=\"390\" cy=\"70\" r=\"30\" fill=\"var(--lil1)\" stroke=\"var(--lil2)\" stroke-width=\"2\"/><path d=\"M352.1 66.7 A38 38 0 0 1 427.9 66.7\" fill=\"none\" stroke=\"var(--plum)\" stroke-width=\"9\" stroke-linecap=\"round\"/><circle cx=\"417\" cy=\"92\" r=\"10\" fill=\"var(--acc)\"/><path d=\"M427.9 66.7 A38 38 0 0 1 424.4 86.1\" fill=\"none\" stroke=\"var(--acc)\" stroke-width=\"9\" stroke-linecap=\"round\"/><text x=\"400\" y=\"165\" font-size=\"13\" text-anchor=\"middle\" fill=\"var(--plum)\" font-weight=\"600\" font-family=\"Inter,sans-serif\">Kombiniert</text><text x=\"470\" y=\"14\" font-size=\"11\" text-anchor=\"end\" fill=\"var(--mute)\" font-weight=\"400\" font-family=\"Inter,sans-serif\">Pfanne</text></svg>", "meniskus": "<svg viewBox=\"0 0 430 250\" role=\"img\" aria-label=\"Skizze Meniskus von oben mit Durchblutungszonen\"><ellipse cx=\"215\" cy=\"100\" rx=\"205\" ry=\"92\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"2\"/><path d=\"M152.7 141.4 A54 54 0 1 1 152.7 58.6\" fill=\"none\" stroke=\"#d9506f\" stroke-width=\"10\"/><path d=\"M146.3 133.7 A44 44 0 1 1 146.3 66.3\" fill=\"none\" stroke=\"#f0a3b6\" stroke-width=\"10\"/><path d=\"M139.9 126.0 A34 34 0 1 1 139.9 74.0\" fill=\"none\" stroke=\"#fbe6ec\" stroke-width=\"10\"/><text x=\"118\" y=\"178\" font-size=\"12\" text-anchor=\"middle\" fill=\"var(--plum)\" font-weight=\"600\" font-family=\"Inter,sans-serif\">medial (Innenmeniskus)</text><path d=\"M261.3 81.5 A54 54 0 1 1 261.3 118.5\" fill=\"none\" stroke=\"#d9506f\" stroke-width=\"10\"/><path d=\"M270.7 85.0 A44 44 0 1 1 270.7 115.0\" fill=\"none\" stroke=\"#f0a3b6\" stroke-width=\"10\"/><path d=\"M280.1 88.4 A34 34 0 1 1 280.1 111.6\" fill=\"none\" stroke=\"#fbe6ec\" stroke-width=\"10\"/><text x=\"312\" y=\"178\" font-size=\"12\" text-anchor=\"middle\" fill=\"var(--plum)\" font-weight=\"600\" font-family=\"Inter,sans-serif\">lateral (Außenmeniskus)</text><rect x=\"14\" y=\"210\" width=\"14\" height=\"14\" rx=\"3\" fill=\"#d9506f\" stroke=\"var(--line)\"/><text x=\"34\" y=\"222\" font-size=\"11\" text-anchor=\"start\" fill=\"var(--ink)\" font-weight=\"400\" font-family=\"Inter,sans-serif\">rot-rot: gut durchblutet</text><rect x=\"190\" y=\"210\" width=\"14\" height=\"14\" rx=\"3\" fill=\"#f0a3b6\" stroke=\"var(--line)\"/><text x=\"210\" y=\"222\" font-size=\"11\" text-anchor=\"start\" fill=\"var(--ink)\" font-weight=\"400\" font-family=\"Inter,sans-serif\">rot-weiß</text><rect x=\"280\" y=\"210\" width=\"14\" height=\"14\" rx=\"3\" fill=\"#fbe6ec\" stroke=\"var(--line)\"/><text x=\"300\" y=\"222\" font-size=\"11\" text-anchor=\"start\" fill=\"var(--ink)\" font-weight=\"400\" font-family=\"Inter,sans-serif\">weiß-weiß: kaum</text></svg>", "weber": "<svg viewBox=\"0 0 400 260\" role=\"img\" aria-label=\"Skizze Weber-Einteilung A, B, C an der Fibula\"><path d=\"M60 10 L160 10 L165 190 Q160 215 140 220 L120 218 L112 232 L95 220 L70 212 Z\" fill=\"var(--lil3)\" stroke=\"var(--lil2)\" stroke-width=\"2\"/><path d=\"M190 10 L210 10 L214 200 Q214 232 200 236 Q186 230 186 205 Z\" fill=\"var(--lil3)\" stroke=\"var(--lil2)\" stroke-width=\"2\"/><path d=\"M95 225 Q150 212 200 236 Q170 252 120 250 Q96 246 95 225Z\" fill=\"var(--lil1)\" opacity=\".8\"/><line x1=\"165\" y1=\"165\" x2=\"188\" y2=\"161\" stroke=\"var(--plum)\" stroke-width=\"2.5\"/><line x1=\"165\" y1=\"172\" x2=\"188\" y2=\"168\" stroke=\"var(--plum)\" stroke-width=\"2.5\"/><line x1=\"165\" y1=\"179\" x2=\"188\" y2=\"175\" stroke=\"var(--plum)\" stroke-width=\"2.5\"/><line x1=\"165\" y1=\"186\" x2=\"188\" y2=\"182\" stroke=\"var(--plum)\" stroke-width=\"2.5\"/><text x=\"176\" y=\"158\" font-size=\"10.5\" text-anchor=\"middle\" fill=\"var(--plum)\" font-weight=\"600\" font-family=\"Inter,sans-serif\">Syndesmose</text><line x1=\"180\" y1=\"218\" x2=\"222\" y2=\"206\" stroke=\"var(--acc)\" stroke-width=\"3\" stroke-dasharray=\"5 3\"/><text x=\"232\" y=\"216\" font-size=\"16\" text-anchor=\"start\" fill=\"var(--acc)\" font-weight=\"700\" font-family=\"Inter,sans-serif\">A</text><text x=\"252\" y=\"216\" font-size=\"10.5\" text-anchor=\"start\" fill=\"var(--ink)\" font-weight=\"400\" font-family=\"Inter,sans-serif\">unterhalb der Syndesmose</text><line x1=\"180\" y1=\"184\" x2=\"222\" y2=\"172\" stroke=\"var(--acc)\" stroke-width=\"3\" stroke-dasharray=\"5 3\"/><text x=\"232\" y=\"182\" font-size=\"16\" text-anchor=\"start\" fill=\"var(--acc)\" font-weight=\"700\" font-family=\"Inter,sans-serif\">B</text><text x=\"252\" y=\"182\" font-size=\"10.5\" text-anchor=\"start\" fill=\"var(--ink)\" font-weight=\"400\" font-family=\"Inter,sans-serif\">auf Höhe der Syndesmose</text><line x1=\"180\" y1=\"106\" x2=\"222\" y2=\"94\" stroke=\"var(--acc)\" stroke-width=\"3\" stroke-dasharray=\"5 3\"/><text x=\"232\" y=\"104\" font-size=\"16\" text-anchor=\"start\" fill=\"var(--acc)\" font-weight=\"700\" font-family=\"Inter,sans-serif\">C</text><text x=\"252\" y=\"104\" font-size=\"10.5\" text-anchor=\"start\" fill=\"var(--ink)\" font-weight=\"400\" font-family=\"Inter,sans-serif\">oberhalb der Syndesmose</text><text x=\"110\" y=\"250\" font-size=\"10.5\" text-anchor=\"middle\" fill=\"var(--mute)\" font-weight=\"400\" font-family=\"Inter,sans-serif\">Talus</text><text x=\"110\" y=\"30\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--mute)\" font-weight=\"400\" font-family=\"Inter,sans-serif\">Tibia</text><text x=\"200\" y=\"30\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--mute)\" font-weight=\"400\" font-family=\"Inter,sans-serif\">Fibula</text></svg>", "myelo": "<svg viewBox=\"0 0 340 215\" role=\"img\" aria-label=\"Skizze Faseranordnung im Myelon: sakral außen, zervikal innen\"><circle cx=\"120\" cy=\"105\" r=\"92\" fill=\"none\" stroke=\"var(--plum)\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><circle cx=\"120\" cy=\"105\" r=\"78\" fill=\"var(--lil2)\"/><circle cx=\"120\" cy=\"105\" r=\"56\" fill=\"var(--lil1)\"/><circle cx=\"120\" cy=\"105\" r=\"34\" fill=\"var(--lil3)\"/><text x=\"120\" y=\"42\" font-size=\"12\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"700\" font-family=\"Inter,sans-serif\">sakral</text><text x=\"120\" y=\"64\" font-size=\"12\" text-anchor=\"middle\" fill=\"var(--plum)\" font-weight=\"700\" font-family=\"Inter,sans-serif\">lumbal</text><text x=\"120\" y=\"110\" font-size=\"12\" text-anchor=\"middle\" fill=\"var(--plum)\" font-weight=\"700\" font-family=\"Inter,sans-serif\">zervikal</text><text x=\"120\" y=\"208\" font-size=\"11\" text-anchor=\"middle\" fill=\"var(--mute)\" font-weight=\"400\" font-family=\"Inter,sans-serif\">Dura mater</text><path d=\"M330 60 L226 80\" stroke=\"var(--acc)\" stroke-width=\"3\" marker-end=\"url(#ar)\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"var(--acc)\"/></marker></defs><text x=\"334\" y=\"40\" font-size=\"11.5\" text-anchor=\"end\" fill=\"var(--acc)\" font-weight=\"700\" font-family=\"Inter,sans-serif\">Druck von außen</text><text x=\"334\" y=\"54\" font-size=\"11\" text-anchor=\"end\" fill=\"var(--ink)\" font-weight=\"400\" font-family=\"Inter,sans-serif\">→ zuerst sakral</text><text x=\"334\" y=\"150\" font-size=\"11.5\" text-anchor=\"end\" fill=\"var(--acc)\" font-weight=\"700\" font-family=\"Inter,sans-serif\">Druck von innen</text><text x=\"334\" y=\"164\" font-size=\"11\" text-anchor=\"end\" fill=\"var(--ink)\" font-weight=\"400\" font-family=\"Inter,sans-serif\">→ zuerst zervikal</text><path d=\"M140 112 L222 150\" stroke=\"var(--acc)\" stroke-width=\"3\" marker-end=\"url(#ar)\"/></svg>"};
